@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://animatedcardmaker.pages.dev/sitemap.xml
