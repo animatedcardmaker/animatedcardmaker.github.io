@@ -14738,6 +14738,13 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
       var BASE = "https://abacus.jasoncameron.dev/hit/animatedcardmaker/";
       function bump(name) {
         try {
+          var k = "acm-count-" + name + "-" + new Date().toISOString().slice(0,10);
+          if ((name === "visits" || name.indexOf("country-") === 0) && localStorage.getItem(k)) {
+            return fetch("https://abacus.jasoncameron.dev/get/animatedcardmaker/" + name).then(function(r){return r.json();}).catch(function(){return null;});
+          }
+          localStorage.setItem(k, "1");
+        } catch (e) {}
+        try {
           return fetch(BASE + name, { method: "GET" })
             .then(function (r) { return r.json(); })
             .catch(function () { return null; });
