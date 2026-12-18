@@ -23,7 +23,7 @@ h1{font-size:clamp(26px,5vw,44px);margin:0}.sub{opacity:.85}
 const names=[["visits","Kul visitor"],["cards","Card bane"],["free-downloads","Free download"],["unlock-clicks","Unlock click"],["custom-clicks","Custom click"]];
 const hosts=[["host-animatedcardmaker-pages-dev","Cloudflare main"],["host-animatedcardmaker-github-io","GitHub"],["host-animatedcardmaker-netlify-app","Netlify"]];
 const countries=[["IN","India"],["US","America"],["NL","Netherlands"],["DE","Germany"],["ES","Spain"],["PT","Portugal"],["GB","UK"],["CA","Canada"]];
-async function get(n){try{let r=await fetch("https://abacus.jasoncameron.dev/get/animatedcardmaker/"+n);let j=await r.json();return j.value??0}catch(e){return 0}}
+async function get(n){for(let i=0;i<3;i++){try{let r=await fetch("https://abacus.jasoncameron.dev/get/animatedcardmaker/"+n);let j=await r.json();if(typeof j.value==="number")return j.value}catch(e){}await new Promise(r=>setTimeout(r,400))}return 0}
 function bars(el,rows){let max=Math.max(1,...rows.map(r=>r[1]));el.innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div><div class="bar"><div class="fill" style="width:${Math.round(r[1]/max*100)}%"></div></div>`).join("")}
 async function load(){
  let h="";for(let [k,l] of names){h+=`<div class="card"><div class="n">${await get(k)}</div><div class="l">${l}</div></div>`}
