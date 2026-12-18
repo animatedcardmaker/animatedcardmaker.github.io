@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website Real-Time Data — Animated Card Maker</title>
+<style>body{font-family:system-ui;margin:0;background:#0f1f18;color:#fff;padding:20px}h1{font-size:clamp(24px,5vw,40px)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.card{background:#1b3529;border-radius:16px;padding:16px}.n{font-size:34px;font-weight:800;color:#ffd166}.l{opacity:.85}a{color:#8ecae6}</style></head>
+<body><h1>Website Real-Time Data</h1><p>Har 30 second me khud fresh hota hai. <span id="t"></span></p>
+<div class="grid" id="g"></div>
+<h2>Desh</h2><div id="c"></div>
+<h2>Hosting</h2><p><a href="https://animatedcardmaker.pages.dev/">Cloudflare main site</a> · <a href="https://animatedcardmaker.github.io/">GitHub copy</a> · <a href="https://animatedcardmaker.netlify.app/">Netlify copy</a></p>
+<p>Sale $0 (17/12/2026 check). Visitor count: ek device, ek din, ek count.</p>
+<script>
+const names=[["visits","Kul visitor"],["cards","Card bane"],["free-downloads","Free download"],["unlock-clicks","Unlock click"],["custom-clicks","Custom click"]];
+const countries=[["IN","India"],["US","America"],["NL","Netherlands"],["DE","Germany"],["ES","Spain"],["PT","Portugal"],["GB","UK"],["CA","Canada"]];
+async function get(n){try{let r=await fetch("https://abacus.jasoncameron.dev/get/animatedcardmaker/"+n);let j=await r.json();return j.value??j.count??0}catch(e){return "—"}}
+async function load(){
+ let h="";
+ for(let [k,l] of names){h+=`<div class="card"><div class="n">${await get(k)}</div><div class="l">${l}</div></div>`}
+ document.getElementById("g").innerHTML=h;
+ let c="";
+ for(let [k,l] of countries){c+=`<p>${l}: <b>${await get("country-"+k)}</b></p>`}
+ document.getElementById("c").innerHTML=c;
+ document.getElementById("t").textContent="Last fresh: "+new Date().toLocaleTimeString("en-IN");
+}
+load();setInterval(load,30000);
+</script></body></html>
