@@ -1,36 +1,54 @@
 <!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Website Real-Time Data — Animated Card Maker</title>
+<title>Website Real-Time Data</title>
 <style>
-*{box-sizing:border-box}body{font-family:system-ui;margin:0;background:linear-gradient(135deg,#0b1f16,#123527);color:#fff;padding:20px}
-h1{font-size:clamp(26px,5vw,44px);margin:0}.sub{opacity:.85}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
-.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:16px;backdrop-filter:blur(6px)}
-.n{font-size:36px;font-weight:900;color:#ffd166;transition:all .6s}.l{opacity:.85}
-.bar{height:14px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin:6px 0 14px}
-.fill{height:100%;background:linear-gradient(90deg,#2ec4b6,#ffd166);border-radius:99px;transition:width 1s ease;width:0}
-.row{display:flex;justify-content:space-between;gap:10px}a{color:#8ecae6}
-.live{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2ec4b6;animation:p 1.2s infinite}
-@keyframes p{50%{opacity:.25}}
+*{box-sizing:border-box}body{font-family:system-ui;margin:0;background:#0b1f16;color:#fff;padding:18px}
+h1{margin:0;font-size:clamp(26px,5vw,42px)}.live{display:inline-block;width:11px;height:11px;border-radius:50%;background:#2ec4b6;animation:p 1s infinite}@keyframes p{50%{opacity:.2}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
+.card{background:linear-gradient(145deg,#173d2c,#102a1f);border:1px solid #2a5a44;border-radius:18px;padding:16px;cursor:pointer;transition:.3s}.card:hover{transform:translateY(-3px)}
+.n{font-size:36px;font-weight:900;color:#ffd166}.l{opacity:.85}
+.bar{height:16px;background:#ffffff22;border-radius:99px;overflow:hidden;margin:6px 0 14px;cursor:pointer}
+.fill{height:100%;background:linear-gradient(90deg,#2ec4b6,#ffd166,#ef476f);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.row{display:flex;justify-content:space-between}canvas{width:100%;height:180px;background:#ffffff10;border-radius:18px}
+button{background:#ffd166;border:0;border-radius:99px;padding:10px 16px;font-weight:800;cursor:pointer;margin:4px}
+a{color:#8ecae6}
 </style></head><body>
 <h1><span class="live"></span> Website Real-Time Data</h1>
-<p class="sub">Har 10 second me khud fresh. <span id="t"></span></p>
+<p>Har 10 second fresh. <span id="t"></span></p>
+<div><button onclick="mode='all';draw()">Sab</button><button onclick="mode='host';draw()">Hosting</button><button onclick="mode='country';draw()">Desh</button></div>
 <div class="grid" id="g"></div>
-<h2>Har hosting ka visitor</h2><div id="hosts"></div>
-<h2>Desh</h2><div id="c"></div>
-<h2>Hosting link</h2><p><a href="https://animatedcardmaker.pages.dev/">Cloudflare main</a> · <a href="https://animatedcardmaker.github.io/">GitHub</a> · <a href="https://animatedcardmaker.netlify.app/">Netlify</a></p>
-<p>Sale $0 (17/12/2026 check). Ek device, ek din, ek count — refresh par nahi badhega.</p>
+<h2>Live graph — click karke badlo</h2><canvas id="chart" width="900" height="260"></canvas>
+<h2 id="bt">Graph bar</h2><div id="bars"></div>
+<p><a href="https://animatedcardmaker.pages.dev/">Cloudflare</a> · <a href="https://animatedcardmaker.github.io/">GitHub</a> · <a href="https://animatedcardmaker.netlify.app/">Netlify</a></p>
+<p>Sale $0 (17/12/2026). Ek device, ek din, ek count.</p>
 <script>
+let mode="all",data={},hist=JSON.parse(localStorage.getItem("hist")||"[]");
 const names=[["visits","Kul visitor"],["cards","Card bane"],["free-downloads","Free download"],["unlock-clicks","Unlock click"],["custom-clicks","Custom click"]];
-const hosts=[["host-animatedcardmaker-pages-dev","Cloudflare main"],["host-animatedcardmaker-github-io","GitHub"],["host-animatedcardmaker-netlify-app","Netlify"]];
-const countries=[["IN","India"],["US","America"],["NL","Netherlands"],["DE","Germany"],["ES","Spain"],["PT","Portugal"],["GB","UK"],["CA","Canada"]];
-async function get(n){for(let i=0;i<3;i++){try{let r=await fetch("https://abacus.jasoncameron.dev/get/animatedcardmaker/"+n);let j=await r.json();if(typeof j.value==="number")return j.value}catch(e){}await new Promise(r=>setTimeout(r,400))}return 0}
-function bars(el,rows){let max=Math.max(1,...rows.map(r=>r[1]));el.innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div><div class="bar"><div class="fill" style="width:${Math.round(r[1]/max*100)}%"></div></div>`).join("")}
-async function load(){
- let h="";for(let [k,l] of names){h+=`<div class="card"><div class="n">${await get(k)}</div><div class="l">${l}</div></div>`}
- document.getElementById("g").innerHTML=h;
- let hr=[];for(let [k,l] of hosts)hr.push([l,await get(k)]);bars(document.getElementById("hosts"),hr);
- let cr=[];for(let [k,l] of countries)cr.push([l,await get("country-"+k)]);bars(document.getElementById("c"),cr);
- document.getElementById("t").textContent="Last fresh: "+new Date().toLocaleTimeString("en-IN");
+const hosts=[["host-animatedcardmaker-pages-dev","Cloudflare"],["host-animatedcardmaker-github-io","GitHub"],["host-animatedcardmaker-netlify-app","Netlify"]];
+const countries=[["country-IN","India"],["country-US","America"],["country-NL","Netherlands"],["country-DE","Germany"],["country-ES","Spain"],["country-PT","Portugal"],["country-GB","UK"],["country-CA","Canada"]];
+const all=[...names,...hosts,...countries];
+try{data=JSON.parse(localStorage.getItem("last")||"{}")}catch(e){}
+async function get(n){try{let r=await fetch("https://abacus.jasoncameron.dev/get/animatedcardmaker/"+n);let j=await r.json();return j.value||0}catch(e){return data[n]||0}}
+function draw(){
+ document.getElementById("g").innerHTML=names.map(([k,l])=>`<div class="card" onclick="mode='all';draw()"><div class="n">${data[k]??"…"}</div><div class="l">${l}</div></div>`).join("");
+ let rows=mode==="host"?hosts:mode==="country"?countries:[...hosts,...countries];
+ document.getElementById("bt").textContent=mode==="host"?"Har hosting ka visitor":mode==="country"?"Desh":"Hosting + Desh";
+ let max=Math.max(1,...rows.map(([k])=>data[k]||0));
+ document.getElementById("bars").innerHTML=rows.map(([k,l])=>`<div class="row"><span>${l}</span><b>${data[k]??"…"}</b></div><div class="bar" onclick="mode=mode==='host'?'country':'host';draw()"><div class="fill" style="width:${Math.round((data[k]||0)/max*100)}%"></div></div>`).join("");
+ let c=document.getElementById("chart"),x=c.getContext("2d");x.clearRect(0,0,900,260);
+ let pts=hist.slice(-30);if(pts.length<2)pts=[data.visits||0,data.visits||0];
+ let mn=Math.min(...pts),mx=Math.max(...pts,mn+1);
+ x.strokeStyle="#ffd166";x.lineWidth=5;x.beginPath();
+ pts.forEach((v,i)=>{let px=30+i*(840/Math.max(1,pts.length-1)),py=230-(v-mn)/(mx-mn)*190;i?x.lineTo(px,py):x.moveTo(px,py)});
+ x.stroke();x.fillStyle="#fff";x.font="24px system-ui";x.fillText("Visitor: "+(data.visits||0),30,36);
 }
-load();setInterval(load,10000);
+async function load(){
+ let vals=await Promise.all(all.map(([k])=>get(k)));
+ all.forEach(([k],i)=>data[k]=vals[i]);
+ localStorage.setItem("last",JSON.stringify(data));
+ hist.push(data.visits||0);hist=hist.slice(-60);localStorage.setItem("hist",JSON.stringify(hist));
+ document.getElementById("t").textContent="Last fresh: "+new Date().toLocaleTimeString("en-IN");
+ draw();
+}
+draw();load();setInterval(load,10000);
+document.getElementById("chart").onclick=()=>{mode=mode==="all"?"host":mode==="host"?"country":"all";draw()};
 </script></body></html>
