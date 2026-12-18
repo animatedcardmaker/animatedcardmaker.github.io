@@ -1,53 +1,71 @@
 <!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Private Dashboard</title>
-<style>*{box-sizing:border-box}body{font-family:system-ui;margin:0;background:#0b1f16;color:#fff;padding:18px}h1{margin:0;font-size:clamp(26px,5vw,42px)}.live{display:inline-block;width:11px;height:11px;border-radius:50%;background:#2ec4b6;animation:p 1s infinite}@keyframes p{50%{opacity:.2}}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}.card{background:linear-gradient(145deg,#173d2c,#102a1f);border:1px solid #2a5a44;border-radius:18px;padding:16px;cursor:pointer}.n{font-size:36px;font-weight:900;color:#ffd166}.l{opacity:.85}.bar{height:16px;background:#ffffff22;border-radius:99px;overflow:hidden;margin:6px 0 14px;cursor:pointer}.fill{height:100%;background:linear-gradient(90deg,#2ec4b6,#ffd166,#ef476f);transition:width 1s}.row{display:flex;justify-content:space-between}canvas{width:100%;height:180px;background:#ffffff10;border-radius:18px}button{background:#ffd166;border:0;border-radius:99px;padding:10px 16px;font-weight:800;cursor:pointer;margin:4px}a{color:#8ecae6}#lock{max-width:360px;margin:12vh auto;text-align:center;background:#123527;padding:28px;border-radius:22px}input{font-size:28px;text-align:center;letter-spacing:8px;width:100%;padding:14px;border-radius:14px;border:0}</style></head>
-<body>
-<div id="lock"><h1>Private Dashboard</h1><p>Sirf owner ke liye. PIN dalo.</p><input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••"><br><br><button onclick="unlock()">Kholo</button><p id="err"></p></div>
-<div id="app" style="display:none">
-<h1><span class="live"></span> Website Real-Time Data</h1>
-<p>Har 10 second fresh. <span id="t"></span></p>
-<div><button onclick="mode='all';draw()">Sab</button><button onclick="mode='host';draw()">Hosting</button><button onclick="mode='country';draw()">Desh</button></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui;color:#eef6f1;background:#06120d}
+.bg{position:fixed;inset:0;background:radial-gradient(900px 500px at 15% -10%,#17614a88,transparent),radial-gradient(800px 450px at 95% 0,#6d2a5e77,transparent),linear-gradient(160deg,#071a12,#050d09);z-index:-1}
+.wrap{max-width:1180px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+h1{margin:0;font-size:clamp(28px,4vw,44px);letter-spacing:-.5px}.live{color:#35e0b0}
+.pill{background:#ffffff14;border:1px solid #ffffff22;padding:9px 14px;border-radius:99px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:18px 0}
+.card{background:linear-gradient(150deg,#ffffff1c,#ffffff08);border:1px solid #ffffff20;border-radius:22px;padding:18px;box-shadow:0 20px 45px #0008;backdrop-filter:blur(16px);animation:up .7s both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.n{font-size:42px;font-weight:900;color:#ffd166}.l{opacity:.8}.d{color:#35e0b0;font-size:13px}
+.panel{background:#ffffff0d;border:1px solid #ffffff1c;border-radius:24px;padding:18px;margin:14px 0;backdrop-filter:blur(16px)}
+.tabs button{background:#ffffff14;color:#fff;border:1px solid #ffffff22;border-radius:99px;padding:10px 18px;font-weight:800;cursor:pointer;margin-right:8px;transition:.25s}
+.tabs button.on{background:#ffd166;color:#111;transform:scale(1.05)}
+.bar{height:15px;background:#ffffff18;border-radius:99px;overflow:hidden;margin:7px 0 15px}.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#22c7a9,#ffd166,#ef476f);background-size:200%;animation:shine 2.4s linear infinite;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+@keyframes shine{to{background-position:200%}}
+.row{display:flex;justify-content:space-between;gap:12px}
+table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #ffffff18;text-align:left}
+#lock{max-width:380px;margin:13vh auto;text-align:center;background:#ffffff12;border:1px solid #ffffff22;border-radius:26px;padding:30px;backdrop-filter:blur(18px)}
+input{width:100%;font-size:30px;text-align:center;letter-spacing:10px;padding:15px;border-radius:16px;border:0}
+.go{background:#ffd166;border:0;border-radius:99px;padding:13px 28px;font-weight:900;cursor:pointer;margin-top:16px}
+a{color:#8ecae6}
+</style></head><body><div class="bg"></div>
+<div id="lock"><h1>Private Dashboard</h1><p>Sirf owner ke liye. PIN dalo.</p><input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••"><button class="go" onclick="unlock()">Kholo</button><p id="err"></p></div>
+<div class="wrap" id="app" style="display:none">
+<header><div><h1><span class="live">●</span> Website Real-Time Data</h1><p>Har 10 second fresh · <span id="t"></span></p></div><div class="pill">Sale $0 · 17/12/2026 check</div></header>
 <div class="grid" id="g"></div>
-<h2>Live graph — click karke badlo</h2><canvas id="chart" width="900" height="260"></canvas>
-<h2 id="bt">Graph bar</h2><div id="bars"></div>
-<p><a href="https://animatedcardmaker.pages.dev/">Cloudflare</a> · <a href="https://animatedcardmaker.github.io/">GitHub</a> · <a href="https://animatedcardmaker.netlify.app/">Netlify</a></p>
-<p>Sale $0 (17/12/2026). Ek device, ek din, ek count.</p>
+<div class="panel"><div class="tabs"><button id="b-all" onclick="setMode('all')">Sab</button><button id="b-host" onclick="setMode('host')">Hosting</button><button id="b-country" onclick="setMode('country')">Desh</button></div>
+<h2 id="ct">Live graph</h2><canvas id="chart" height="110"></canvas></div>
+<div class="panel"><h2 id="bt">Hosting + Desh</h2><div id="bars"></div></div>
+<div class="panel"><h2>Roz ka data</h2><div id="daily"></div></div>
+<p><a href="https://animatedcardmaker.pages.dev/">Cloudflare</a> · <a href="https://animatedcardmaker.github.io/">GitHub</a> · <a href="https://animatedcardmaker.netlify.app/">Netlify</a> · Ek device, ek din, ek count</p>
 </div>
 <script>
-const HASH="6acc02dec230e6bf9aadc9380b6faf1f0b4e5350c6f4556e5c9b77af28e05d47";
-async function unlock(){let pin=document.getElementById("pin").value;let buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("acm-dashboard-"+pin));let hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");if(hex===HASH){sessionStorage.setItem("ok","1");show()}else document.getElementById("err").textContent="Galat PIN"}
-function show(){document.getElementById("lock").style.display="none";document.getElementById("app").style.display="block";start()}
-if(sessionStorage.getItem("ok"))show();
-document.getElementById("pin").addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
-function start(){
-let mode="all",data={},hist=JSON.parse(localStorage.getItem("hist")||"[]");
+const HASH="6acc02dec230e6bf9aadc9380b6faf1f0b4e5350c6f4556e5c9b77af28e05d47";let mode="all",data={},chart;
 const names=[["visits","Kul visitor"],["cards","Card bane"],["free-downloads","Free download"],["unlock-clicks","Unlock click"],["custom-clicks","Custom click"]];
 const hosts=[["host-animatedcardmaker-pages-dev","Cloudflare"],["host-animatedcardmaker-github-io","GitHub"],["host-animatedcardmaker-netlify-app","Netlify"]];
 const countries=[["country-IN","India"],["country-US","America"],["country-NL","Netherlands"],["country-DE","Germany"],["country-ES","Spain"],["country-PT","Portugal"],["country-GB","UK"],["country-CA","Canada"]];
 const all=[...names,...hosts,...countries];
 try{data=JSON.parse(localStorage.getItem("last")||"{}")}catch(e){}
-async function get(n){try{let r=await fetch("https://abacus.jasoncameron.dev/get/animatedcardmaker/"+n);let j=await r.json();return j.value||0}catch(e){return data[n]||0}}
+async function unlock(){let pin=document.getElementById("pin").value;let b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("acm-dashboard-"+pin));let hex=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");if(hex===HASH){sessionStorage.ok=1;show()}else err.textContent="Galat PIN"}
+function show(){lock.style.display="none";app.style.display="block";draw();load();setInterval(load,10000)}
+if(sessionStorage.ok)show();
+pin.addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
+async function get(n){try{let r=await fetch("https://abacus.jasoncameron.dev/get/animatedcardmaker/"+n);let j=await r.json();return j.value??data[n]??0}catch(e){return data[n]||0}}
+function setMode(m){mode=m;draw()}
 function draw(){
- document.getElementById("g").innerHTML=names.map(([k,l])=>`<div class="card" onclick="mode='all';draw()"><div class="n">${data[k]??"…"}</div><div class="l">${l}</div></div>`).join("");
+ ["all","host","country"].forEach(m=>document.getElementById("b-"+m).className=m===mode?"on":"");
+ g.innerHTML=names.map(([k,l],i)=>`<div class="card" style="animation-delay:${i*0.08}s"><div class="n">${data[k]??"…"}</div><div class="l">${l}</div><div class="d">live</div></div>`).join("");
  let rows=mode==="host"?hosts:mode==="country"?countries:[...hosts,...countries];
- document.getElementById("bt").textContent=mode==="host"?"Har hosting ka visitor":mode==="country"?"Desh":"Hosting + Desh";
+ bt.textContent=mode==="host"?"Har hosting ka visitor":mode==="country"?"Desh":"Hosting + Desh";
  let max=Math.max(1,...rows.map(([k])=>data[k]||0));
- document.getElementById("bars").innerHTML=rows.map(([k,l])=>`<div class="row"><span>${l}</span><b>${data[k]??"…"}</b></div><div class="bar" onclick="mode=mode==='host'?'country':'host';draw()"><div class="fill" style="width:${Math.round((data[k]||0)/max*100)}%"></div></div>`).join("");
- let c=document.getElementById("chart"),x=c.getContext("2d");x.clearRect(0,0,900,260);
- let pts=hist.slice(-30);if(pts.length<2)pts=[data.visits||0,data.visits||0];
- let mn=Math.min(...pts),mx=Math.max(...pts,mn+1);
- x.strokeStyle="#ffd166";x.lineWidth=5;x.beginPath();
- pts.forEach((v,i)=>{let px=30+i*(840/Math.max(1,pts.length-1)),py=230-(v-mn)/(mx-mn)*190;i?x.lineTo(px,py):x.moveTo(px,py)});
- x.stroke();x.fillStyle="#fff";x.font="24px system-ui";x.fillText("Visitor: "+(data.visits||0),30,36);
+ bars.innerHTML=rows.map(([k,l])=>`<div class="row"><span>${l}</span><b>${data[k]??"…"}</b></div><div class="bar"><div class="fill" style="width:${Math.round((data[k]||0)/max*100)}%"></div></div>`).join("");
+ let hist=JSON.parse(localStorage.getItem("hist")||"[]");
+ if(chart)chart.destroy();
+ chart=new Chart(document.getElementById("chart"),{type:mode==="all"?"line":"bar",data:{labels:mode==="all"?hist.map((_,i)=>i+1):rows.map(r=>r[1]),datasets:[{label:mode==="all"?"Visitor":"Count",data:mode==="all"?hist:rows.map(([k])=>data[k]||0),borderColor:"#ffd166",backgroundColor:"#22c7a988",fill:true,tension:.45,borderWidth:3,pointRadius:0}]},options:{animation:{duration:900,easing:"easeOutQuart"},plugins:{legend:{labels:{color:"#fff"}}},scales:{x:{ticks:{color:"#cfe"}},y:{ticks:{color:"#cfe"}}}}});
+ let daily=JSON.parse(localStorage.getItem("daily")||"{}");
+ document.getElementById("daily").innerHTML="<table><tr><th>Tareekh</th><th>Visitor</th><th>Card</th><th>Download</th><th>Unlock</th></tr>"+Object.keys(daily).sort().reverse().slice(0,30).map(d=>`<tr><td>${d}</td><td>${daily[d].visits}</td><td>${daily[d].cards}</td><td>${daily[d].downloads}</td><td>${daily[d].unlock}</td></tr>`).join("")+"</table>";
 }
 async function load(){
- let vals=await Promise.all(all.map(([k])=>get(k)));
- all.forEach(([k],i)=>data[k]=vals[i]);
+ let vals=await Promise.all(all.map(([k])=>get(k)));all.forEach(([k],i)=>data[k]=vals[i]);
  localStorage.setItem("last",JSON.stringify(data));
- hist.push(data.visits||0);hist=hist.slice(-60);localStorage.setItem("hist",JSON.stringify(hist));
- document.getElementById("t").textContent="Last fresh: "+new Date().toLocaleTimeString("en-IN");
- draw();
-}
-draw();load();setInterval(load,10000);
-document.getElementById("chart").onclick=()=>{mode=mode==="all"?"host":mode==="host"?"country":"all";draw()};
+ let hist=JSON.parse(localStorage.getItem("hist")||"[]");hist.push(data.visits||0);localStorage.setItem("hist",JSON.stringify(hist.slice(-60)));
+ let day=new Date().toISOString().slice(0,10);let daily=JSON.parse(localStorage.getItem("daily")||"{}");
+ daily[day]={visits:data.visits,cards:data.cards,downloads:data["free-downloads"],unlock:data["unlock-clicks"]};
+ localStorage.setItem("daily",JSON.stringify(daily));
+ t.textContent="Last fresh "+new Date().toLocaleTimeString("en-IN");draw();
 }
 </script></body></html>
