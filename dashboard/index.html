@@ -1,23 +1,36 @@
 <!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Website Real-Time Data — Animated Card Maker</title>
-<style>body{font-family:system-ui;margin:0;background:#0f1f18;color:#fff;padding:20px}h1{font-size:clamp(24px,5vw,40px)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.card{background:#1b3529;border-radius:16px;padding:16px}.n{font-size:34px;font-weight:800;color:#ffd166}.l{opacity:.85}a{color:#8ecae6}</style></head>
-<body><h1>Website Real-Time Data</h1><p>Har 30 second me khud fresh hota hai. <span id="t"></span></p>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui;margin:0;background:linear-gradient(135deg,#0b1f16,#123527);color:#fff;padding:20px}
+h1{font-size:clamp(26px,5vw,44px);margin:0}.sub{opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:16px;backdrop-filter:blur(6px)}
+.n{font-size:36px;font-weight:900;color:#ffd166;transition:all .6s}.l{opacity:.85}
+.bar{height:14px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.fill{height:100%;background:linear-gradient(90deg,#2ec4b6,#ffd166);border-radius:99px;transition:width 1s ease;width:0}
+.row{display:flex;justify-content:space-between;gap:10px}a{color:#8ecae6}
+.live{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2ec4b6;animation:p 1.2s infinite}
+@keyframes p{50%{opacity:.25}}
+</style></head><body>
+<h1><span class="live"></span> Website Real-Time Data</h1>
+<p class="sub">Har 10 second me khud fresh. <span id="t"></span></p>
 <div class="grid" id="g"></div>
+<h2>Har hosting ka visitor</h2><div id="hosts"></div>
 <h2>Desh</h2><div id="c"></div>
-<h2>Hosting</h2><p><a href="https://animatedcardmaker.pages.dev/">Cloudflare main site</a> · <a href="https://animatedcardmaker.github.io/">GitHub copy</a> · <a href="https://animatedcardmaker.netlify.app/">Netlify copy</a></p>
-<p>Sale $0 (17/12/2026 check). Visitor count: ek device, ek din, ek count.</p>
+<h2>Hosting link</h2><p><a href="https://animatedcardmaker.pages.dev/">Cloudflare main</a> · <a href="https://animatedcardmaker.github.io/">GitHub</a> · <a href="https://animatedcardmaker.netlify.app/">Netlify</a></p>
+<p>Sale $0 (17/12/2026 check). Ek device, ek din, ek count — refresh par nahi badhega.</p>
 <script>
 const names=[["visits","Kul visitor"],["cards","Card bane"],["free-downloads","Free download"],["unlock-clicks","Unlock click"],["custom-clicks","Custom click"]];
+const hosts=[["host-animatedcardmaker-pages-dev","Cloudflare main"],["host-animatedcardmaker-github-io","GitHub"],["host-animatedcardmaker-netlify-app","Netlify"]];
 const countries=[["IN","India"],["US","America"],["NL","Netherlands"],["DE","Germany"],["ES","Spain"],["PT","Portugal"],["GB","UK"],["CA","Canada"]];
-async function get(n){try{let r=await fetch("https://abacus.jasoncameron.dev/get/animatedcardmaker/"+n);let j=await r.json();return j.value??j.count??0}catch(e){return "—"}}
+async function get(n){try{let r=await fetch("https://abacus.jasoncameron.dev/get/animatedcardmaker/"+n);let j=await r.json();return j.value??0}catch(e){return 0}}
+function bars(el,rows){let max=Math.max(1,...rows.map(r=>r[1]));el.innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div><div class="bar"><div class="fill" style="width:${Math.round(r[1]/max*100)}%"></div></div>`).join("")}
 async function load(){
- let h="";
- for(let [k,l] of names){h+=`<div class="card"><div class="n">${await get(k)}</div><div class="l">${l}</div></div>`}
+ let h="";for(let [k,l] of names){h+=`<div class="card"><div class="n">${await get(k)}</div><div class="l">${l}</div></div>`}
  document.getElementById("g").innerHTML=h;
- let c="";
- for(let [k,l] of countries){c+=`<p>${l}: <b>${await get("country-"+k)}</b></p>`}
- document.getElementById("c").innerHTML=c;
+ let hr=[];for(let [k,l] of hosts)hr.push([l,await get(k)]);bars(document.getElementById("hosts"),hr);
+ let cr=[];for(let [k,l] of countries)cr.push([l,await get("country-"+k)]);bars(document.getElementById("c"),cr);
  document.getElementById("t").textContent="Last fresh: "+new Date().toLocaleTimeString("en-IN");
 }
-load();setInterval(load,30000);
+load();setInterval(load,10000);
 </script></body></html>
