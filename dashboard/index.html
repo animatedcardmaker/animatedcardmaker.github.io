@@ -63,8 +63,44 @@ footer a{color:#f0cd6b}
 </head><body><div class="bg"></div>
 <div id="lock"><h1>Private Dashboard</h1><p>Owner access only. Please enter your PIN.</p><input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••"><button class="go" onclick="unlock()">Open dashboard</button><p id="err"></p></div>
 <div class="wrap" id="app" style="display:none">
-<header><div><h1><span class="live">●</span> Website Real-Time Data</h1><p>Refreshes every 10 seconds · <span id="t"></span></p></div><div class="pill">Sale $0 · 17/12/2026 check</div></header>
-<div class="grid" id="g"></div>
+<header><div><h1><span class="live">●</span> Private Mission Control</h1><p>Refreshes every 10 seconds · <span id="t"></span></p></div><div class="pill">Sale $0 · record 24/12/2026</div></header>
+<div class="grid" id="g"></div><nav class="tabs" style="margin:14px 0"><button onclick="document.getElementById('mc-overview').scrollIntoView()">Overview</button><button onclick="document.getElementById('mc-backend').scrollIntoView()">Backend</button><button onclick="document.getElementById('mc-revenue').scrollIntoView()">Revenue</button><button onclick="document.getElementById('mc-traffic').scrollIntoView()">Pinterest/Google/Bing</button><button onclick="document.getElementById('mc-security').scrollIntoView()">Security</button><button onclick="document.getElementById('mc-backup').scrollIntoView()">Backup</button></nav>
+<div class="panel" id="mc-overview"><h2>Overview</h2><table>
+<tr><th>Area</th><th>Status</th><th>Source</th></tr>
+<tr><td>Visitors / cards / downloads / unlock &amp; custom clicks</td><td><span class="d">Live · 10s refresh</span></td><td>Abacus counters (cards above)</td></tr>
+<tr><td>Sale / revenue</td><td>$0 · record 24/12/2026</td><td>Owner record; payment backend not deployed yet</td></tr>
+<tr><td>Public website</td><td>GitHub Pages (static)</td><td>animatedcardmaker.github.io · sitemap 135 URLs</td></tr>
+<tr><td>Markets</td><td>USA · UK · Australia · Canada · Europe</td><td>Country counters above where available</td></tr></table></div>
+<div class="panel" id="mc-backend"><h2>Backend · Database · API</h2><table>
+<tr><th>Service</th><th>Status</th></tr>
+<tr><td>Backend server (Cloudflare Worker)</td><td>Not configured — code ready in backend/, deploy pending owner cloud login</td></tr>
+<tr><td>Database (D1)</td><td>Not configured — schema ready in backend/schema.sql</td></tr>
+<tr><td>Gumroad license verify</td><td>Browser-side today; server verify = backend phase</td></tr>
+<tr><td>Ko-fi code verify</td><td>Manual email today; server registry = backend phase</td></tr>
+<tr><td>CPU / memory / latency / queues</td><td>Data unavailable — no backend deployed, not fabricated</td></tr></table></div>
+<div class="panel" id="mc-revenue"><h2>Revenue · Customer / Product</h2><table>
+<tr><th>Metric</th><th>Value</th></tr>
+<tr><td>Total / today / weekly / monthly revenue</td><td>$0 · record 24/12/2026</td></tr>
+<tr><td>Purchases / refunds / AOV / conversion</td><td>Data unavailable until payment backend records orders</td></tr>
+<tr><td>Products</td><td>Unlock $4.99 once · Custom $9.99/card · Wedding $14.99 · Logo $24.99 · Resume $9.99 · Social $14.99 (Buy hidden until checkout verified)</td></tr>
+<tr><td>Customer data</td><td>None stored on static site; masked by default when backend exists</td></tr></table></div>
+<div class="panel" id="mc-traffic"><h2>Pinterest · Google · Bing</h2><table>
+<tr><th>Channel</th><th>Status</th></tr>
+<tr><td>Pinterest</td><td>Draft queue ready; publish = owner go/no-go; analytics Not configured</td></tr>
+<tr><td>Google Search Console</td><td>github.io property/sitemap pending; clicks Data unavailable here</td></tr>
+<tr><td>Bing Webmaster</td><td>Verified 24/12/2026, sitemap Processing, 0 errors/warnings</td></tr></table></div>
+<div class="panel" id="mc-security"><h2>Security Center · Alerts</h2><table>
+<tr><th>Control</th><th>Status</th></tr>
+<tr><td>Dashboard access</td><td>Owner PIN lock (unchanged) · noindex · no public admin link</td></tr>
+<tr><td>Failed logins / suspicious requests</td><td>Data unavailable on static hosting — backend phase</td></tr>
+<tr><td>Secrets</td><td>Platform env vars only, never frontend/chat</td></tr>
+<tr><td>Alerts</td><td>Not configured until backend/monitoring deployed</td></tr></table></div>
+<div class="panel" id="mc-backup"><h2>Backup · Deployment</h2><table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>Site backup / rollback</td><td>CHANGELOG.md + ROLLBACK.md in repo; dated zips kept</td></tr>
+<tr><td>Last deployment</td><td>GitHub Actions extract + Pages (see repo Actions)</td></tr>
+<tr><td>Database backup</td><td>Not configured — no database yet</td></tr></table></div>
+
 <div class="panel"><div class="tabs"><button id="b-all" onclick="setMode('all')">All</button><button id="b-host" onclick="setMode('host')">Hosting</button><button id="b-country" onclick="setMode('country')">Countries</button></div>
 <h2 id="ct">Live graph</h2><canvas id="chart" height="110"></canvas></div>
 <div class="panel"><h2 id="bt">Hosting and countries</h2><div id="bars"></div></div>
