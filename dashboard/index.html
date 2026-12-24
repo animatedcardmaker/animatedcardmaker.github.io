@@ -142,4 +142,9 @@ async function load(){
  localStorage.setItem("daily",JSON.stringify(daily));
  t.textContent="Last refreshed "+new Date().toLocaleTimeString("en-IN");draw();
 }
-</script><style id="final-polish-dash">#lock{background:#0d2c1a!important;border:1px solid #2c6b45!important}#lock h1{color:#ffffff!important}#lock p{color:#e8f5ec!important}#err{color:#ffb3b3!important}</style></body></html>
+</script><style id="final-polish-dash">#lock{background:#0d2c1a!important;border:1px solid #2c6b45!important}#lock h1{color:#ffffff!important}#lock p{color:#e8f5ec!important}#err{color:#ffb3b3!important}</style><style id="dash-fit-24-12">
+#lock{max-width:min(560px,92vw)!important;margin:15vh auto 6vh!important;padding:38px 42px!important;box-sizing:border-box}
+#lock h1{white-space:nowrap!important;font-size:clamp(25px,5.4vw,40px)!important;line-height:1.15!important}
+#lock input,#lock button{width:100%!important;box-sizing:border-box}
+@media(max-width:480px){#lock{margin:12vh auto 5vh!important;padding:30px 22px!important}#lock h1{font-size:25px!important}}
+</style></body></html>

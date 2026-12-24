@@ -20873,5 +20873,16 @@ var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
 function init(){dedupeFooter();syncTotals();if(io)document.querySelectorAll('section').forEach(function(s){io.observe(s);});var t=document.getElementById('acmCartTotals');if(t)new MutationObserver(function(){syncTotals();}).observe(t,{childList:true,subtree:true,characterData:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
-</script></body>
+</script><style id="hero-dashboard-fit-24-12">
+/* Hero fit: text-phone gap band, Santa align, wishes strip saaf clip */
+.hero{position:relative;overflow:hidden}
+.hero-grid{position:relative;z-index:2;gap:28px!important;align-items:center!important}
+@media(min-width:920px){.hero-grid{grid-template-columns:minmax(0,1fr) 440px!important}.hero-grid>div:first-child{max-width:780px}.hero-visual{justify-content:center!important;min-height:0!important}.hero-visual .phone{width:300px!important;max-width:300px!important}}
+@media(min-width:1280px){.hero-grid{grid-template-columns:minmax(0,1fr) 470px!important}.hero-visual .phone{width:320px!important;max-width:320px!important}}
+.santa-fly{top:6px!important;right:18px!important;left:auto!important;width:min(250px,34vw)!important;z-index:1!important;opacity:.92!important;pointer-events:none!important}
+@media(max-width:919px){.santa-fly{width:150px!important;right:6px!important;top:2px!important;opacity:.75!important}.hero-visual{justify-content:center!important}}
+.wish-ticker{padding-right:0!important;overflow:hidden!important}
+.tick-viewport{overflow:hidden!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 94%,transparent)!important;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 94%,transparent)!important;padding-right:18px;box-sizing:border-box}
+.tick-track{will-change:transform}
+</style></body>
 </html>
