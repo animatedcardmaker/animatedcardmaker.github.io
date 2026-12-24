@@ -18788,5 +18788,199 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
   setTimeout(update,400);
 })();
 </script>
+<style>
+/* acm-cart-v1: clear selected state + add-to-cart flow */
+.design-btn{position:relative}
+.design-btn[aria-pressed="true"]{border-color:#1e7d46!important;box-shadow:0 0 0 3px #1e7d46,0 8px 18px rgba(0,0,0,.18)!important}
+.design-btn[aria-pressed="true"]::after{content:"✓ SELECTED";position:absolute;top:8px;left:8px;background:#1e7d46;color:#fff;font:700 .68rem system-ui,sans-serif;letter-spacing:.04em;padding:4px 8px;border-radius:999px;z-index:2}
+.acm-cart{margin:16px 0 4px;border:2px solid #1e7d46;border-radius:16px;padding:16px;background:var(--surface-2,#f4faf5)}
+.acm-cart h3{margin:0 0 4px;font-size:1.05rem}
+.acm-cart .acm-cart-sub{margin:0 0 12px;color:var(--ink-soft,#445)}
+.acm-cart-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px}
+.acm-cart-row div{min-width:130px}
+.acm-cart-row small{display:block;text-transform:uppercase;letter-spacing:.05em;font-size:.68rem;color:var(--ink-soft,#667)}
+.acm-cart-row strong{font-size:1rem}
+.acm-types{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.acm-type{flex:1 1 150px;text-align:left;border:2px solid var(--line,#ccd);border-radius:12px;padding:10px 12px;background:var(--surface,#fff);color:inherit;cursor:pointer;font:inherit}
+.acm-type strong{display:block}
+.acm-type span{font-size:.85rem;color:var(--ink-soft,#556)}
+.acm-type[aria-pressed="true"]{border-color:#1e7d46;box-shadow:0 0 0 2px #1e7d46 inset;background:rgba(30,125,70,.08)}
+.acm-cart-warn{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fff3cd;color:#5c4700}
+.acm-cart-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.acm-cart-status{margin:10px 0 0;font-weight:600}
+.acm-cart-pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acm-cart-pay a,.acm-cart-pay button{text-decoration:none}
+.acm-checkout-summary{margin:0 0 12px;padding:12px;border:2px solid #1e7d46;border-radius:12px;background:rgba(30,125,70,.07);font-weight:600}
+#checkout .btn-buy.acm-route-selected{box-shadow:0 0 0 3px #1e7d46}
+@media(max-width:640px){.acm-type{flex-basis:100%}.acm-cart-actions .btn{flex:1}}
+</style>
+<script>
+/* acm-cart-v1 — deep select -> add to cart -> payment flow.
+   Fixes: no add-to-cart step existed; selected state was only a thin
+   ring; pricing/checkout type (Free / Premium / Custom) was not a
+   synced choice, so the order form could say $4.99 while the buyer
+   clicked $9.99 (or a free design was pushed to paid buttons);
+   changing occasion silently swapped the selected design and left
+   any earlier choice stale. Now one cart state drives the tile
+   badge, type buttons, price, pay buttons, checkout summary and
+   the order-form product, and any design/type change after adding
+   marks the cart stale until the buyer adds it again. */
+(function(){
+  var OCC={christmas:"Christmas",newyear:"New Year",birthday:"Birthday",thanks:"Thank You",love:"Love"};
+  var TYPES={
+    free:{label:"Free Basic",price:0,priceText:"$0",desc:"4 free designs · PNG with small store line"},
+    premium:{label:"Premium HD — Make It Yourself",price:4.99,priceText:"$4.99 once",desc:"All 750 designs · clean HD animated video · instant Gumroad key"},
+    custom:{label:"Custom — We Make It for You",price:9.99,priceText:"$9.99 once",desc:"1 finished card made for you · by email within 24 hours"}
+  };
+  var LINKS={
+    premium:[["Pay on Gumroad — $4.99","https://usamoneystories.gumroad.com/l/bbnegg"],["Pay on Ko-fi — $4.99","https://ko-fi.com/s/290547f082"]],
+    custom:[["Pay on Gumroad — $9.99","https://usamoneystories.gumroad.com/l/lrbjx"]]
+  };
+  var userType=null, added=null, lastKey="", notice="", syncing=false;
+  try{added=JSON.parse(localStorage.getItem("acm-cart-v1")||"null");}catch(e){}
+  function cur(){
+    if(typeof state==="undefined"||typeof DESIGNS==="undefined")return null;
+    var d=null;
+    for(var i=0;i<DESIGNS.length;i++)if(DESIGNS[i].id===state.design){d=DESIGNS[i];break;}
+    if(!d)return null;
+    var locked=typeof LOCKED_DESIGNS!=="undefined"&&!!LOCKED_DESIGNS[d.id];
+    var name=(typeof DESIGN_NAMES!=="undefined"&&DESIGN_NAMES.en&&DESIGN_NAMES.en[d.id])||d.name||d.id;
+    return {id:d.id,name:name,occasion:state.occasion,occLabel:OCC[state.occasion]||state.occasion,locked:locked,style:d.style||""};
+  }
+  function typeOf(c){return userType||(c.locked?"premium":"free");}
+  function fresh(c,t){return !!(added&&added.id===c.id&&added.occasion===c.occasion&&added.type===t);}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
+  var cart=el("div","acm-cart");cart.id="acmCart";
+  cart.innerHTML='<h3>Your card</h3><p class="acm-cart-sub">Step 1: select a design above. Step 2: choose your card type. Step 3: add to cart, then pay.</p>'
+    +'<div class="acm-cart-row"><div><small>Selected design</small><strong id="acmCartDesign">—</strong></div>'
+    +'<div><small>Card type (occasion)</small><strong id="acmCartOcc">—</strong></div>'
+    +'<div><small>Quality</small><strong id="acmCartQuality">—</strong></div>'
+    +'<div><small>Total</small><strong id="acmCartPrice">—</strong></div></div>'
+    +'<div class="acm-types" role="group" aria-label="Choose your card type"></div>'
+    +'<p class="acm-cart-warn" id="acmCartWarn" hidden></p>'
+    +'<div class="acm-cart-actions"><button type="button" class="btn btn-buy btn-gold" id="acmAddCart">Add to Cart</button>'
+    +'<button type="button" class="ghost-btn" id="acmChangeDesign">Change design</button></div>'
+    +'<p class="acm-cart-status" id="acmCartStatus" role="status" aria-live="polite"></p>'
+    +'<div class="acm-cart-pay" id="acmCartPay"></div>';
+  var typesBox=cart.querySelector(".acm-types");
+  Object.keys(TYPES).forEach(function(k){
+    var b=el("button","acm-type");b.type="button";b.setAttribute("data-acm-type",k);b.setAttribute("aria-pressed","false");
+    b.innerHTML="<strong></strong><span></span>";
+    b.querySelector("strong").textContent=TYPES[k].label+" · "+TYPES[k].priceText;
+    b.querySelector("span").textContent=TYPES[k].desc;
+    b.addEventListener("click",function(){userType=k;notice="";render();});
+    typesBox.appendChild(b);
+  });
+  function mount(){
+    if(document.getElementById("acmCart"))return true;
+    var more=document.getElementById("designMore"),grid=document.getElementById("designs");
+    if(more&&more.parentNode){more.parentNode.insertBefore(cart,more.nextSibling);return true;}
+    if(grid&&grid.parentNode){grid.parentNode.insertBefore(cart,grid.nextSibling);return true;}
+    return false;
+  }
+  function syncOrderProduct(t){
+    var prod=document.getElementById("orderProduct");if(!prod||t==="free")return;
+    var want=t==="custom"?"Custom Animated Card (made for you)":"Animated Video Unlock";
+    if(prod.value!==want){syncing=true;prod.value=want;try{prod.dispatchEvent(new Event("change",{bubbles:true}));}catch(e){}syncing=false;}
+  }
+  function render(){
+    if(!mount())return;
+    var c=cur();if(!c)return;
+    var t=typeOf(c),isFresh=fresh(c,t),stale=!!added&&!isFresh;
+    document.getElementById("acmCartDesign").textContent=c.name+(c.locked?" (Premium design)":" (Free design)");
+    document.getElementById("acmCartOcc").textContent=c.occLabel;
+    document.getElementById("acmCartQuality").textContent=TYPES[t].label;
+    document.getElementById("acmCartPrice").textContent=TYPES[t].priceText;
+    typesBox.querySelectorAll(".acm-type").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-acm-type")===t?"true":"false");});
+    var warn=document.getElementById("acmCartWarn");
+    if(t==="free"&&c.locked){warn.hidden=false;warn.textContent="This design is Premium HD, so the free download does not include it. Choose Premium HD, or pick one of the 4 free designs.";}
+    else if(t==="premium"&&!c.locked){warn.hidden=false;warn.textContent="Good news: this design is free. Premium HD is only needed if you want all 750 designs and clean HD video.";}
+    else warn.hidden=true;
+    var addBtn=document.getElementById("acmAddCart");
+    addBtn.textContent=isFresh?"✓ Added to Cart":(stale?"Update Cart":"Add to Cart");
+    addBtn.disabled=(t==="free"&&c.locked);
+    var status=document.getElementById("acmCartStatus");
+    status.textContent=notice||(isFresh?"✓ In your cart: "+c.name+" · "+c.occLabel+" · "+TYPES[t].label+" · "+TYPES[t].priceText+". Now pay below — your design is saved for your order."
+      :stale?"Your selection changed, so your cart is out of date. Tap Update Cart before you pay."
+      :"Selected: "+c.name+". Choose your type, then tap Add to Cart.");
+    var pay=document.getElementById("acmCartPay");pay.innerHTML="";
+    if(isFresh){
+      if(t==="free"){
+        var dl=el("button","btn btn-buy btn-gold","Download my free card — $0");dl.type="button";
+        dl.addEventListener("click",function(){var b=document.getElementById("downloadBtn");if(b){b.scrollIntoView({behavior:"smooth",block:"center"});b.click();}});
+        pay.appendChild(dl);
+      }else{
+        LINKS[t].forEach(function(pair){
+          var a=el("a","btn btn-buy btn-gold",pair[0]);a.href=pair[1];a.rel="noopener";pay.appendChild(a);
+        });
+      }
+    }
+    /* Checkout panel: same summary + ring on the matching pay route */
+    var co=document.getElementById("checkout");
+    if(co){
+      var sum=document.getElementById("acmCheckoutSummary");
+      if(!sum){sum=el("p","acm-checkout-summary");sum.id="acmCheckoutSummary";var h=co.querySelector("h3");if(h&&h.nextSibling)co.insertBefore(sum,h.nextSibling);else co.insertBefore(sum,co.firstChild);}
+      sum.textContent="Your cart: "+c.name+" · "+c.occLabel+" · "+TYPES[t].label+" · "+TYPES[t].priceText+(isFresh?"":" — add it to your cart in the maker above before paying, so your order matches.");
+      co.querySelectorAll(".btn-buy").forEach(function(a){
+        var href=a.getAttribute("href")||"";
+        var match=(t==="premium"&&(href.indexOf("/l/bbnegg")>-1||href.indexOf("290547f082")>-1))||(t==="custom"&&href.indexOf("/l/lrbjx")>-1);
+        a.classList.toggle("acm-route-selected",!!match);
+      });
+    }
+    syncOrderProduct(t);
+    if(typeof syncOrderDesign==="function")try{syncOrderDesign();}catch(e){}
+  }
+  function addToCart(){
+    var c=cur();if(!c)return;var t=typeOf(c);
+    if(t==="free"&&c.locked)return;
+    added={id:c.id,name:c.name,occasion:c.occasion,type:t,price:TYPES[t].price,ts:Date.now()};
+    try{localStorage.setItem("acm-cart-v1",JSON.stringify(added));}catch(e){}
+    notice="";render();
+  }
+  cart.querySelector("#acmAddCart").addEventListener("click",addToCart);
+  cart.querySelector("#acmChangeDesign").addEventListener("click",function(){
+    var g=document.getElementById("designs");if(g)g.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  /* Any design/occasion change (tile, occasion button, filters,
+     surprise, trending/wish cards, restore) resets the type to the
+     honest default for the new design and stales an old cart. */
+  function watch(){
+    var c=cur();if(!c)return;
+    var key=c.id+"|"+c.occasion;
+    if(lastKey&&key!==lastKey){
+      var occChanged=lastKey.split("|")[1]!==c.occasion;
+      userType=null;
+      notice=occChanged?("Card type changed to "+c.occLabel+" — the selected design is now "+c.name+". Check it, choose your type, then add to cart."):"";
+      render();
+    }
+    lastKey=key;
+  }
+  document.addEventListener("click",function(e){
+    var t=e.target;
+    if(t.closest&&t.closest("#designs .design-btn"))setTimeout(function(){watch();render();},40);
+    if(t.closest&&t.closest(".occasion button"))setTimeout(function(){watch();render();},80);
+    /* Pricing / checkout pay buttons set the type and add the exact
+       current design to the cart before leaving for payment. */
+    var a=t.closest?t.closest("a"):null;
+    if(a){
+      var href=a.getAttribute("href")||"";
+      if(a.id==="priceFreeCta"){userType="free";render();}
+      else if(href.indexOf("/l/bbnegg")>-1||href.indexOf("290547f082")>-1){userType="premium";addToCart();}
+      else if(href.indexOf("/l/lrbjx")>-1){userType="custom";addToCart();}
+    }
+  },true);
+  var prod=document.getElementById("orderProduct");
+  if(prod)prod.addEventListener("change",function(){
+    if(syncing)return;
+    if(prod.value==="Custom Animated Card (made for you)")userType="custom";
+    else if(prod.value==="Animated Video Unlock")userType="premium";
+    else return;
+    notice="";render();
+  });
+  mount();watch();render();
+  setInterval(function(){watch();},600);
+  window.__acmCart={render:render,add:addToCart,current:cur};
+})();
+</script>
 </body>
 </html>
