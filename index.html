@@ -2327,7 +2327,7 @@ footer a{color:#FFD873!important}
 button:disabled,button:disabled *{background:#D8DCD2!important;color:#3A4A3E!important}
 </style>
 </head>
-  <body>
+  <body class="hero-visible">
 <script id="acm-round1-unlock">
 /* Round 1 (24/12/2026) P0-4: ONE unlock check for maker, cart and every
    pay button. Strict parse: the string "false" (or any junk) is locked;
@@ -9843,7 +9843,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
       requestAnimationFrame(loop);
       if (!previewVisible || document.hidden) return;
       var now = typeof ts === "number" ? ts : performance.now();
-      var minGap = (coarsePointer || window.innerWidth < 760) ? 42 : 33;
+      var minGap = (coarsePointer || window.innerWidth < 760) ? 100 : 66;
       if (now - lastPreviewDraw < minGap) return;
       lastPreviewDraw = now;
       pctx.setTransform(previewScale, 0, 0, previewScale, 0, 0);
@@ -16274,7 +16274,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
         queueFrame();
         /* Snow at 30fps looks the same and leaves the main thread to
            scrolling and the card preview. */
-        if (ts && lastFxDraw && ts - lastFxDraw < 33) return;
+        if (ts && lastFxDraw && ts - lastFxDraw < 66) return;
         lastFxDraw = ts || 0;
         var dt = Math.min(0.08, ((ts - lastT) / 1000) || 0.016);
         lastT = ts;
@@ -16912,13 +16912,16 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
           new IntersectionObserver(function (en) { tickSeen = en[0].isIntersecting; }, { rootMargin: "60px" }).observe(vp);
         }
         window.addEventListener("resize", function () { tickHalf = 0; });
-        (function tickScroll() {
+        var lastTickMove = 0;
+        (function tickScroll(ts) {
           window.requestAnimationFrame(tickScroll);
           if (paused || document.hidden || !tickSeen) return;
+          if (ts && ts - lastTickMove < 50) return;
+          lastTickMove = ts || 0;
           /* scrollWidth forces layout — measure once, not every frame */
           if (!tickHalf) tickHalf = track.scrollWidth / 2;
           if (!tickHalf) return;
-          vp.scrollLeft += 0.7;
+          vp.scrollLeft += 2.1;
           if (vp.scrollLeft >= tickHalf) vp.scrollLeft -= tickHalf;
         })();
       })();
@@ -18453,10 +18456,6 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
       phoneCv.width = 360; phoneCv.height = 450;
       phoneCv.setAttribute("aria-hidden", "true");
       art.insertBefore(phoneCv, art.firstChild);
-      var tag = document.createElement("span");
-      tag.className = "live3d-tag";
-      tag.textContent = "3D · LIVE";
-      art.appendChild(tag);
       live.push({ cv: phoneCv, scale: 0.3, design: "globecity3d" });
     }
     [[".fc-1", "globecity3d"], [".fc-2", "aurora"], [".fc-3", "goldfoil"]].forEach(function (pair) {
@@ -18488,6 +18487,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
     }
     function paintLive() {
       live.forEach(function (item) {
+        if (item.cv.getClientRects().length === 0) return;
         try {
           var c = item.cv.getContext("2d");
           c.setTransform(item.scale, 0, 0, item.scale, 0, 0);
@@ -18501,7 +18501,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
         window.requestAnimationFrame(liveLoop);
         if (!heroSeen || document.hidden || popOpen) return;
         var now = typeof ts === "number" ? ts : performance.now();
-        if (now - lastLive < 110) return;
+        if (now - lastLive < 250) return;
         lastLive = now;
         paintLive();
       })(0);
@@ -19546,7 +19546,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
     notice="";render();
   });
   mount();render();
-  setInterval(watch,700);
+  setInterval(watch,2000);
   window.__acmCart={render:render,add:addToCart,items:function(){return items;},totals:totals,current:cur,editing:function(){return editingId;}};
 })();
 </script>
@@ -20036,7 +20036,7 @@ function syncCartHeader(){
 syncCartHeader();
 document.addEventListener("input",function(){setTimeout(syncCartHeader,60);},true);
 window.addEventListener("load",syncCartHeader);
-setInterval(syncCartHeader,700);
+setInterval(syncCartHeader,2000);
 })();
 </script>
 <style id="acm-round1-footer">
@@ -20806,7 +20806,7 @@ color:#15231A!important}
       var v=valueFor(btn);
       var badge=btn.querySelector(".tile-value");
       if(!badge){badge=document.createElement("span");badge.className="tile-value";btn.appendChild(badge);}
-      badge.textContent=v===0?"FREE $0":"$"+v.toFixed(2)+" value";
+      var bt=v===0?"FREE $0":"$"+v.toFixed(2)+" value";if(badge.textContent!==bt)badge.textContent=bt;
       badge.classList.toggle("free",v===0);
       var tag=btn.querySelector(".prem-tag");
       if(tag&&v>0&&tag.textContent.indexOf("$")<0)tag.textContent=tag.textContent+" \u00b7 $"+v.toFixed(2)+" value";
@@ -20826,7 +20826,7 @@ color:#15231A!important}
   decorate();
   var grid=document.getElementById("designs");
   if(grid&&"MutationObserver" in window)new MutationObserver(function(){decorate();}).observe(grid,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-pressed"]});
-  setInterval(decorate,900);
+  setInterval(decorate,4000);
 })();
 </script>
 <style id="mission-colour-final-24-12">
@@ -21023,6 +21023,26 @@ section.block,.panel,.bundle-section{content-visibility:auto;contain-intrinsic-s
  if(hero&&"IntersectionObserver" in window){
   new IntersectionObserver(function(es){document.body.classList.toggle("hero-visible",es[0].isIntersecting);},{threshold:.12}).observe(hero);
  }
+}catch(e){}})();
+</script>
+<style id="performance-badge-fix-24-12">
+/* badge poora band, title upar jagah normal */
+html body .live3d-tag{display:none!important}
+html body .wa-card-art{padding-top:14px!important}
+/* hero par Help/Cart bilkul nahi, faint transition bhi nahi */
+body.hero-visible .help-fab,body.hero-visible #helpFab,body.hero-visible #acmHelpBtn,body.hero-visible #acmCartBtn,body.hero-visible .acm-cart-badge,body.hero-visible .cart-fab{display:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:none!important}
+/* bojh kam: blur/will-change band, band section render band */
+html body *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body main>section:not(.hero),html body .panel{content-visibility:auto;contain-intrinsic-size:auto 700px}
+</style>
+<script id="performance-badge-fix-js-24-12">
+(function(){"use strict";try{
+ var hero=document.querySelector(".hero");if(!hero)return;
+ function sync(){var r=hero.getBoundingClientRect();document.body.classList.toggle("hero-visible",r.bottom>80);}
+ sync();
+ var ticking=false;
+ window.addEventListener("scroll",function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;sync();});},{passive:true});
+ window.addEventListener("resize",sync,{passive:true});
 }catch(e){}})();
 </script>
 </body>
