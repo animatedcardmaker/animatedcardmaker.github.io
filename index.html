@@ -19180,7 +19180,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
     var alreadyUnlocked=(typeof window.isUnlocked==="function"&&window.isUnlocked());
     var premiumItems=items.filter(function(it){return it.type==="premium";}).length;
     var total=(premiumCards&&!alreadyUnlocked?4.99:0)+customCards*9.99;
-    var listTotal=(alreadyUnlocked?0:premiumItems*4.99)+customCards*9.99;
+    var listTotal=(alreadyUnlocked?0:premiumCards*4.99)+customCards*9.99;
     return {count:count,premiumCards:premiumCards,customCards:customCards,freeCards:freeCards,total:total,saved:listTotal-total};
   }
   var cart=el("div","acm-cart");cart.id="acmCart";
@@ -19309,7 +19309,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
       minus.addEventListener("click",function(){if(it.qty>1)it.qty--;save();render();});
       plus.addEventListener("click",function(){if(it.qty<20)it.qty++;save();render();});
       qty.appendChild(minus);qty.appendChild(qn);qty.appendChild(plus);side.appendChild(qty);
-      side.appendChild(el("strong","acm-item-price",it.type==="custom"?money(9.99*it.qty):it.type==="premium"?"in Unlock":"$0"));
+      side.appendChild(el("strong","acm-item-price",it.type==="custom"?money(9.99*it.qty):it.type==="premium"?((typeof window.isUnlocked==="function"&&window.isUnlocked())?"$0 \u00b7 unlocked":"$0 extra \u00b7 in Unlock"):"$0"));
       var edit=el("button","ghost-btn","✏️ Edit");edit.type="button";
       edit.addEventListener("click",function(){loadItem(it);});
       side.appendChild(edit);
@@ -19328,7 +19328,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
     var tt=totals();
     badge.textContent="🛒 Cart ("+tt.count+") · "+money(tt.total);
     badge.style.display=tt.count?"":"none";
-    if(!items.length){box.innerHTML="";return;}
+    if(!items.length){box.innerHTML="";syncStaticCheckout(tt);return;}
     var lines=[];
     if(tt.freeCards)lines.push("Free cards × "+tt.freeCards+" — $0");
     if(tt.premiumCards)lines.push((typeof window.isUnlocked==="function"&&window.isUnlocked())?"Premium HD Unlock — Already unlocked on this device — $0.00":"Premium HD Unlock × 1 (covers "+tt.premiumCards+" premium card"+(tt.premiumCards>1?"s":"")+" + all 750 designs) — $4.99");
@@ -19337,7 +19337,8 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
     var ul=el("ul","acm-totals");
     lines.forEach(function(l){ul.appendChild(el("li","",l));});
     box.appendChild(ul);
-    box.appendChild(el("p","acm-subtotal","Subtotal: "+money(tt.total)+(tt.saved>0?"  ·  You save "+money(tt.saved)+" — Premium Unlock is paid once, not per card.":"")));
+    box.appendChild(el("p","acm-subtotal","Subtotal: "+money(tt.total)+(tt.saved>0?"  \u00b7  Premium Unlock is paid once, not per card (not "+money(4.99*tt.premiumCards)+" for "+tt.premiumCards+" cards).":"")));
+    box.appendChild(el("p","acm-grand-total","Total to pay: "+money(tt.total)));
     /* checkout summary + order form carry the whole cart */
     var co=document.getElementById("checkout");
     if(co){
@@ -19352,6 +19353,29 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
     if(bd)bd.value=items.map(function(it,i){
       return (i+1)+". "+(it.recipient||"(recipient)")+" — "+(OCC[it.occasion]||it.occasion)+" — "+it.name+" ("+it.id+") — "+TYPES[it.type].label+" × "+it.qty+" — Message: "+(it.message||"(none)")+(it.sender?" — From: "+it.sender:"");
     }).join("\n");
+    syncStaticCheckout(tt);
+  }
+  function syncStaticCheckout(tt){
+    var co=document.getElementById("checkout");if(!co)return;
+    var unlocked=(typeof window.isUnlocked==="function"&&window.isUnlocked());
+    var has=items.length>0;
+    co.querySelectorAll(".checkout-btns a").forEach(function(a){
+      var href=a.getAttribute("href")||"";
+      var isPrem=href.indexOf("/l/bbnegg")>-1||href.indexOf("290547f082")>-1;
+      var isCustom=href.indexOf("/l/lrbjx")>-1;
+      if(!has){a.style.display="";return;}
+      if(isPrem)a.style.display=(tt.premiumCards&&!unlocked)?"":"none";
+      if(isCustom){a.style.display=tt.customCards?"":"none";
+        if(tt.customCards)a.textContent="Make it for me \u2014 Gumroad $9.99 \u00d7 "+tt.customCards+" = "+money(9.99*tt.customCards);}
+    });
+    var note=document.getElementById("acmCheckoutState");
+    if(!note){note=el("p","acm-checkout-state");note.id="acmCheckoutState";
+      var btns=co.querySelector(".checkout-btns");if(btns&&btns.parentNode)btns.parentNode.insertBefore(note,btns.nextSibling);}
+    if(!has){note.textContent="";note.style.display="none";return;}
+    note.style.display="";
+    if(tt.freeCards&&!tt.premiumCards&&!tt.customCards)note.textContent="Your cart is free \u2014 Total to pay: $0.00. No payment button needed; download your free card above.";
+    else if(unlocked&&tt.premiumCards&&!tt.customCards)note.textContent="Already unlocked on this device \u2713 \u2014 Total to pay: $0.00. No second $4.99 payment.";
+    else note.textContent="Cart total to pay: "+money(tt.total)+(tt.premiumCards&&tt.customCards&&!unlocked?" (Premium Unlock $4.99 once + Custom "+money(9.99*tt.customCards)+", two checkouts)":"")+(unlocked&&tt.premiumCards?" (Premium already unlocked \u2014 $0.00)":"")+".";
   }
   function renderPay(){
     var pay=document.getElementById("acmCartPay");if(!pay)return;pay.innerHTML="";
@@ -19366,7 +19390,8 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
     }else if(tt.premiumCards)LINKS.premium.forEach(function(pair){
       var a=el("a","btn btn-buy btn-gold",pair[0]);a.href=pair[1];a.rel="noopener";pay.appendChild(a);});
     if(tt.customCards)LINKS.custom.forEach(function(pair){
-      var a=el("a","btn btn-buy btn-gold",pair[0]+(tt.customCards>1?" × "+tt.customCards+" = "+money(9.99*tt.customCards):""));a.href=pair[1];a.rel="noopener";pay.appendChild(a);});
+      var a=el("a","btn btn-buy btn-gold",pair[0]+" \u00d7 "+tt.customCards+" = "+money(9.99*tt.customCards));a.href=pair[1];a.rel="noopener";pay.appendChild(a);});
+    if(tt.premiumCards&&tt.customCards&&!(typeof window.isUnlocked==="function"&&window.isUnlocked()))pay.appendChild(el("span","acm-pay-note","Two checkouts: Premium Unlock "+money(4.99)+" once + Custom "+money(9.99*tt.customCards)+" = Total "+money(tt.total)+"."));
     pay.appendChild(el("span","acm-pay-note","Pay once per product above. Gumroad key unlocks instantly here; Custom cards come by email within 24 hours. Your cart (designs, people, messages) is saved on this device and goes in your order email."));
   }
   function syncOrderProduct(t){
@@ -19678,7 +19703,7 @@ function cartTotals(items){
     if(it.type==="custom")custom+=q;else if(it.type==="premium")premium+=q;else free+=q;});
   var unlocked=(typeof window.isUnlocked==="function"&&window.isUnlocked());
   var total=(premium&&!unlocked?4.99:0)+custom*9.99;
-  return{free:free,premium:premium,custom:custom,count:count,total:total};
+  return{free:free,premium:premium,custom:custom,count:count,total:total,unlocked:unlocked};
 }
 function money(n){return "$"+n.toFixed(2);}
 function syncCartHelp(){
@@ -19690,8 +19715,8 @@ function syncCartHelp(){
     if(!note){note=document.createElement("div");note.id="acmCartHelpNote";note.className="acm-cart-note";pay.appendChild(note);}
     var lines=["Cart total: <strong>"+money(tt.total)+"</strong>."];
     if(tt.custom>1)lines.push("Custom cards: on the Gumroad checkout page, set the quantity to <strong>"+tt.custom+"</strong> so it matches "+money(tt.custom*9.99)+" for "+tt.custom+" custom cards. Check the quantity and total on Gumroad before you pay.");
-    if(tt.custom&&tt.premium)lines.push("This cart has two products, so checkout is in two steps: pay the $4.99 Unlock once, then pay for the custom card(s). Keep both order IDs for your order email.");
-    if(tt.premium)lines.push("Premium Unlock is paid once ($4.99) for all premium cards in this cart, not per card.");
+    if(tt.custom&&tt.premium&&!tt.unlocked)lines.push("This cart has two products, so checkout is in two steps: pay the $4.99 Unlock once, then pay for the custom card(s). Keep both order IDs for your order email.");
+    if(tt.premium)lines.push(tt.unlocked?"Premium is already unlocked on this device \u2014 $0.00, no second $4.99 payment.":"Premium Unlock is paid once ($4.99) for all premium cards in this cart, not per card.");
     lines.push("After payment succeeds, send the order email below (it carries this cart total), then clear the cart with the button under it. Do not clear the cart before payment succeeds.");
     note.innerHTML=lines.join("<br>");
     /* Order email amount sync: bundleDetails carries the cart total line */
@@ -19699,7 +19724,7 @@ function syncCartHelp(){
     if(bd&&bd.value&&bd.value.indexOf("Cart total:")<0){
       bd.value=bd.value+"\nCart total: "+money(tt.total)
         +(tt.custom?" (Custom "+tt.custom+" x $9.99 = "+money(tt.custom*9.99)+")":"")
-        +(tt.premium?" (Premium Unlock $4.99 once)":"");
+        +(tt.premium?(tt.unlocked?" (Premium already unlocked - $0.00)":" (Premium Unlock $4.99 once)"):"");
     }
     /* Clear-after-payment button (manual, with confirm; never auto) */
     if(!document.getElementById("acmClearCart")){
@@ -20331,6 +20356,175 @@ try{
     document.querySelectorAll(".acm-reveal:not(.acm-in)").forEach(function(el){el.classList.add("acm-in");});
   },2600);
 }catch(e){}
+})();
+</script>
+<style id="cart-pricing-fix-24-12">
+.acm-grand-total{font-size:1.45rem;font-weight:900;color:#9E1830;margin:8px 0 0;line-height:1.2}
+.acm-totals li{margin:4px 0;overflow-wrap:anywhere}
+.acm-cart-pay a,.acm-cart-pay button{flex:1 1 230px;text-align:center;min-height:52px}
+.acm-item-price{white-space:nowrap;font-weight:900;color:#9E1830}
+.acm-checkout-state{margin:10px 0 0;padding:12px;border:2px solid #1e7d46;border-radius:12px;background:rgba(30,125,70,.08);font-weight:800;font-size:1.05rem}
+.acm-cart-badge{max-width:calc(100vw - 28px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){.acm-cart-pay a,.acm-cart-pay button{flex-basis:100%}.acm-grand-total{font-size:1.3rem}.acm-item-side{justify-items:start}.acm-totals{padding-left:18px}}
+</style>
+<style id="select-price-delivery-24-12">
+.acm-sel-price{margin:0 0 12px;padding:12px 14px;border:2px solid #1e7d46;border-radius:12px;background:#eef7ee;color:#14231A;font-weight:800;font-size:1.02rem;line-height:1.45}
+.acm-sel-price small{display:block;font-weight:600;color:#24382B;margin-top:2px}
+.acm-delivery-steps{margin:14px 0 0;padding:14px 16px;border:2px solid #14532d;border-radius:14px;background:#fff;color:#14231A}
+.acm-delivery-steps h4{margin:0 0 8px;font-size:1.05rem;color:#0D3A20}
+.acm-delivery-steps ol{margin:0;padding-left:22px;line-height:1.65}
+.acm-delivery-steps .btn{margin-top:10px;min-height:48px}
+.acm-cart-delivery{flex-basis:100%;margin:10px 0 0;padding:11px 13px;border:1.5px solid #14532d;border-radius:12px;background:#eef7ee;color:#14231A;font-weight:700;line-height:1.5}
+.acm-delivered{margin:12px 0;padding:14px 16px;border:2px solid #1e7d46;border-radius:14px;background:#eef7ee;color:#14231A;font-weight:800;line-height:1.5}
+.acm-delivered .btn{margin:8px 8px 0 0;min-height:48px}
+@media(max-width:640px){.acm-delivery-steps .btn,.acm-delivered .btn{width:100%;text-align:center}}
+</style>
+<script id="select-price-delivery-js-24-12">
+/* Select-price sync + delivery clarity (24/12/2026).
+   Bug: once a card type was chosen (or a cart existed), selecting a
+   different design kept the old type/price on screen - a free design
+   still showed Premium $4.99 and a premium design could still show
+   Free. Now every design pick (grid, search result, mini tile,
+   template) and every occasion change re-matches the type to the
+   design: Free design = Free $0, Premium design = Premium HD $4.99
+   once. Custom stays Custom ($9.99 per card) because that is a
+   service choice, not a design price. The selected-price line always
+   names the design, badge and price together, and explains that one
+   $4.99 Unlock covers all 750 premium designs - that is why every
+   premium design shows the same $4.99, it is not a stuck price. */
+(function(){
+"use strict";
+var PICKS=".design-btn,.pf-tile,.rail-tile,.collage-tile,.tpl-card,.trend-card,.sample-card,.float-card,.wish-live-card";
+function cur(){try{return window.__acmCart&&window.__acmCart.current?window.__acmCart.current():null;}catch(e){return null;}}
+function pressedType(){var b=document.querySelector('.acm-type[aria-pressed="true"]');return b?b.getAttribute("data-acm-type"):null;}
+function priceText(c,t){
+  if(t==="custom")return {main:"✓ Selected: "+c.name+" · Custom — $9.99 per card",
+    sub:"We make this 1 finished card for you and email it within 24 hours after payment."};
+  if(c.locked||t==="premium")return {main:"✓ Selected: "+c.name+" · PREMIUM HD — $4.99 once",
+    sub:"One $4.99 Unlock covers all 750 premium designs, so every premium design shows the same $4.99 — you never pay per design. Preview is free; pay only for the clean download."};
+  return {main:"✓ Selected: "+c.name+" · FREE — $0",
+    sub:"This is one of the 4 free designs. Download the picture free, no payment needed."};
+}
+function ensurePriceLine(){
+  var cart=document.getElementById("acmCart");if(!cart)return null;
+  var line=document.getElementById("acmSelPrice");
+  if(!line){
+    line=document.createElement("p");line.id="acmSelPrice";line.className="acm-sel-price";
+    line.setAttribute("role","status");line.setAttribute("aria-live","polite");
+    var row=cart.querySelector(".acm-cart-row");
+    if(row&&row.nextSibling)cart.insertBefore(line,row.nextSibling);
+    else cart.appendChild(line);
+  }
+  return line;
+}
+function updatePriceLine(){
+  var c=cur();if(!c)return;
+  var t=pressedType()||(c.locked?"premium":"free");
+  var p=priceText(c,t);
+  var line=ensurePriceLine();
+  if(line)line.innerHTML="";
+  if(line){
+    line.appendChild(document.createTextNode(p.main));
+    var sm=document.createElement("small");sm.textContent=p.sub;line.appendChild(sm);
+  }
+  var bar=document.getElementById("selConfirm");
+  if(bar)bar.textContent=p.main+". "+p.sub;
+}
+function syncTypeToDesign(){
+  var c=cur();if(!c)return;
+  var t=pressedType();
+  if(t!=="custom"){
+    var want=c.locked?"premium":"free";
+    if(t!==want){
+      var btn=document.querySelector('.acm-type[data-acm-type="'+want+'"]');
+      if(btn)btn.click();
+    }
+  }
+  updatePriceLine();
+}
+document.addEventListener("click",function(e){
+  if(!e.target||!e.target.closest)return;
+  if(e.target.closest(PICKS)||e.target.closest(".occasion button")){
+    setTimeout(syncTypeToDesign,60);
+    setTimeout(syncTypeToDesign,280);
+  }else if(e.target.closest(".acm-type")){
+    setTimeout(updatePriceLine,40);
+  }
+},true);
+/* Price line follows any design/type change, however it happened. */
+var lastKey="";
+setInterval(function(){
+  var c=cur();if(!c)return;
+  var key=c.id+"|"+c.occasion+"|"+(pressedType()||"");
+  if(key!==lastKey){lastKey=key;updatePriceLine();}
+},600);
+/* Delivery steps right beside the payment buttons, so the buyer sees
+   exactly where the card arrives before paying. */
+function openKeyBox(){
+  var panel=document.getElementById("unlockPanel");
+  if(panel){panel.open=true;panel.scrollIntoView({behavior:"smooth",block:"center"});}
+  var input=document.getElementById("licenseKey");
+  if(input)setTimeout(function(){input.focus({preventScroll:true});},450);
+}
+try{
+  var co=document.getElementById("checkout");
+  if(co&&!document.getElementById("acmDeliverySteps")){
+    var box=document.createElement("div");
+    box.id="acmDeliverySteps";box.className="acm-delivery-steps";
+    box.innerHTML="<h4>After payment — where your card is delivered</h4>"
+      +"<ol>"
+      +"<li><strong>Pay</strong> with the Gumroad or Ko-fi button above (secure checkout on their site).</li>"
+      +"<li><strong>Gumroad:</strong> your unique license key is shown instantly on the receipt / in your Gumroad library. <strong>Ko-fi:</strong> your unique code is sent to your email after we check the order. <strong>Custom $9.99:</strong> the finished card itself is emailed to you within 24 hours.</li>"
+      +"<li><strong>Come back to this page</strong> and paste your key in the unlock box — it activates once, on this device.</li>"
+      +"<li><strong>Download here:</strong> your clean card picture and animated video download right on this page, no store line, again and again on this device.</li>"
+      +"</ol>";
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="btn btn-buy btn-gold";
+    btn.textContent="I paid — enter my key here";
+    btn.addEventListener("click",openKeyBox);
+    box.appendChild(btn);
+    var btns=co.querySelector(".checkout-btns");
+    if(btns&&btns.parentNode)btns.parentNode.insertBefore(box,btns.nextSibling);
+    else co.appendChild(box);
+  }
+  var pay=document.getElementById("acmCartPay");
+  if(pay&&!document.getElementById("acmCartDelivery")){
+    var note=document.createElement("p");
+    note.id="acmCartDelivery";note.className="acm-cart-delivery";
+    note.textContent="Delivery: Gumroad key arrives instantly — paste it on this page and download your clean card here. Ko-fi code comes by email. Custom cards are emailed within 24 hours.";
+    pay.parentNode.insertBefore(note,pay.nextSibling);
+  }
+  var summary=document.querySelector("#unlockPanel summary");
+  if(summary)summary.textContent="Paid already? Paste your key here — your card downloads on this page";
+}catch(e){}
+/* After a real key verifies, show the delivery right here. This only
+   reacts to the existing verified-unlock state; it never unlocks
+   anything by itself. */
+var deliveredShown=false;
+setInterval(function(){
+  try{
+    if(deliveredShown)return;
+    var unlocked=(typeof state!=="undefined"&&state.unlocked)||
+      (typeof window.isUnlocked==="function"&&window.isUnlocked());
+    if(!unlocked)return;
+    deliveredShown=true;
+    var panel=document.getElementById("unlockPanel");
+    if(!panel||document.getElementById("acmDelivered"))return;
+    var box=document.createElement("div");
+    box.id="acmDelivered";box.className="acm-delivered";
+    box.appendChild(document.createTextNode("Unlocked ✓ — your card is delivered right here on this page. Download the clean picture or animated video now, as many times as you like on this device."));
+    var b1=document.createElement("button");b1.type="button";b1.className="btn btn-buy btn-gold";
+    b1.textContent="Download clean card picture";
+    b1.addEventListener("click",function(){var b=document.getElementById("downloadBtn");if(b){b.scrollIntoView({behavior:"smooth",block:"center"});b.click();}});
+    var b2=document.createElement("button");b2.type="button";b2.className="btn btn-buy";
+    b2.textContent="Download animated video";
+    b2.addEventListener("click",function(){var b=document.getElementById("videoBtn");if(b){b.scrollIntoView({behavior:"smooth",block:"center"});b.click();}});
+    box.appendChild(document.createElement("br"));box.appendChild(b1);box.appendChild(b2);
+    panel.parentNode.insertBefore(box,panel.nextSibling);
+  }catch(e){}
+},800);
+setTimeout(updatePriceLine,500);
+window.__acmSelectPrice={sync:syncTypeToDesign,update:updatePriceLine,priceText:priceText};
 })();
 </script>
 </body>
