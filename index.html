@@ -951,7 +951,7 @@ canvas,.design-btn,.tpl-card,.sample-card,.rail-tile,.pf-tile,.collage-tile,.pre
 canvas{-webkit-user-select:none;user-select:none}
 html.shot-guard canvas:not(#seasonCanvas){filter:blur(22px)!important}
 @media print{html.shot-guard canvas:not(#seasonCanvas){filter:blur(22px)!important}}
-</style>
+.design-btn[data-style="3d"]{border-color:#7c3aed}.design-btn[data-style="elegant"]{border-color:#c99a1e}.design-btn[data-style="fun"]{border-color:#e0566b}.design-btn[data-style="kids"]{border-color:#1faa55}.design-btn[data-style="romantic"]{border-color:#d6336c}.design-btn[data-style="retro"]{border-color:#b45309}.design-btn[data-style="party"]{border-color:#2563eb}.design-btn[data-style="illustrated"]{border-color:#0e7490}.design-btn[data-style="dreamy"]{border-color:#a78bfa}.design-btn[data-style="modern"]{border-color:#111827}.design-btn[data-style="classic"]{border-color:#14532d}.design-btn[data-style="family"]{border-color:#ea580c}</style>
 <style>
 /* ===== v39 fill + compact: no dead space, far less scrolling ===== */
 .topbar .site-bar{padding:6px 0;gap:6px 14px}
@@ -1297,7 +1297,7 @@ html[data-route="home"]:not(.home-more-open) :is(#templates,#trending,#wish-wall
 .panel+.panel{margin-top:11px}
 .panel .hint{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px}
 .design-btn canvas{aspect-ratio:4/3.6;object-fit:cover}
-.design-btn .style-tag{display:none}
+.design-btn .style-tag{display:inline-block;background:#14532d;color:#fff;border-radius:999px;padding:1px 7px;font-size:.62rem;font-weight:800}
 .design-btn .dname{font-size:.74rem}
 .field{margin-top:10px}
 #message{min-height:76px}
@@ -2496,7 +2496,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
             </div>
             <div class="design-tools-row"><p class="design-count" id="designCount" role="status"></p><button type="button" class="ghost-btn" id="clearFilters" hidden>Clear search &amp; filters</button><button type="button" class="ghost-btn" id="surpriseBtn">Surprise me</button></div>
             <p id="freeNote" hidden style="margin:4px 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)"><strong>Preview is free here.</strong> The 4 free-download designs are under <button type="button" class="ghost-btn" id="freeNoteGo" style="min-height:36px;padding:4px 12px">Christmas &amp; New Year — see free designs</button> Every design in this occasion is Premium HD, included in the one-time $4.99 Unlock.</p>
-            <div class="designs" id="designs"><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div></div>
+            <div id="segmentBar" style="display:grid;gap:8px;margin:10px 0"><div style="background:#fff8e1;border:2px solid #c99a1e;border-radius:14px;padding:12px"><b>Every style is different — pick your segment:</b><br>🆓 <b>Free Basic $0</b> — 4 starter designs, PNG picture, small store line. Best to try.<br>⭐ <b>Premium HD $4.99 once</b> — all 750 designs (3D, Elegant foil, Fun, Kids, Romantic, Retro, Illustrated, Party), clean 1080×1920 animated video, your photo + voice, no store line. Best value: one payment, every style.<br>🎁 <b>Custom $9.99 once</b> — we make 1 finished card for 1 person, professional voice, by email in 24 hours. Best gift, zero effort.</div></div><div class="designs" id="designs"><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div></div>
             <button type="button" class="ghost-btn design-more" id="designMore" hidden>Show more designs</button>
           </div>
 
@@ -9724,7 +9724,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "design-btn";
-        btn.setAttribute("data-design-id", d.id);
+        btn.setAttribute("data-design-id", d.id);btn.setAttribute("data-style",(d.style||"Classic").toLowerCase());
         btn.setAttribute("aria-pressed", d.id === state.design ? "true" : "false");
         var c = document.createElement("canvas");
         c.width = 300; c.height = 375;
