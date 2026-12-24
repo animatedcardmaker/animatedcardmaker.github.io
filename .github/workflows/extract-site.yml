@@ -1,19 +1,15 @@
 name: Extract site zip
-
 on:
   push:
     branches: [main]
     paths:
-      - "card-site-github-canonical-23-12-2026.zip"
+      - 'card-site-deploy-one-time-code-24-12-2026.zip'
   workflow_dispatch:
-
-permissions:
-  contents: write
-
 concurrency:
   group: extract-site
   cancel-in-progress: false
-
+permissions:
+  contents: write
 jobs:
   extract:
     runs-on: ubuntu-latest
@@ -23,7 +19,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ZIP="card-site-github-canonical-23-12-2026.zip"
+          ZIP="card-site-deploy-one-time-code-24-12-2026.zip"
           if [ ! -f "$ZIP" ]; then
             echo "Zip not present (already extracted); nothing to do."
             exit 0
@@ -31,7 +27,7 @@ jobs:
           python3 - <<'PY'
           import os, shutil, zipfile
           from pathlib import Path
-          zip_name = "card-site-github-canonical-23-12-2026.zip"
+          zip_name = "card-site-deploy-one-time-code-24-12-2026.zip"
           root = Path.cwd()
           with zipfile.ZipFile(zip_name) as z:
               names = [n for n in z.namelist() if n and not n.endswith('/') and '__MACOSX/' not in n and not n.endswith('.DS_Store')]
@@ -71,5 +67,5 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "Extract full site from card-site-github-canonical-23-12-2026.zip"
+          git commit -m "Extract full site from card-site-deploy-one-time-code-24-12-2026.zip"
           git push
