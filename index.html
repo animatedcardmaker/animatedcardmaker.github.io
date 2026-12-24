@@ -2138,6 +2138,18 @@ footer a{color:#f0cd6b}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(prefers-color-scheme:dark){:root{--bg:#0a1710;--surface:#13261b;--surface-2:#1a3324;--ink:#f2f7f0;--ink-soft:#bcd2bc;--line:#33513c}.ms-card{background:#fffdf8!important}}
 </style>
+<style id="merged-header-overlap-fix-24-12">
+/* merged: professional look + multi-cart pattern + header overlap fix */
+.topbar{position:relative!important;z-index:90!important}
+.hero{position:relative!important;overflow:hidden!important;isolation:isolate}
+.hero-grid,.hero-cta,.hero-stats{position:relative!important;z-index:2!important}
+.santa-fly,.santa-banner{z-index:0!important;pointer-events:none!important;max-width:190px!important}
+.santa-fly{top:8px!important;right:12px!important}
+.santa-banner{top:8px!important;right:12px!important;width:150px!important}
+.fchip,.aud-chip,.filter-row,.design-filters{position:relative!important;z-index:5!important}
+.hero p,.hero .trust-line,.pricing .trust-line{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+@media(max-width:760px){.santa-fly{width:112px!important;top:4px!important;right:6px!important;opacity:.92!important}.santa-banner{width:104px!important;top:4px!important;right:6px!important}.hero{padding-top:64px!important}}
+</style>
 </head>
   <body>
     <canvas id="seasonCanvas" aria-hidden="true"></canvas>
