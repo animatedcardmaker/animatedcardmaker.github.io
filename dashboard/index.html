@@ -23,24 +23,24 @@ input{width:100%;font-size:30px;text-align:center;letter-spacing:10px;padding:15
 .go{background:#ffd166;border:0;border-radius:99px;padding:13px 28px;font-weight:900;cursor:pointer;margin-top:16px}
 a{color:#8ecae6}
 </style></head><body><div class="bg"></div>
-<div id="lock"><h1>Private Dashboard</h1><p>Sirf owner ke liye. PIN dalo.</p><input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••"><button class="go" onclick="unlock()">Kholo</button><p id="err"></p></div>
+<div id="lock"><h1>Private Dashboard</h1><p>Owner access only. Please enter your PIN.</p><input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••"><button class="go" onclick="unlock()">Open dashboard</button><p id="err"></p></div>
 <div class="wrap" id="app" style="display:none">
-<header><div><h1><span class="live">●</span> Website Real-Time Data</h1><p>Har 10 second fresh · <span id="t"></span></p></div><div class="pill">Sale $0 · 17/12/2026 check</div></header>
+<header><div><h1><span class="live">●</span> Website Real-Time Data</h1><p>Refreshes every 10 seconds · <span id="t"></span></p></div><div class="pill">Sale $0 · 17/12/2026 check</div></header>
 <div class="grid" id="g"></div>
-<div class="panel"><div class="tabs"><button id="b-all" onclick="setMode('all')">Sab</button><button id="b-host" onclick="setMode('host')">Hosting</button><button id="b-country" onclick="setMode('country')">Desh</button></div>
+<div class="panel"><div class="tabs"><button id="b-all" onclick="setMode('all')">All</button><button id="b-host" onclick="setMode('host')">Hosting</button><button id="b-country" onclick="setMode('country')">Countries</button></div>
 <h2 id="ct">Live graph</h2><canvas id="chart" height="110"></canvas></div>
-<div class="panel"><h2 id="bt">Hosting + Desh</h2><div id="bars"></div></div>
-<div class="panel"><h2>Roz ka data</h2><div id="daily"></div></div>
-<p><a href="https://animatedcardmaker.github.io/">Cloudflare</a> · <a href="https://animatedcardmaker.github.io/">GitHub</a> · <a href="https://animatedcardmaker.netlify.app/">Netlify</a> · Ek device, ek din, ek count</p>
+<div class="panel"><h2 id="bt">Hosting and countries</h2><div id="bars"></div></div>
+<div class="panel"><h2>Daily data</h2><div id="daily"></div></div>
+<p><a href="https://animatedcardmaker.github.io/">Cloudflare</a> · <a href="https://animatedcardmaker.github.io/">GitHub</a> · <a href="https://animatedcardmaker.netlify.app/">Netlify</a> · One count per device per day</p>
 </div>
 <script>
 const HASH="6acc02dec230e6bf9aadc9380b6faf1f0b4e5350c6f4556e5c9b77af28e05d47";let mode="all",data={},chart;
-const names=[["visits","Kul visitor"],["cards","Card bane"],["free-downloads","Free download"],["unlock-clicks","Unlock click"],["custom-clicks","Custom click"]];
+const names=[["visits","Total visitors"],["cards","Cards created"],["free-downloads","Free download"],["unlock-clicks","Unlock click"],["custom-clicks","Custom click"]];
 const hosts=[["host-animatedcardmaker-pages-dev","Cloudflare"],["host-animatedcardmaker-github-io","GitHub"],["host-animatedcardmaker-netlify-app","Netlify"]];
 const countries=[["country-IN","India"],["country-US","America"],["country-NL","Netherlands"],["country-DE","Germany"],["country-ES","Spain"],["country-PT","Portugal"],["country-GB","UK"],["country-CA","Canada"]];
 const all=[...names,...hosts,...countries];
 try{data=JSON.parse(localStorage.getItem("last")||"{}")}catch(e){}
-async function unlock(){let pin=document.getElementById("pin").value;let b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("acm-dashboard-"+pin));let hex=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");if(hex===HASH){sessionStorage.ok=1;show()}else err.textContent="Galat PIN"}
+async function unlock(){let pin=document.getElementById("pin").value;let b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("acm-dashboard-"+pin));let hex=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");if(hex===HASH){sessionStorage.ok=1;show()}else err.textContent="Incorrect PIN"}
 function show(){lock.style.display="none";app.style.display="block";draw();load();setInterval(load,10000)}
 if(sessionStorage.ok)show();
 pin.addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
@@ -50,14 +50,14 @@ function draw(){
  ["all","host","country"].forEach(m=>document.getElementById("b-"+m).className=m===mode?"on":"");
  g.innerHTML=names.map(([k,l],i)=>`<div class="card" style="animation-delay:${i*0.08}s"><div class="n">${data[k]??"…"}</div><div class="l">${l}</div><div class="d">live</div></div>`).join("");
  let rows=mode==="host"?hosts:mode==="country"?countries:[...hosts,...countries];
- bt.textContent=mode==="host"?"Har hosting ka visitor":mode==="country"?"Desh":"Hosting + Desh";
+ bt.textContent=mode==="host"?"Visitors by hosting provider":mode==="country"?"Visitors by country":"Hosting and countries";
  let max=Math.max(1,...rows.map(([k])=>data[k]||0));
  bars.innerHTML=rows.map(([k,l])=>`<div class="row"><span>${l}</span><b>${data[k]??"…"}</b></div><div class="bar"><div class="fill" style="width:${Math.round((data[k]||0)/max*100)}%"></div></div>`).join("");
  let hist=JSON.parse(localStorage.getItem("hist")||"[]");
  if(chart)chart.destroy();
  chart=new Chart(document.getElementById("chart"),{type:mode==="all"?"line":"bar",data:{labels:mode==="all"?hist.map((_,i)=>i+1):rows.map(r=>r[1]),datasets:[{label:mode==="all"?"Visitor":"Count",data:mode==="all"?hist:rows.map(([k])=>data[k]||0),borderColor:"#ffd166",backgroundColor:"#22c7a988",fill:true,tension:.45,borderWidth:3,pointRadius:0}]},options:{animation:{duration:900,easing:"easeOutQuart"},plugins:{legend:{labels:{color:"#fff"}}},scales:{x:{ticks:{color:"#cfe"}},y:{ticks:{color:"#cfe"}}}}});
  let daily=JSON.parse(localStorage.getItem("daily")||"{}");
- document.getElementById("daily").innerHTML="<table><tr><th>Tareekh</th><th>Visitor</th><th>Card</th><th>Download</th><th>Unlock</th></tr>"+Object.keys(daily).sort().reverse().slice(0,30).map(d=>`<tr><td>${d}</td><td>${daily[d].visits}</td><td>${daily[d].cards}</td><td>${daily[d].downloads}</td><td>${daily[d].unlock}</td></tr>`).join("")+"</table>";
+ document.getElementById("daily").innerHTML="<table><tr><th>Date</th><th>Visitor</th><th>Card</th><th>Download</th><th>Unlock</th></tr>"+Object.keys(daily).sort().reverse().slice(0,30).map(d=>`<tr><td>${d}</td><td>${daily[d].visits}</td><td>${daily[d].cards}</td><td>${daily[d].downloads}</td><td>${daily[d].unlock}</td></tr>`).join("")+"</table>";
 }
 async function load(){
  let vals=await Promise.all(all.map(([k])=>get(k)));all.forEach(([k],i)=>data[k]=vals[i]);
@@ -66,6 +66,6 @@ async function load(){
  let day=new Date().toISOString().slice(0,10);let daily=JSON.parse(localStorage.getItem("daily")||"{}");
  daily[day]={visits:data.visits,cards:data.cards,downloads:data["free-downloads"],unlock:data["unlock-clicks"]};
  localStorage.setItem("daily",JSON.stringify(daily));
- t.textContent="Last fresh "+new Date().toLocaleTimeString("en-IN");draw();
+ t.textContent="Last refreshed "+new Date().toLocaleTimeString("en-IN");draw();
 }
 </script></body></html>
