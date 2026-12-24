@@ -2309,7 +2309,6 @@ body.subpage footer{background:none;color:var(--ink-soft);margin-top:36px;paddin
             <button type="button" id="themeXmas" aria-pressed="false" aria-label="Christmas theme" title="Christmas"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l4.5 6h-2.6L19 14H5l5.1-6H7.5z" fill="currentColor"/><path d="M10.8 14h2.4l.7 5h-3.8z" fill="currentColor"/></svg>Christmas</button>
             <button type="button" id="themeNY" aria-pressed="false" aria-label="New Year theme" title="New Year"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z" fill="currentColor"/></svg>New Year</button>
           </div>
-          <a class="store-btn" href="#/store" data-navroute="store">Our Store</a>
         </div>
       </div>
     </div>
@@ -9832,8 +9831,7 @@ body.subpage footer{background:none;color:var(--ink-soft);margin-top:36px;paddin
       cctx.scale(0.25, 0.25);
       var keepDesign = state.design, keepMsg = state.message, keepRec = state.recipient, keepSen = state.sender;
       drawCard(cctx, {
-        occasion: d.occasion, design: d.id, recipient: "Emma", sender: "Alex",
-        message: d.occasion === "newyear" ? "Wishing you a bright, happy and healthy year ahead." : "Wishing you warmth, laughter and love this Christmas.",
+        occasion: d.occasion, design: d.id, recipient: "", sender: "", message: "",
         photo: null, hideFooter: false
       }, 1.1);
       state.design = keepDesign; state.message = keepMsg; state.recipient = keepRec; state.sender = keepSen;
@@ -18875,7 +18873,6 @@ body.subpage footer{background:none;color:var(--ink-soft);margin-top:36px;paddin
 })();
 </script>
 <script>try{var h=location.hostname,k="acm-host-"+h+"-"+new Date().toISOString().slice(0,10);if(!localStorage.getItem(k)){localStorage.setItem(k,"1");fetch("https://abacus.jasoncameron.dev/hit/animatedcardmaker/host-"+h.replace(/[^a-z0-9]/gi,"-")).catch(function(){})}}catch(e){}</script>
-<nav class="ms-sticky" aria-label="Quick start"><a class="ms-s-free" href="#maker">Try free</a><a class="ms-s-unlock" href="#checkout">Unlock $4.99 once</a></nav>
 <script>(function(){var el=document.getElementById('masterUrgency');if(!el)return;var n=new Date(),y=n.getFullYear(),x=new Date(y,11,25),ny=new Date(y+1,0,1);function d(t){return Math.ceil((t-new Date(y,n.getMonth(),n.getDate()))/86400000)}if(n<x){var c=d(x);el.textContent=c===1?'Christmas is tomorrow \u2014 make your card now and send it in minutes.':'Christmas is in '+c+' days \u2014 make your card now, then reuse your unlock for New Year and birthdays.'}else if(n<ny){var c2=d(ny);el.textContent=c2===1?'New Year is tomorrow \u2014 make your card now and send it in minutes.':'New Year '+(y+1)+' is in '+c2+' days \u2014 make your card now and send it in minutes.'}else{el.textContent='Birthdays, thank-you notes and celebrations \u2014 make your card now and send it in minutes.'}})();</script>
 <style>
 /* select/payment fix 24-12-2026 */
@@ -19595,5 +19592,126 @@ try{
 })();
 </script>
 
-</body>
+<style id="master-look-fix2-24-12">
+/* ===== MASTER LOOK FIX2 24/12/2026 — live-audit defects, final layer ===== */
+.skip-link{position:absolute!important;left:16px;top:-90px;z-index:300;background:#14532D;color:#fff!important;padding:12px 18px;border-radius:0 0 12px 12px;font-weight:800;text-decoration:none;transition:top .15s ease}
+.skip-link:focus,.skip-link:focus-visible{top:0}
+.lang-switch select{color:#1B2A20!important;background:#FFFFFF!important;border:1.5px solid #C9BFA3!important;min-width:122px;font-weight:700}
+.lang-switch select option{color:#1B2A20;background:#FFFFFF}
+.store-btn,.ms-sticky,.corner-tools,#cornerTools,#snowToggle,.how-video-btn,#stickyCta{display:none!important}
+.season-greet{color:#A61E33!important;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;-webkit-text-fill-color:#A61E33!important;text-shadow:none!important;font-family:var(--font-body)!important;font-weight:800!important;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem!important;line-height:1.4!important;opacity:1!important;animation:none!important}
+.hero p,.hero p[data-i18n="heroSub"]{display:block!important;-webkit-line-clamp:unset!important;-webkit-box-orient:initial!important;overflow:visible!important;text-overflow:clip!important}
+.wish-ticker{padding-right:14px!important;box-sizing:border-box}
+.tick-viewport{-webkit-mask-image:none!important;mask-image:none!important;overflow-x:auto!important}
+.wish-wall,.wish-track{max-width:100%;box-sizing:border-box}
+.collage-tile span,.pf-tile span,.rail-tile b,.design-btn .dname,.tpl-card b,.tpl-card small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+.collage-tile span,.pf-tile span{font-size:.78rem!important;line-height:1.3!important}
+.fc-1,.fc-2,.fc-3,.hero-visual .fc-1,.hero-visual .fc-2,.hero-visual .fc-3,.phone,.hero-visual .phone,.tpl-card,.sample-card,.trend-card,.design-btn,.collage-tile,.rail-tile,.pf-tile,.wish-live-card{transform:none!important;animation:none!important}
+.tpl-card:hover,.sample-card:hover,.collage-tile:hover,.design-btn:hover{transform:none!important}
+.help-fab{position:fixed!important;right:18px!important;bottom:88px!important;z-index:95!important;animation:none!important;min-height:52px}
+.acm-cart-badge{position:fixed!important;right:18px!important;bottom:18px!important;z-index:96!important;min-height:56px}
+.help-panel{position:fixed!important;right:18px!important;bottom:152px!important;z-index:97!important}
+@media(max-width:640px){.help-fab{right:14px!important;bottom:86px!important}.acm-cart-badge{right:14px!important;bottom:16px!important}.help-panel{right:14px!important;bottom:150px!important}}
+footer.master-footer-visible{display:block!important;visibility:visible!important;opacity:1!important}
+footer.master-footer-visible>p{max-width:1240px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px;box-sizing:border-box}
+footer.master-footer-visible>p a{color:#F0CD6B}
+footer .acm-legal-links{display:flex!important;flex-wrap:wrap;gap:8px 22px;max-width:1240px;margin:18px auto 0;padding:16px 20px 0;border-top:1px solid rgba(255,255,255,.18);box-sizing:border-box}
+footer .acm-legal-links a{color:#F0CD6B!important;min-height:44px;display:inline-flex;align-items:center;font-weight:800;text-decoration:none}
+footer .acm-legal-links a:hover{text-decoration:underline}
+#priceDirection{display:none!important}
+</style><script id="master-look-fix2-js-24-12">
+(function(){
+"use strict";
+try{
+  /* Duplicate header store button + raw quick-start bar: gone.
+     Only Cart + Help stay floating (CSS positions them apart). */
+  document.querySelectorAll(".store-btn,.ms-sticky,#cornerTools,.corner-tools").forEach(function(el){el.remove();});
+
+  /* Pricing in one place: the free-trial block repeated the whole
+     price story outside #pricing, so it goes; hero/pricing CTAs stay. */
+  var ft=document.getElementById("free-trial");
+  if(ft){var det=ft.closest("details");if(det)det.remove();else ft.remove();}
+  var pd=document.getElementById("priceDirection");if(pd)pd.remove();
+
+  /* Footer rescue: the main footer was merged into the store-crosslinks
+     footer inside a collapsed details group, so no visible footer showed.
+     Move the real footer out, make it the last visible block, and make
+     sure the legal links sit inside it where people can see them. */
+  var footers=Array.prototype.slice.call(document.querySelectorAll("footer"));
+  var main=null;
+  footers.forEach(function(f){if(!main&&(f.querySelector(".footer-grid")||f.querySelector(".store-name")))main=f;});
+  if(!main&&footers.length)main=footers[footers.length-1];
+  if(main){
+    main.classList.add("master-footer-visible");
+    main.removeAttribute("style");
+    document.body.appendChild(main);
+    var legal=main.querySelector(".acm-legal-links");
+    if(!legal){
+      legal=document.createElement("nav");legal.className="acm-legal-links";
+      legal.setAttribute("aria-label","Legal");
+      legal.innerHTML='<a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refund/">Refund policy</a>';
+      main.appendChild(legal);
+    }
+  }
+
+  /* Cart summary sync with the maker draft: typing a recipient/message
+     in the maker (or reloading with a saved draft) updates the matching
+     cart line, so the cart never shows the old default words. Only the
+     line being edited / the single line / the current design line is
+     touched — other cards keep their own recipient and message. */
+  function draftFields(){
+    return{
+      message:document.getElementById("message"),
+      studio:document.getElementById("studioMessage"),
+      recipient:document.getElementById("recipient"),
+      studioName:document.getElementById("studioName"),
+      sender:document.getElementById("sender")
+    };
+  }
+  function syncCartFromDraft(onlyIfEdited){
+    try{
+      var rows=document.querySelectorAll(".acm-item");
+      if(!rows.length)return;
+      var items=[];try{items=JSON.parse(localStorage.getItem("acm-cart-v2")||"[]")||[];}catch(e){}
+      if(!items.length)return;
+      var draft=null;try{draft=JSON.parse(localStorage.getItem("acm-draft-v1")||"null");}catch(e){}
+      if(onlyIfEdited&&!(draft&&draft.edited))return;
+      var f=draftFields();
+      var msg=(f.message&&f.message.value)||(f.studio&&f.studio.value)||(draft&&draft.message)||"";
+      var rec=(f.recipient&&f.recipient.value)||(f.studioName&&f.studioName.value)||(draft&&draft.recipient)||"";
+      var sen=(f.sender&&f.sender.value)||(draft&&draft.sender)||"";
+      if(!msg&&!rec)return;
+      var idx=-1,i;
+      for(i=0;i<rows.length;i++){if(rows[i].classList.contains("acm-item-editing")){idx=i;break;}}
+      if(idx<0&&rows.length===1)idx=0;
+      if(idx<0&&typeof state!=="undefined"&&state.design){
+        for(i=items.length-1;i>=0;i--){if(items[i]&&items[i].id===state.design){idx=i;break;}}
+      }
+      if(idx<0)idx=rows.length-1;
+      if(idx>=rows.length)idx=rows.length-1;
+      var row=rows[idx];
+      var mIn=row.querySelector(".acm-item-message");
+      var rIn=row.querySelector(".acm-item-recipient");
+      var changed=false;
+      if(mIn&&msg&&mIn.value!==msg){mIn.value=msg;mIn.dispatchEvent(new Event("input",{bubbles:true}));changed=true;}
+      if(rIn&&rec&&rIn.value!==rec){rIn.value=rec;rIn.dispatchEvent(new Event("input",{bubbles:true}));changed=true;}
+      if(changed||sen){
+        try{
+          var fresh=JSON.parse(localStorage.getItem("acm-cart-v2")||"[]")||[];
+          if(fresh[idx]){if(msg)fresh[idx].message=msg;if(rec)fresh[idx].recipient=rec;if(sen)fresh[idx].sender=sen;
+            localStorage.setItem("acm-cart-v2",JSON.stringify(fresh));}
+        }catch(e){}
+      }
+    }catch(e){}
+  }
+  syncCartFromDraft(true);
+  setTimeout(function(){syncCartFromDraft(true);},500);
+  setTimeout(function(){syncCartFromDraft(true);},1400);
+  var f0=draftFields();
+  [f0.message,f0.studio,f0.recipient,f0.studioName,f0.sender].forEach(function(el){
+    if(el)el.addEventListener("input",function(){syncCartFromDraft(false);});
+  });
+}catch(e){}
+})();
+</script></body>
 </html>
