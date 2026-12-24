@@ -2150,6 +2150,91 @@ footer a{color:#f0cd6b}
 .hero p,.hero .trust-line,.pricing .trust-line{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 @media(max-width:760px){.santa-fly{width:112px!important;top:4px!important;right:6px!important;opacity:.92!important}.santa-banner{width:104px!important;top:4px!important;right:6px!important}.hero{padding-top:64px!important}}
 </style>
+
+<style id="clean-redesign-24-12">
+/* Clean professional redesign 24/12/2026 — layout only, logic/payment untouched.
+   Fixes: clutter, floating-button tower, tiny tiles, overloaded header,
+   repeated page under routes, footer not last, emoji/contrast overload. */
+:root{--clean-bg:#f7f3ea;--clean-ink:#17251c;--clean-muted:#46564b;--clean-line:#ddd5c3;--clean-green:#14532d;--clean-gold:#966f10}
+html{scroll-behavior:smooth}
+body{background:var(--clean-bg)!important;color:var(--clean-ink);font-size:16.5px;line-height:1.6}
+.wrap{max-width:1240px!important;margin-inline:auto;padding-inline:22px}
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem)!important;line-height:1.12!important;letter-spacing:-.01em}
+h2{font-size:clamp(1.45rem,2.6vw,2rem)!important;line-height:1.25!important;margin-bottom:.55em}
+h3{line-height:1.35}
+p,li{max-width:72ch}
+/* decoration down, content up */
+.snow-layer{opacity:.22!important;pointer-events:none!important}
+#seasonCanvas{opacity:.3!important;pointer-events:none!important}
+.garland,.visitor-strip,.santa-buddy,.santa-peek,.sparkle{display:none!important}
+.scene3d{opacity:.55}
+.santa-fly{opacity:.85}
+/* header: logo + 5 links + language, nothing competing */
+.topbar{position:sticky;top:0;z-index:120;background:#0e3b22!important;box-shadow:0 2px 14px rgba(10,40,24,.25)}
+.site-bar{display:flex;align-items:center;gap:18px;flex-wrap:nowrap;padding-block:10px}
+.site-brand{flex:0 0 auto}
+.site-nav{display:flex;gap:4px;flex-wrap:nowrap;margin-inline:auto}
+.site-nav a{padding:9px 12px;border-radius:999px;white-space:nowrap;font-weight:600}
+.site-nav a:hover{background:rgba(255,255,255,.14)}
+.site-nav a[data-i18n="navTrending"],.site-nav a[data-i18n="navWishes"],.site-nav a[data-i18n="navContact"],.store-btn{display:none!important}
+.theme-toggle{display:none!important}
+.lang-switch{flex:0 0 auto}
+.lang-switch select{min-height:40px;border-radius:999px;padding:6px 10px}
+/* hero calmer, shorter */
+.hero{padding-block:44px 40px!important}
+.hero p{font-size:1.06rem}
+.countdown-box,.urgency{margin-top:14px}
+.hero-cta{gap:12px;flex-wrap:wrap}
+.btn{min-height:50px;border-radius:999px!important;font-weight:700}
+/* sections: one rhythm, no band-on-band clutter */
+section.block,.ms-card{margin-block:34px!important}
+section.band{background:transparent!important;box-shadow:none!important}
+.panel,.price-card,.store-card,.info-card,.tier,.how-step{border:1px solid var(--clean-line)!important;border-radius:18px!important;box-shadow:0 4px 18px rgba(23,37,28,.06)!important}
+.ms-card{border-radius:20px!important;box-shadow:0 6px 24px rgba(23,37,28,.08)!important}
+/* design tiles: big artwork, full readable name */
+.designs{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))!important;gap:16px!important}
+.design-btn{padding:0 0 10px!important;border-radius:16px!important;overflow:hidden;background:#fff!important;text-align:center}
+.design-btn canvas{width:100%!important;aspect-ratio:4/5;border-radius:0!important;display:block}
+.design-btn .dname{display:block;padding:8px 8px 0;font-size:.86rem!important;line-height:1.35;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+.design-btn .dbadge,.design-btn .style-tag{font-size:.68rem!important}
+@media(max-width:760px){.designs{grid-template-columns:repeat(3,1fr)!important;gap:10px!important}.design-btn .dname{font-size:.74rem!important}}
+@media(max-width:420px){.designs{grid-template-columns:repeat(2,1fr)!important}}
+/* filters: occasion + search first, advanced collapsed by JS details */
+.clean-filters{margin:10px 0;border:1px solid var(--clean-line);border-radius:14px;padding:10px 14px;background:#fff}
+.clean-filters summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+/* floating: only Cart + Help, spaced, never overlapping */
+.corner-tools,.back-top,.ms-sticky,.sticky-cta{display:none!important}
+.help-fab{position:fixed!important;right:16px!important;bottom:88px!important;z-index:110!important;min-height:48px;border-radius:999px!important;box-shadow:0 8px 22px rgba(0,0,0,.25)!important}
+.acm-cart-badge{position:fixed!important;right:16px!important;bottom:18px!important;z-index:110!important;min-height:54px;border-radius:999px!important;box-shadow:0 8px 22px rgba(0,0,0,.28)!important}
+body{padding-bottom:84px}
+/* collapsed discovery / SEO groups */
+.clean-more{margin:26px 0;border:1px solid var(--clean-line);border-radius:18px;background:#fff;padding:6px 20px}
+.clean-more>summary{cursor:pointer;font-weight:800;font-size:1.08rem;min-height:54px;display:flex;align-items:center;color:var(--clean-green)}
+.clean-more section{margin-block:18px!important}
+.clean-more .reveal,.clean-more section.block{opacity:1!important;transform:none!important}
+/* footer is last and clean */
+footer{background:#0e3b22!important;color:#eef5ee;border-radius:22px 22px 0 0;margin-top:44px;padding:34px 22px}
+footer a{color:#f0cd6b}
+/* routes: each menu shows its own section, not the whole homepage again */
+html[data-route="designs"] :is(.ms-card,#liveReviews,#templates,#free-trial,#cardBundles,#explore,#payment-help,.seo-strong-home,.master-new-year-hub,.trust-faq,.clean-more),
+html[data-route="pricing"] :is(.ms-card,#liveReviews,#popularRail,#templates,#free-trial,#explore,#payment-help,.seo-strong-home,.master-new-year-hub,.trust-faq,.clean-more),
+html[data-route="store"] :is(.ms-card,#liveReviews,#popularRail,#templates,#free-trial,#explore,#payment-help,.seo-strong-home,.master-new-year-hub,.trust-faq,.clean-more),
+html[data-route="wishes"] :is(.ms-card,#liveReviews,#templates,#free-trial,#cardBundles,#explore,#payment-help,.seo-strong-home,.master-new-year-hub,.trust-faq),
+html[data-route="wishes"] .clean-more[data-group="ideas"],html[data-route="wishes"] .clean-more[data-group="seo"]{display:none!important}
+html[data-route="help"] :is(.ms-card,#liveReviews,#templates,#free-trial,#cardBundles,#explore,.seo-strong-home,.master-new-year-hub,.trust-faq,.clean-more){display:none!important}
+/* mobile header */
+@media(max-width:860px){
+ .site-nav a{padding:8px 8px;font-size:.92rem}
+ .site-brand small{display:none}
+ .hero{padding-block:30px 28px!important}
+ .wrap{padding-inline:14px}
+}
+@media(max-width:560px){
+ .site-nav a[data-i18n="navStore"]{display:none!important}
+ .lang-switch select{max-width:104px}
+}
+@media(prefers-reduced-motion:reduce){.snow-layer,#seasonCanvas{display:none!important}}
+</style>
 </head>
   <body>
     <canvas id="seasonCanvas" aria-hidden="true"></canvas>
@@ -2545,7 +2630,7 @@ footer a{color:#f0cd6b}
             </div>
             <div class="design-tools-row"><p class="design-count" id="designCount" role="status"></p><button type="button" class="ghost-btn" id="clearFilters" hidden>Clear search &amp; filters</button><button type="button" class="ghost-btn" id="surpriseBtn">Surprise me</button></div>
             <p id="freeNote" hidden style="margin:4px 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)"><strong>Preview is free here.</strong> The 4 free-download designs are under <button type="button" class="ghost-btn" id="freeNoteGo" style="min-height:36px;padding:4px 12px">Christmas &amp; New Year — see free designs</button> Every design in this occasion is Premium HD, included in the one-time $4.99 Unlock.</p>
-            <div id="segmentBar" style="display:grid;gap:8px;margin:10px 0"><div style="background:#fff8e1;border:2px solid #c99a1e;border-radius:14px;padding:12px"><b>Every style is different — pick your segment:</b><br>🆓 <b>Free Basic $0</b> — 4 starter designs, PNG picture, small store line. Best to try.<br>⭐ <b>Premium HD $4.99 once</b> — all 750 designs (3D, Elegant foil, Fun, Kids, Romantic, Retro, Illustrated, Party), clean 1080×1920 animated video, your photo + voice, no store line. Best value: one payment, every style.<br>🎁 <b>Custom $9.99 once</b> — we make 1 finished card for 1 person, professional voice, by email in 24 hours. Best gift, zero effort.</div></div><div class="designs" id="designs"><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div></div>
+            <div id="segmentBar" style="display:grid;gap:8px;margin:10px 0"><div style="background:#fff8e1;border:2px solid #c99a1e;border-radius:14px;padding:12px"><b>Every style is different — pick your segment:</b><br>🆓 <b>Free Basic $0</b> — 4 starter designs, PNG picture, small store line. Best to try.<br>⭐ <b>Premium HD $4.99 once</b> — all 750 designs (3D, Elegant foil, Fun, Kids, Romantic, Retro, Illustrated, Party), clean 1080×1920 animated video, your photo + voice, no store line. Best value: one payment, every style.<br>🎁 <b>Custom $9.99 per card</b> — we make 1 finished card for 1 person, professional voice, by email in 24 hours. Best gift, zero effort.</div></div><div class="designs" id="designs"><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div></div>
             <button type="button" class="ghost-btn design-more" id="designMore" hidden>Show more designs</button>
           </div>
 
@@ -19305,5 +19390,65 @@ footer a{color:#f0cd6b}
 .site-nav a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:760px){.bb1,.bb2,.bb3,.bb4,.bb5,.bb6{display:none!important}}
 </style>
+
+<script id="clean-redesign-js-24-12">
+/* Clean redesign restructure: footer last, duplicates collapsed, emoji stripped.
+   No payment/cart/code logic touched. Runs once, idempotent. */
+(function(){
+  try{
+    /* 1) strip leading emoji from headings */
+    document.querySelectorAll("h2,h3").forEach(function(h){
+      if(h.childNodes.length && h.childNodes[0].nodeType===3){
+        h.childNodes[0].textContent=h.childNodes[0].textContent.replace(/^[\s\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]+/u,"");
+      }
+    });
+    var footers=document.querySelectorAll("footer");
+    var mainFooter=footers[0];
+    if(mainFooter){
+      /* 2) move everything that rendered after the footer to before it */
+      [".seo-strong-home",".master-new-year-hub",".trust-faq","#all-card-pages",".all-card-pages"].forEach(function(sel){
+        document.querySelectorAll(sel).forEach(function(el){ mainFooter.parentNode.insertBefore(el,mainFooter); });
+      });
+      var ph=document.querySelector("#payment-help")||document.querySelector(".payment-help");
+      if(ph) mainFooter.parentNode.insertBefore(ph,mainFooter);
+      /* merge second footer (store crosslinks) into main footer, remove duplicate */
+      for(var i=1;i<footers.length;i++){
+        while(footers[i].firstChild) mainFooter.appendChild(footers[i].firstChild);
+        footers[i].remove();
+      }
+      /* 3) collapse SEO / wishes / discovery duplicates into tidy groups */
+      function group(label,els,key){
+        els=els.filter(Boolean); if(!els.length) return;
+        var d=document.createElement("details"); d.className="clean-more"; if(key)d.setAttribute("data-group",key);
+        var sm=document.createElement("summary"); sm.textContent=label; d.appendChild(sm);
+        els[0].parentNode.insertBefore(d,els[0]);
+        els.forEach(function(el){ d.appendChild(el); });
+      }
+      group("More card ideas and wishes",[
+        document.querySelector("#templates"),document.querySelector("#trending"),
+        document.querySelector("#wish-wall"),document.querySelector("#showcase"),
+        document.querySelector("#explore")],"ideas");
+      group("Wishes library — messages in 10 languages",
+        Array.prototype.slice.call(document.querySelectorAll(".wish-panel")),"wishes");
+      group("New Year 2027 cards and all card pages",[
+        document.querySelector(".seo-strong-home"),document.querySelector(".master-new-year-hub"),
+        document.querySelector(".trust-faq"),
+        document.querySelector("#all-card-pages")||document.querySelector(".all-card-pages")],"seo");
+      /* empty reviews section adds nothing — hide only if it says no reviews yet */
+      var rev=document.querySelector("#reviews");
+      if(rev && /no verified|no reviews|empty/i.test(rev.textContent)) rev.style.display="none";
+    }
+    /* 4) advanced filters collapsed: audience/motif/palette behind one toggle */
+    var adv=["#audFilters","#motifFilter","#paletteFilter"].map(function(s){return document.querySelector(s);}).filter(Boolean);
+    if(adv.length && !document.querySelector(".clean-filters")){
+      var host=adv[0].closest("div")||adv[0].parentNode;
+      var det=document.createElement("details"); det.className="clean-filters";
+      var sum=document.createElement("summary"); sum.textContent="More filters — audience, motif, colour"; det.appendChild(sum);
+      host.parentNode.insertBefore(det,host);
+      adv.forEach(function(el){ var w=el.closest("label")||el; det.appendChild(w); });
+    }
+  }catch(e){ /* redesign must never break the maker */ }
+})();
+</script>
 </body>
 </html>
