@@ -58,5 +58,109 @@ ul{padding-left:20px}.small{color:#b9bde0;font-size:.92rem}a{color:#ffd166}</sty
   <a href="https://animatedcardmaker.github.io/refund/">Refund Policy</a>
   <p class="small">Animated Card Maker — digital products delivered by email or download.</p>
 </footer>
+
+<style id="acm-layout-fit-24-12">
+/* LAYOUT FIT 24/12/2026 — subpage/legal/category: patla khali
+   column band, chauda fit width, footer dark salamat. */
+html,body{overflow-x:hidden}
+.wrap{max-width:1280px!important;padding-left:clamp(14px,3vw,40px)!important;padding-right:clamp(14px,3vw,40px)!important}
+body.subpage main{max-width:1180px!important;margin:0 auto!important;padding:40px clamp(14px,3vw,40px) 28px!important}
+body.subpage main p,body.subpage main li{max-width:92ch}
+body.subpage nav,body.subpage section{max-width:1180px!important;margin-left:auto!important;margin-right:auto!important;padding-left:clamp(14px,3vw,40px)!important;padding-right:clamp(14px,3vw,40px)!important}
+body.subpage footer{max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
+body.subpage footer .wrap{max-width:1280px!important}
+body.subpage h1{font-size:clamp(34px,5vw,56px)!important}
+main{max-width:1180px!important;padding-left:clamp(14px,3vw,40px)!important;padding-right:clamp(14px,3vw,40px)!important}
+main h1{font-size:clamp(34px,5vw,56px)!important}
+main .card{padding:32px!important}
+body:not(.subpage)>header,body:not(.subpage)>footer{padding-left:max(20px,calc((100% - 1180px)/2))!important;padding-right:max(20px,calc((100% - 1180px)/2))!important}
+@media(max-width:640px){
+  body.subpage main{padding:28px 14px 20px!important}
+  main{padding-left:14px!important;padding-right:14px!important}
+  main .card{padding:22px!important}
+}
+</style>
+
+<style id="acm-colour-fix-24-12">
+/* COLOUR FIX 24/12/2026 — Sandeep: page ka colour pata hi nahi
+   chal raha. Ek saaf palette, har text gehra, pale text band.
+   Paper bg / pine gehra / cranberry accent / gold sirf chhota
+   accent (gold text cream par band, gold bg par gehra text). */
+:root{
+  --paper:#FAF7F0!important; --bg:#FAF7F0!important; --surface:#FFFFFF!important;
+  --ink:#14231A!important; --ink-soft:#2E4236!important; --line:#AFC0AA!important;
+  --pine:#0E4A27!important; --pine-deep:#08331B!important;
+  --cranberry:#9E1830!important; --cranberry-deep:#7E1226!important;
+  --gold:#6E4E05!important; --gold-bright:#7A5606!important; --gold-soft:#F7EBC8!important;
+}
+html,body{background:#FAF7F0!important;color:#14231A!important}
+body p,body li,body td,body th,body label,body small,body .small{color:#24382B!important}
+body h1,body h2,body h3,body h4,body h5,body h6{color:#08331B!important}
+body a{color:#0B5C2E!important;text-decoration-thickness:1.5px;text-underline-offset:2px}
+body a:hover{color:#9E1830!important}
+::placeholder{color:#43584A!important;opacity:1!important}
+input,select,textarea{background:#FFFFFF!important;color:#14231A!important;border:2px solid #6B7D6E!important}
+input:focus,select:focus,textarea:focus{outline:3px solid #9E1830!important;outline-offset:1px;border-color:#08331B!important}
+/* hero: halka bg par gehra text, eyebrow cranberry */
+.hero{background:linear-gradient(180deg,#FFFDF7,#F3ECD9)!important;color:#14231A!important}
+.hero h1{color:#08331B!important}
+.hero h1 .gold,.hero .gold{-webkit-text-fill-color:#9E1830!important;color:#9E1830!important;background:none!important}
+.hero p,.hero .hero-trust,.hero-sub{color:#24382B!important}
+.eyebrow,.kicker,[class*="eyebrow"],[class*="kicker"]{color:#9E1830!important;font-weight:800!important;letter-spacing:.08em}
+.hero-stat{background:#FFFFFF!important;border:2px solid #AFC0AA!important;color:#14231A!important}
+.hero-stat b{color:#9E1830!important}
+/* buttons: dabane wale saaf dikhe */
+button,.btn,a.btn{color:#14231A!important}
+.btn,.btn-primary,.btn-hero-main,.btn-gold,.cta,a.btn-primary{background:#0E4A27!important;color:#FFFFFF!important;border:2px solid #08331B!important;font-weight:800!important;box-shadow:0 3px 0 #08331B!important}
+.btn:hover,.btn-primary:hover,.btn-hero-main:hover,.btn-gold:hover{background:#08331B!important;color:#FFFFFF!important}
+.btn-secondary,.btn-outline{background:#FFFFFF!important;color:#08331B!important;border:2px solid #0E4A27!important}
+button[aria-pressed="true"],button.active,button.selected,.chip.active,.filter-chip.active,.occasion-btn.active{background:#0E4A27!important;color:#FFFFFF!important;border-color:#08331B!important}
+button:disabled,.buy:disabled{background:#D8DCD2!important;color:#3A4A3E!important;border:2px solid #8A978A!important;box-shadow:none!important;cursor:not-allowed!important}
+/* badges/chips: gold text cream par band */
+.badge,.chip,.tag,[class*="badge"]{background:#FFF0C2!important;color:#5C4303!important;border:1.5px solid #8A6508!important;font-weight:800!important}
+.hero .badge{background:#FFFFFF!important;color:#08331B!important;border:2px solid #0E4A27!important}
+.free,.free-tag,.free-badge{background:#0E4A27!important;color:#FFFFFF!important}
+.premium,.premium-badge{background:#9E1830!important;color:#FFFFFF!important}
+/* price: cranberry, bada, saaf */
+.price,.amount,.tier-price,[class*="price-amount"]{color:#9E1830!important;font-weight:900!important}
+.price small,.price .small{color:#2E4236!important}
+/* cards/panels/tiles */
+.card,.panel,.price-card,.tier-card,.store-card,.tpl-card,.acm-item{background:#FFFFFF!important;color:#14231A!important;border:1.5px solid #B9C6B4!important}
+.design-btn .dname,.collage-tile span,.pf-tile span,.rail-tile b,.tpl-card b,.tpl-card small{color:#14231A!important;background:#FFFFFF!important}
+.design-btn{border:2px solid #B9C6B4!important;background:#FFFFFF!important}
+.design-btn[aria-pressed="true"]{border-color:#9E1830!important;box-shadow:0 0 0 3px #9E1830!important}
+/* maker/cart */
+label,.field-label,.step-label{color:#08331B!important;font-weight:700}
+.acm-cart,.cart-panel,.checkout-panel,.cart-summary{background:#FFFFFF!important;color:#14231A!important;border:2px solid #0E4A27!important}
+.acm-cart p,.acm-cart li,.acm-cart span,.acm-cart div{color:#14231A!important}
+.cart-total,.acm-total,.subtotal{color:#9E1830!important;font-weight:900!important}
+/* header/topbar: gehra pine, safed text, gold CTA par gehra text */
+.topbar,header.topbar,body.subpage .topbar{background:linear-gradient(130deg,#08331B,#0E4A27 60%,#14532D)!important;color:#FFFFFF!important}
+.topbar a,.topbar span,.topbar div,.topbar nav a{color:#FFFFFF!important}
+.topbar .btn,.topbar a.btn,.topbar .cta{background:#F0CD6B!important;color:#231A02!important;border-color:#231A02!important;box-shadow:none!important}
+.topbar select{background:#FFFFFF!important;color:#14231A!important}
+/* ticker: gehra bg, safed text */
+.wish-ticker{background:#08331B!important;color:#FFFFFF!important}
+.wish-ticker *{color:#FFFFFF!important}
+/* floating Cart/Help alag saaf */
+#acmCartBtn,.cart-fab,[class*="cart-fab"]{background:#9E1830!important;color:#FFFFFF!important;border:2px solid #7E1226!important;font-weight:900!important}
+#acmHelpBtn,.help-fab,[class*="help-fab"]{background:#FFFFFF!important;color:#08331B!important;border:2px solid #0E4A27!important;font-weight:900!important}
+/* footer: gehra pine, safed text, gold link sirf gehre par */
+footer,footer.master-footer-visible,body.subpage footer{background:#08331B!important;color:#FFFFFF!important}
+footer p,footer li,footer span,footer div,footer small,footer .small{color:#FFFFFF!important;background:transparent!important}
+footer h2,footer h3,footer strong,footer .store-name,footer .footer-heading{color:#FFFFFF!important}
+footer a,footer .footer-links a,footer .acm-legal-links a,footer p a{color:#FFD873!important;font-weight:700}
+/* category/legal/subpage: wahi paper palette, navy band */
+body.subpage main,main{background:transparent!important;color:#14231A!important}
+body.subpage header,body>header{background:linear-gradient(130deg,#08331B,#0E4A27)!important;color:#FFFFFF!important}
+body.subpage header a,body>header a{color:#FFFFFF!important;font-weight:700}
+@media (prefers-color-scheme:dark){
+  html,body{background:#FAF7F0!important;color:#14231A!important}
+  body p,body li{color:#24382B!important}
+  body h1,body h2,body h3,body h4{color:#08331B!important}
+  footer p,footer li,footer span,footer div{color:#FFFFFF!important}
+  .topbar a,.topbar span{color:#FFFFFF!important}
+}
+</style>
 </body>
 </html>
