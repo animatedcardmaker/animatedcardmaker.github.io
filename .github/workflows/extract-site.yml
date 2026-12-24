@@ -1,0 +1,75 @@
+name: Extract site zip
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "card-site-github-canonical-23-12-2026.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: extract-site
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip into repository root
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="card-site-github-canonical-23-12-2026.zip"
+          if [ ! -f "$ZIP" ]; then
+            echo "Zip not present (already extracted); nothing to do."
+            exit 0
+          fi
+          python3 - <<'PY'
+          import os, shutil, zipfile
+          from pathlib import Path
+          zip_name = "card-site-github-canonical-23-12-2026.zip"
+          root = Path.cwd()
+          with zipfile.ZipFile(zip_name) as z:
+              names = [n for n in z.namelist() if n and not n.endswith('/') and '__MACOSX/' not in n and not n.endswith('.DS_Store')]
+              print(f"{len(names)} files in zip")
+              for n in names[:50]:
+                  print(" -", n)
+              tops = {n.split('/')[0] for n in names}
+              strip = ""
+              if len(tops) == 1:
+                  only = next(iter(tops))
+                  if all('/' in n for n in names) and f"{only}/index.html" in names:
+                      strip = only + "/"
+                      print(f"Stripping single top-level folder: {only}")
+              for n in names:
+                  rel = n[len(strip):] if strip and n.startswith(strip) else n
+                  if not rel or rel.startswith('.github/') or rel == zip_name:
+                      continue
+                  dest = (root / rel).resolve()
+                  if root.resolve() not in dest.parents and dest != root.resolve():
+                      raise SystemExit(f"Unsafe path in zip: {n}")
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(n) as src, open(dest, 'wb') as out:
+                      shutil.copyfileobj(src, out)
+          os.remove(zip_name)
+          print("Extraction complete; zip removed.")
+          PY
+          git status --short | head -n 200
+          echo "Changed files: $(git status --porcelain | wc -l)"
+      - name: Commit extracted site
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Extract full site from card-site-github-canonical-23-12-2026.zip"
+          git push
