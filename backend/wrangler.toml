@@ -1,0 +1,19 @@
+# Animated Card Maker — Cloudflare Worker config (master prompt §5)
+# NO SECRETS IN THIS FILE. Set secrets with:  wrangler secret put <NAME>
+# Required secrets (names only): GUMROAD_ACCESS_TOKEN, GUMROAD_WEBHOOK_SECRET,
+# KOFI_VERIFICATION_TOKEN, TOKEN_SIGNING_SECRET, ADMIN_API_TOKEN
+name = "animated-card-maker-api"
+main = "src/index.js"
+compatibility_date = "2026-12-24"
+
+[vars]
+# Non-secret config only:
+GUMROAD_PRODUCT_PERMALINK = "bbnegg"
+KOFI_USERNAME = "stellaanim3d"
+SITE_ORIGIN = "https://animatedcardmaker.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "acm-db"
+# BLOCKED until owner creates the D1 database and pastes its id here:
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
