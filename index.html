@@ -1102,8 +1102,8 @@ section.block .lede{font-size:1rem;margin:0 0 10px;line-height:1.5}
 html[data-route="home"] .view-banner{display:none!important}
 html:not([data-route="home"]) #explore{display:none!important}
 html[data-route="wishes"] #popularRail,html[data-route="pricing"] #popularRail,html[data-route="store"] #popularRail,html[data-route="help"] #popularRail{display:none!important}
-.back-top{position:fixed;right:16px;z-index:69;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold-bright);background:var(--surface);color:var(--ink);font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.28);bottom:calc(178px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
-.back-top.on{opacity:1;visibility:visible}
+
+
 footer{padding:20px 0 14px}
 @media (min-width:700px){
   .trend-grid{grid-template-columns:repeat(2,1fr)}
@@ -1167,7 +1167,7 @@ footer{padding:20px 0 14px}
   .rail-tile{flex-basis:112px}
 }
 @media (prefers-reduced-motion:reduce){
-  .collage-tile,.rail-tile,.back-top{transition:none}
+
   .rail,.collage{scroll-behavior:auto}
 }
 </style>
@@ -1195,7 +1195,7 @@ section.block.band{padding:14px 14px 6px;margin-top:10px;border-radius:18px}
 .info-card p{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .ba-card{padding:14px}
 .showcase-vs,.how-when{margin-top:12px}
-.back-top{opacity:1;visibility:visible}
+
 .help-fab.help-away{opacity:1;visibility:visible;pointer-events:auto}
 .tpl-panel .tpl-body[hidden]{display:none}
 @media (max-width:860px){
@@ -1235,7 +1235,7 @@ section.block.band{padding:14px 14px 6px;margin-top:10px;border-radius:18px}
 .maker,.controls-col,.preview-col,.panel{min-width:0}
 .collage-tile{min-width:0}
 .collage-tile span{max-width:100%}
-.back-top[hidden]{display:none!important}
+
 .help-fab.help-away{display:none!important}
 @media (max-width:860px){
   .topbar .site-brand strong{font-size:.84rem;white-space:normal;line-height:1.08;overflow:visible}
@@ -1631,7 +1631,7 @@ body.sel-open{overflow:hidden}
 .teaser{transition:transform .2s ease,box-shadow .2s ease}
 .teaser:hover{transform:translateY(-5px) rotate(-.8deg) scale(1.03);box-shadow:0 14px 28px rgba(13,42,26,.22)}
 .help-chip:hover{transform:translateY(-3px) scale(1.05)}
-.back-top:hover{transform:translateY(-6px) scale(1.1)}
+
 
 /* ---- live 3D animated cards in the hero (phone + float cards) ---- */
 .wa-card-art{min-height:150px}
@@ -17052,7 +17052,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
       sync();
     })();
     </script>
-    <button type="button" class="back-top" id="backTop" hidden aria-label="Back to top">↑</button>
+    
 <script>
 /* ===== v39 fill + compact layer: collage, popular rail, explore teasers,
    view banner, collapsibles, back-to-top. All strings in 10 languages. ===== */
@@ -17281,24 +17281,6 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
     copyBtn.textContent = T().copied;
     window.setTimeout(applyFill, 1600);
   });
-
-  /* ---- back to top ---- */
-  var backTop = $("backTop");
-  if (backTop) {
-    var ticking = false;
-    window.addEventListener("scroll", function () {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(function () {
-        backTop.hidden = window.scrollY <= 900;
-        backTop.classList.toggle("on", window.scrollY > 900);
-        ticking = false;
-      });
-    }, { passive: true });
-    backTop.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: reduceM ? "auto" : "smooth" });
-    });
-  }
 
   /* ---- desktop: secondary home sections pair up two-across ---- */
   (function () {
@@ -19189,11 +19171,13 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
     }catch(e){}
   }
   function save(){try{localStorage.setItem("acm-cart-v2",JSON.stringify(items));}catch(e){}}
-  try{
-    var savedType=localStorage.getItem("acm-cart-type-v1");
-    if(savedType&&TYPES[savedType])userType=savedType;
-  }catch(e){}
-  if(!userType&&items.length)userType=deriveTypeFromCart(items);
+  /* Select-confuse fix (24/12/2026): on load the selected design
+     decides the type/banner. A saved type or an old cart must not
+     make a free Classic Tree show PREMIUM $4.99. Cart items and
+     their totals are untouched; Custom is chosen only by tapping
+     the Custom type button in this visit. */
+  userType=null;
+  try{localStorage.removeItem("acm-cart-type-v1");}catch(e){}
   function money(n){return "$"+n.toFixed(2);}
   function cur(){
     if(typeof state==="undefined"||typeof DESIGNS==="undefined")return null;
@@ -19503,7 +19487,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
   });
   mount();render();
   setInterval(watch,700);
-  window.__acmCart={render:render,add:addToCart,items:function(){return items;},totals:totals,current:cur};
+  window.__acmCart={render:render,add:addToCart,items:function(){return items;},totals:totals,current:cur,editing:function(){return editingId;}};
 })();
 </script>
 
@@ -20429,13 +20413,14 @@ try{
    premium design shows the same $4.99, it is not a stuck price. */
 (function(){
 "use strict";
+var userChoseType=false;
 var PICKS=".design-btn,.pf-tile,.rail-tile,.collage-tile,.tpl-card,.trend-card,.sample-card,.float-card,.wish-live-card";
 function cur(){try{return window.__acmCart&&window.__acmCart.current?window.__acmCart.current():null;}catch(e){return null;}}
 function pressedType(){var b=document.querySelector('.acm-type[aria-pressed="true"]');return b?b.getAttribute("data-acm-type"):null;}
 function priceText(c,t){
   if(t==="custom")return {main:"✓ Selected: "+c.name+" · Custom — $9.99 per card",
     sub:"We make this 1 finished card for you and email it within 24 hours after payment."};
-  if(c.locked||t==="premium")return {main:"✓ Selected: "+c.name+" · PREMIUM HD"+(c.value?" · $"+c.value.toFixed(2)+" value":"")+" — $4.99 once for all",
+  if(c.locked)return {main:"✓ Selected: "+c.name+" · PREMIUM HD"+(c.value?" · $"+c.value.toFixed(2)+" value":"")+" — $4.99 once for all",
     sub:"Designs have different values ($2.99, $4.99 and $7.99 special), but you pay only one $4.99 Unlock for all 746 premium designs — never per design. Preview is free; pay only for the clean download."};
   return {main:"✓ Selected: "+c.name+" · FREE — $0",
     sub:"This is one of the 4 free designs. Download the picture free, no payment needed."};
@@ -20464,18 +20449,42 @@ function updatePriceLine(){
   }
   var bar=document.getElementById("selConfirm");
   if(bar)bar.textContent=p.main+". "+p.sub;
+  updatePreviewBuy(t);
 }
 function syncTypeToDesign(){
   var c=cur();if(!c)return;
-  var t=pressedType();
-  if(t!=="custom"){
+  /* Editing a cart item keeps that item's type; every other design
+     pick re-matches: free design = Free $0 always, premium design =
+     Premium HD. Custom applies only when the user taps the Custom
+     type button themselves - it never sticks across design picks. */
+  var editing=false;
+  try{editing=!!(window.__acmCart&&window.__acmCart.editing&&window.__acmCart.editing());}catch(e){}
+  if(!editing){
     var want=c.locked?"premium":"free";
-    if(t!==want){
+    if(pressedType()!==want){
       var btn=document.querySelector('.acm-type[data-acm-type="'+want+'"]');
       if(btn)btn.click();
     }
   }
   updatePriceLine();
+}
+function updatePreviewBuy(t){
+  /* Preview column buy button must match the chosen type: Custom
+     selected = Custom $9.99 button, never a confusing Unlock $4.99. */
+  var a=document.querySelector('#unlockPanel a[href="#checkout"],#unlockPanel a[data-acm-preview-buy="1"]');
+  if(!a)return;
+  if(!a.getAttribute("data-acm-orig-text")){
+    a.setAttribute("data-acm-orig-text",a.textContent);
+    a.setAttribute("data-acm-orig-href",a.getAttribute("href")||"#checkout");
+    a.setAttribute("data-acm-preview-buy","1");
+  }
+  if(t==="custom"){
+    a.textContent="Custom made for you — Gumroad $9.99";
+    a.setAttribute("href","https://usamoneystories.gumroad.com/l/lrbjx");
+  }else{
+    a.textContent=a.getAttribute("data-acm-orig-text");
+    a.setAttribute("href",a.getAttribute("data-acm-orig-href"));
+  }
 }
 document.addEventListener("click",function(e){
   if(!e.target||!e.target.closest)return;
@@ -20483,15 +20492,20 @@ document.addEventListener("click",function(e){
     setTimeout(syncTypeToDesign,60);
     setTimeout(syncTypeToDesign,280);
   }else if(e.target.closest(".acm-type")){
+    if(e.isTrusted)userChoseType=true;
     setTimeout(updatePriceLine,40);
   }
 },true);
 /* Price line follows any design/type change, however it happened. */
-var lastKey="";
+var lastKey="",lastDesignId="";
 setInterval(function(){
   var c=cur();if(!c)return;
   var key=c.id+"|"+c.occasion+"|"+(pressedType()||"");
-  if(key!==lastKey){lastKey=key;updatePriceLine();}
+  if(key!==lastKey){
+    var designChanged=lastDesignId&&c.id!==lastDesignId;
+    lastKey=key;lastDesignId=c.id;
+    if(designChanged)syncTypeToDesign();else updatePriceLine();
+  }
 },600);
 /* Delivery steps right beside the payment buttons, so the buyer sees
    exactly where the card arrives before paying. */
@@ -20558,9 +20572,147 @@ setInterval(function(){
     panel.parentNode.insertBefore(box,panel.nextSibling);
   }catch(e){}
 },800);
-setTimeout(updatePriceLine,500);
+setTimeout(function(){if(!userChoseType)syncTypeToDesign();},500);
+setTimeout(function(){if(!userChoseType)syncTypeToDesign();},1400);
 window.__acmSelectPrice={sync:syncTypeToDesign,update:updatePriceLine,priceText:priceText};
 })();
 </script>
+
+<style id="acm-floating-button-fix-24-12">
+/* FLOATING + BUTTON FIX 24/12/2026 (live audit galti)
+   1) Floating sirf Cart + Help. Back-to-top circle band,
+      footer me Back to top link hi rahega.
+   2) Footer neeche 190px jagah: floating footer text na dhake.
+   3) Hero ready-wishes strip ke right me jagah + strip dikhne
+      par Help chhup jata hai (JS), strip ka text na dhake.
+   4) Button sirf 2 style: PRIMARY pine bhara, SECONDARY
+      safed outline. Gold/green/white teen variant band. */
+
+footer{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}
+.wish-ticker{padding-right:196px!important;box-sizing:border-box}
+@media(max-width:640px){.wish-ticker{padding-right:150px!important}}
+.help-fab.help-away,#acmHelpBtn.help-away{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.help-fab,#acmHelpBtn{transition:opacity .2s ease,visibility .2s ease,transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.acm-cart-badge,#acmCartBtn,.cart-fab{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+/* PRIMARY: ek hi bhara pine style har main button par */
+.btn,a.btn,.btn-buy,.btn-gold,.btn-generate,.btn-hero-main,.cta,.buy,
+.home-more-btn,.see-more-btn,.how-video-btn,.btn-download,.btn-wa,
+.acm-cart-badge,#acmCartBtn,.cart-fab{
+  background:#0E4A27!important;color:#FFFFFF!important;
+  border:2px solid #0E4A27!important;border-radius:999px!important;
+  box-shadow:0 6px 16px rgba(13,58,32,.25)!important;text-decoration:none!important}
+.btn *,.btn-buy *,.btn-gold *{color:#FFFFFF!important}
+/* SECONDARY: ek hi safed outline style */
+.ghost-btn,.btn-hero-ghost,.live-btn-ghost,.use-msg-btn,.fchip,
+.help-fab,#acmHelpBtn,.help-fab[class]{
+  background:#FFFFFF!important;color:#0E4A27!important;
+  border:2px solid #0E4A27!important;border-radius:999px!important;
+  box-shadow:0 4px 12px rgba(13,58,32,.14)!important;text-decoration:none!important}
+.ghost-btn *,.use-msg-btn *{color:#0E4A27!important}
+/* header (gehra bg) par CTA secondary safed, gold band */
+.topbar .btn,.topbar a.btn,.topbar .cta,.topbar .master-cta{
+  background:#FFFFFF!important;color:#08331B!important;border:2px solid #FFFFFF!important;box-shadow:none!important}
+.topbar .btn *,.topbar .master-cta *{color:#08331B!important}
+/* selected chip/type/occasion = primary bhara, state saaf */
+.fchip[aria-pressed="true"],.fchip.on,.fchip.active,.fchip.selected,
+.occasion button[aria-pressed="true"],.acm-type[aria-pressed="true"]{
+  background:#0E4A27!important;color:#FFFFFF!important;border-color:#0E4A27!important}
+/* hover saaf dikhe */
+@media(hover:hover) and (pointer:fine){
+  .btn:hover,a.btn:hover,.btn-buy:hover,.btn-gold:hover,.btn-generate:hover,
+  .btn-hero-main:hover,.cta:hover,.buy:hover,.home-more-btn:hover,
+  .see-more-btn:hover,.acm-cart-badge:hover,#acmCartBtn:hover{
+    background:#08331B!important;border-color:#08331B!important;
+    transform:translateY(-1px);box-shadow:0 10px 22px rgba(13,58,32,.32)!important}
+  .ghost-btn:hover,.btn-hero-ghost:hover,.use-msg-btn:hover,.fchip:hover,
+  .help-fab:hover,#acmHelpBtn:hover{
+    background:#E6F2E6!important;color:#08331B!important;
+    transform:translateY(-1px);box-shadow:0 8px 18px rgba(13,58,32,.22)!important}
+  .topbar .btn:hover,.topbar .master-cta:hover{background:#E6F2E6!important;border-color:#E6F2E6!important}
+  #acmAddCart:hover{transform:none}
+}
+.btn:active,.btn-buy:active,.ghost-btn:active,.fchip:active{transform:translateY(0)}
+#acmAddCart:active{transform:none}
+button:disabled,.buy:disabled,a[aria-disabled="true"]{
+  background:#D8DCD2!important;color:#3A4A3E!important;
+  border:2px solid #8A978A!important;box-shadow:none!important;cursor:not-allowed!important}
+footer .acm-back-top-link{color:#FFD873!important;font-weight:800;min-height:44px;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion: reduce){
+  .btn,.ghost-btn,.help-fab,.acm-cart-badge{transition:none!important}
+}
+</style>
+<script id="acm-floating-button-fix-js-24-12">
+(function(){
+"use strict";
+try{
+  /* Back-to-top circle hata diya, footer link hi hai */
+  var footer=document.querySelector("footer");
+  if(footer&&!footer.querySelector(".acm-back-top-link")){
+    var host=footer.querySelector(".acm-legal-links")||footer.querySelector(".footer-bottom")||footer;
+    var a=document.createElement("a");
+    a.className="acm-back-top-link";a.href="#top";a.textContent="Back to top ↑";
+    a.addEventListener("click",function(ev){
+      ev.preventDefault();
+      var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+    });
+    host.appendChild(a);
+  }
+  /* Hero ready-wishes strip dikhe to Help chhupao (har width),
+     strip ka right hissa na dhake. Strip jaye to Help wapas. */
+  var ticker=document.querySelector(".wish-ticker");
+  var help=document.querySelector(".help-fab,#acmHelpBtn");
+  if(ticker&&help&&"IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        help.classList.toggle("help-away",en.isIntersecting);
+      });
+    },{threshold:0.15}).observe(ticker);
+  }
+}catch(e){}
+})();
+</script>
+<style id="acm-button-text-fix-24-12">
+/* BUTTON TEXT + BUNDLE HEADING FIX 24/12/2026 (live audit 3 galti)
+   1) Back-to-top circle element/CSS/JS hata diya, footer link hi hai.
+   2) Dark-green primary button par rest par hi safed text.
+   3) Bundle heading/text dark-green background par safed. */
+.btn,a.btn,.btn-buy,.btn-gold,.btn-generate,.btn-hero-main,.cta,.buy,
+.home-more-btn,.see-more-btn,.how-video-btn,.btn-download,.btn-wa,
+.btn-copy,.btn-video,.btn-voice,.sel-use,
+button[aria-pressed="true"],.acm-type[aria-pressed="true"],
+.occasion button[aria-pressed="true"],.fchip.active,.chip.active,
+.filter-chip.active,.occasion-btn.active,button.active,button.selected{
+background:#0E4A27!important;color:#FFFFFF!important;border-color:#08331B!important}
+.btn *,a.btn *,.btn-buy *,.btn-gold *,.btn-generate *,.btn-hero-main *,
+.cta *,.buy *,button[aria-pressed="true"] *{color:#FFFFFF!important}
+.btn:hover,a.btn:hover,.btn-buy:hover,.btn-gold:hover,.btn-generate:hover,
+.btn-hero-main:hover,.cta:hover,.buy:hover,.home-more-btn:hover,
+.see-more-btn:hover,.how-video-btn:hover,.btn-download:hover,
+button[aria-pressed="true"]:hover{
+background:#08331B!important;color:#FFFFFF!important;border-color:#08331B!important}
+.btn:hover *,a.btn:hover *,.btn-buy:hover *{color:#FFFFFF!important}
+/* Secondary safed button gehra text hi rakhe, topbar safed button bhi */
+.ghost-btn,.btn-hero-ghost,.use-msg-btn,.fchip:not(.active),
+.topbar .btn,.topbar a.btn,.topbar .cta,.topbar .master-cta{
+background:#FFFFFF!important;color:#08331B!important}
+.ghost-btn *,.use-msg-btn *,.topbar .btn *,.topbar .master-cta *{color:#08331B!important}
+button:disabled,.btn:disabled,.buy:disabled{
+background:#D8DCD2!important;color:#3A4A3E!important}
+/* Bundle dark section: heading + text safed, card ke andar gehra */
+.bundle-section{background-color:#0D2C1A!important;color:#FFFFFF!important}
+.bundle-section>h3,.bundle-section #bundle-h,.bundle-section>h2{
+color:#FFFFFF!important}
+.bundle-section>.bundle-intro,.bundle-section>.bundle-note,
+.bundle-section .bundle-how h4{color:#F0CD6B!important}
+.bundle-section>.bundle-intro,.bundle-section>.bundle-note,
+.bundle-section .bundle-how li{color:#EAF4EA!important}
+.bundle-section .bundle-card,.bundle-section .bundle-card p,
+.bundle-section .bundle-card li,.bundle-section .bundle-card h3,
+.bundle-section .bundle-card h4,.bundle-section .bundle-card span{
+color:#15231A!important}
+.bundle-section .bundle-card .btn,.bundle-section .bundle-card a.btn,
+.bundle-section .bundle-card .btn *{color:#FFFFFF!important}
+</style>
 </body>
 </html>
