@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'card-site-independent-audit-fix-24-12-2026.zip'
+      - 'card-site-clean-redesign-24-12-2026.zip'
   workflow_dispatch:
 
 concurrency:
@@ -22,7 +22,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ZIP="card-site-independent-audit-fix-24-12-2026.zip"
+          ZIP="card-site-clean-redesign-24-12-2026.zip"
           if [ ! -f "$ZIP" ]; then
             echo "Zip not present (already extracted); nothing to do."
             exit 0
@@ -30,7 +30,7 @@ jobs:
           python3 - <<'PY'
           import os, shutil, zipfile
           from pathlib import Path
-          zip_name = "card-site-independent-audit-fix-24-12-2026.zip"
+          zip_name = "card-site-clean-redesign-24-12-2026.zip"
           root = Path.cwd()
           with zipfile.ZipFile(zip_name) as z:
               names = [n for n in z.namelist() if n and not n.endswith('/') and '__MACOSX/' not in n and not n.endswith('.DS_Store')]
@@ -70,5 +70,5 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "Extract card-site-independent-audit-fix-24-12-2026.zip into site"
+          git commit -m "Extract card-site-clean-redesign-24-12-2026.zip into site"
           git push
