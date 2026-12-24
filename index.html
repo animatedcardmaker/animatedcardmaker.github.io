@@ -10149,6 +10149,15 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
     function acmSaveBinding(b){
       try{ localStorage.setItem("acm-license-binding-v2", JSON.stringify(b)); }catch(e){}
     }
+    function acmLogActivation(hash, perm){
+      try{
+        var log=JSON.parse(localStorage.getItem("acm-code-registry-v1")||"[]");
+        if(!log.some(function(x){return x.hash===hash;})){
+          log.push({hash:hash, perm:perm, design:state.design||"", at:new Date().toISOString(), device:acmDeviceId()});
+          localStorage.setItem("acm-code-registry-v1", JSON.stringify(log.slice(-50)));
+        }
+      }catch(e){}
+    }
     function acmClearUnlock(){
       state.unlocked = false;
       try{
@@ -10160,7 +10169,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
     function acmUnlockOk(source){
       state.unlocked = true;
       try{ localStorage.setItem("acm-unlocked-v1", JSON.stringify({source:source, at:Date.now()})); }catch(e){}
-      unlockStatus.textContent = "Verified! Your Unlock is active on this device only — all 750 designs, clean video download, no store line. This code cannot be activated on another device. Design: " + (state.design||"") + ".";
+      unlockStatus.textContent = "Verified instantly from Gumroad database! Code noted + active on this device only — all 750 designs, clean video download, no store line. This code cannot be activated on another device. Design: " + (state.design||"") + ".";
       if (typeof renderAll === "function") renderAll();
       if (typeof updateDownloadBtn === "function") updateDownloadBtn();
     }
@@ -10265,7 +10274,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         acmVerifyGumroad(key2, true, perm).then(function(res2){
           done2();
           if(res2 && !res2.refunded && (acmUses(res2) === 1 || acmUses(res2) === null)){
-            acmSaveBinding({hash:hash2, device:device2, perm:perm, pending:false, at:Date.now()});
+            acmSaveBinding({hash:hash2, device:device2, perm:perm, pending:false, at:Date.now()}); acmLogActivation(hash2, perm);
             try{ localStorage.setItem("acm-license-key", key2); }catch(e){}
             acmUnlockOk("gumroad");
           } else if(res2 && !res2.refunded && acmUses(res2) !== null && acmUses(res2) > 1){
