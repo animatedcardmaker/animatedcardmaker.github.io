@@ -2101,7 +2101,44 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
  .ms-sticky .ms-s-unlock{background:#f0cd6b;color:#1d2b21!important}
  body{padding-bottom:86px}
 }
-</style><style>input::placeholder,textarea::placeholder{color:#54626b;opacity:1}@media (prefers-color-scheme:dark){input::placeholder,textarea::placeholder{color:#a9bfa9}}</style></head>
+</style><style>input::placeholder,textarea::placeholder{color:#54626b;opacity:1}@media (prefers-color-scheme:dark){input::placeholder,textarea::placeholder{color:#a9bfa9}}</style>
+<style id="pro-polish-24-12">
+/* Professional polish 24/12/2026 — visual layer only, no logic change */
+:root{--bg:#f6f3ea;--surface:#fffdf8;--surface-2:#f1ecdd;--ink:#17251b;--ink-soft:#3d4f42;--line:#d8d2bd;--radius:20px;--shadow:0 16px 40px rgba(23,51,34,.13)}
+body{background:radial-gradient(900px 420px at 15% -5%,#fff3cf 0,transparent 60%),radial-gradient(800px 400px at 95% 0,#dff0e2 0,transparent 55%),var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;padding:0 20px}
+.topbar{backdrop-filter:blur(10px);background:linear-gradient(120deg,rgba(10,46,26,.97),rgba(20,83,45,.97) 55%,rgba(122,22,38,.95));border-bottom:2px solid #d9ab2e}
+.hero{background:radial-gradient(700px 340px at 85% 10%,rgba(240,205,107,.35),transparent 60%),radial-gradient(500px 300px at 5% 90%,rgba(224,86,107,.28),transparent 60%),linear-gradient(155deg,#082a18,#14532d 58%,#1c6a3a);padding:52px 0 44px}
+.hero h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.hero p{font-size:1.06rem;max-width:44rem}
+h2{font-size:clamp(1.45rem,3vw,2.05rem);letter-spacing:-.015em;line-height:1.2;text-wrap:balance}
+h3{line-height:1.3}
+section{scroll-margin-top:84px}
+.ms-card{background:#fffdf8!important;color:#17251b!important;border:1px solid #e7d9ae;border-top:5px solid #d9ab2e;border-radius:22px;padding:24px;box-shadow:0 22px 50px rgba(0,0,0,.28)}
+.ms-kicker{color:#8c1a29!important}
+.ms-card p,.ms-card li{color:#2c3e32!important}
+button,.btn,a.btn{border-radius:999px;font-weight:700;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+button:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 10px 24px rgba(20,83,45,.25)}
+button:active,.btn:active{transform:translateY(0)}
+:focus-visible{outline:3px solid #d9ab2e;outline-offset:2px}
+input,select,textarea{border-radius:14px!important;border:1.5px solid var(--line)!important;background:var(--surface);color:var(--ink);padding:.72rem .9rem}
+input:focus,select:focus,textarea:focus{border-color:#14532d!important;box-shadow:0 0 0 4px rgba(217,171,46,.28);outline:none}
+[class*="panel"],[class*="pricing-card"],[class*="price-card"],.quality-tiers table{border-radius:20px}
+table{border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:16px}
+th{background:#0d3a20;color:#fff8e1!important;padding:14px}
+td{padding:13px 14px;border-bottom:1px solid var(--line)}
+tr:nth-child(even) td{background:rgba(243,229,189,.28)}
+[class*="design-"]{border-radius:18px}
+[class*="tile"],[class*="thumb"]{border-radius:18px;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+[class*="tile"]:hover,[class*="thumb"]:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(23,51,34,.22)}
+footer{background:linear-gradient(160deg,#082a18,#0d3a20);color:#eef5ee}
+footer a{color:#f0cd6b}
+::selection{background:#f0cd6b;color:#17251b}
+@media(max-width:640px){.wrap{padding:0 14px}.hero{padding:36px 0 30px}.ms-card{padding:18px}button,.btn{min-height:46px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1710;--surface:#13261b;--surface-2:#1a3324;--ink:#f2f7f0;--ink-soft:#bcd2bc;--line:#33513c}.ms-card{background:#fffdf8!important}}
+</style>
+</head>
   <body>
     <canvas id="seasonCanvas" aria-hidden="true"></canvas>
     <div class="snow-layer" id="snowLayer" aria-hidden="true">
@@ -2487,7 +2524,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
               <button type="button" class="fchip" data-aud="friends" aria-pressed="false">Friends</button>
               <button type="button" class="fchip" data-aud="office" aria-pressed="false">Office</button>
               <button type="button" class="fchip" data-aud="grandparents" aria-pressed="false">Grandparents</button>
-              <button type="button" class="fchip fchip-new" data-aud="new" aria-pressed="false">NEW · 250</button>
+              <button type="button" class="fchip fchip-new" data-aud="new" aria-pressed="false">NEW designs</button>
             </div>
             <div class="picker-tools">
               <input type="search" id="designSearch" placeholder="Search 750 designs… try “tree”, “cake”, “gold”" aria-label="Search designs" autocomplete="off" />
@@ -7697,11 +7734,88 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
        One parametric painter — gradient sky, soft bokeh, a particle
        layer, an optional frame — plus a hand-drawn centrepiece motif
        per design. Originals in the same spirit as the classic scenes. */
+
+    /* acm-bg-patterns: every design gets its own background pattern
+       (seed-based), not the same plain gradient. 10 pattern families
+       x palette colours x gradient direction = visibly different
+       backgrounds even when motif/layout repeat. */
+    function bgPattern(ctx, seed, cols) {
+      var pat = Math.abs(seed) % 10, c1 = cols[0], c2 = cols[1 % cols.length], c3 = cols[2 % cols.length];
+      ctx.save();
+      if (pat === 0) { /* diagonal stripes */
+        ctx.globalAlpha = 0.10; ctx.fillStyle = c1;
+        for (var x = -H; x < W + H; x += 150) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 62, 0); ctx.lineTo(x + 62 - H, H); ctx.lineTo(x - H, H); ctx.closePath(); ctx.fill(); }
+      } else if (pat === 1) { /* big polka dots, offset rows */
+        for (var ry = 0; ry < 9; ry++) for (var rx = 0; rx < 7; rx++) {
+          ctx.globalAlpha = 0.10; ctx.fillStyle = (rx + ry) % 2 ? c1 : c2;
+          ctx.beginPath(); ctx.arc(90 + rx * 175 + (ry % 2) * 84, 90 + ry * 175, 34, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (pat === 2) { /* diamond checker */
+        ctx.globalAlpha = 0.09; ctx.fillStyle = c2;
+        for (var dy = 0; dy < 10; dy++) for (var dx = 0; dx < 8; dx++) if ((dx + dy) % 2) {
+          var cx = 75 + dx * 150, cy = 75 + dy * 150;
+          ctx.beginPath(); ctx.moveTo(cx, cy - 68); ctx.lineTo(cx + 68, cy); ctx.lineTo(cx, cy + 68); ctx.lineTo(cx - 68, cy); ctx.closePath(); ctx.fill();
+        }
+      } else if (pat === 3) { /* waves */
+        ctx.globalAlpha = 0.13; ctx.lineWidth = 26;
+        for (var wy = 60; wy < H + 80; wy += 150) {
+          ctx.strokeStyle = (wy / 150) % 2 ? c1 : c3; ctx.beginPath();
+          for (var wx = 0; wx <= W; wx += 30) { var yy = wy + Math.sin(wx / 130 + seed) * 34; wx ? ctx.lineTo(wx, yy) : ctx.moveTo(wx, yy); }
+          ctx.stroke();
+        }
+      } else if (pat === 4) { /* sun rays from top centre */
+        ctx.globalAlpha = 0.08; ctx.fillStyle = c3;
+        for (var ri = 0; ri < 14; ri++) {
+          var a1 = Math.PI * (ri / 14), a2 = Math.PI * ((ri + 0.5) / 14);
+          ctx.beginPath(); ctx.moveTo(600, -80);
+          ctx.lineTo(600 + Math.cos(a1) * 1900, -80 + Math.sin(a1) * 1900);
+          ctx.lineTo(600 + Math.cos(a2) * 1900, -80 + Math.sin(a2) * 1900);
+          ctx.closePath(); ctx.fill();
+        }
+      } else if (pat === 5) { /* confetti shapes */
+        var rng5 = mulberry32(seed * 71 + 3);
+        for (var ci = 0; ci < 70; ci++) {
+          ctx.globalAlpha = 0.16; ctx.fillStyle = cols[ci % cols.length];
+          ctx.save(); ctx.translate(rng5() * W, rng5() * H); ctx.rotate(rng5() * 3.14);
+          if (ci % 3 === 0) { ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI * 2); ctx.fill(); }
+          else ctx.fillRect(-16, -5, 32, 10);
+          ctx.restore();
+        }
+      } else if (pat === 6) { /* star grid */
+        ctx.globalAlpha = 0.15; ctx.fillStyle = c3;
+        for (var sy = 0; sy < 8; sy++) for (var sx = 0; sx < 6; sx++) {
+          star(ctx, 110 + sx * 200 + (sy % 2) * 90, 110 + sy * 190, 5, 26, 11); ctx.fill();
+        }
+      } else if (pat === 7) { /* scallop arcs */
+        ctx.globalAlpha = 0.11; ctx.lineWidth = 20;
+        for (var ay = 0; ay < 9; ay++) for (var ax = 0; ax < 7; ax++) {
+          ctx.strokeStyle = (ax + ay) % 2 ? c1 : c2;
+          ctx.beginPath(); ctx.arc(90 + ax * 180, 90 + ay * 180, 78, 0, Math.PI); ctx.stroke();
+        }
+      } else if (pat === 8) { /* zigzag chevrons */
+        ctx.globalAlpha = 0.12; ctx.lineWidth = 24; ctx.lineJoin = "round";
+        for (var zy = 70; zy < H + 60; zy += 170) {
+          ctx.strokeStyle = (zy / 170) % 2 ? c2 : c1; ctx.beginPath();
+          for (var zx = 0; zx <= 8; zx++) { var px = zx * 150, py = zy + (zx % 2 ? -42 : 42); zx ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+          ctx.stroke();
+        }
+      } else { /* concentric rings, off-centre */
+        var ox = 240 + (Math.abs(seed) % 5) * 180, oy = 300 + (Math.abs(seed) % 4) * 260;
+        ctx.globalAlpha = 0.10; ctx.lineWidth = 34;
+        for (var rr2 = 90; rr2 < 1250; rr2 += 150) {
+          ctx.strokeStyle = (rr2 / 150) % 2 ? c1 : c3;
+          ctx.beginPath(); ctx.arc(ox, oy, rr2, 0, Math.PI * 2); ctx.stroke();
+        }
+      }
+      ctx.restore(); ctx.globalAlpha = 1;
+    }
     function scenePainter(cfg) {
       function paint(ctx, t) {
-        var g = ctx.createLinearGradient(0, 0, 0, H);
+        var gd = Math.abs(cfg.seed) % 3;
+        var g = gd === 0 ? ctx.createLinearGradient(0, 0, 0, H) : gd === 1 ? ctx.createLinearGradient(0, 0, W, H) : ctx.createRadialGradient(600, 560, 120, 600, 750, 1050);
         g.addColorStop(0, cfg.sky[0]); g.addColorStop(0.55, cfg.sky[1]); g.addColorStop(1, cfg.sky[2] || cfg.sky[1]);
         ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        bgPattern(ctx, cfg.seed, cfg.bokeh);
         var rng = mulberry32(cfg.seed * 131 + 7);
         for (var i = 0; i < 16; i++) {
           ctx.globalAlpha = 0.05 + rng() * 0.10;
@@ -9174,9 +9288,11 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
     function genPainter(cfg) {
       var P = GEN_PALETTES[cfg.pal];
       function paint(ctx, t) {
-        var g = ctx.createLinearGradient(0, 0, 0, H);
+        var gd = Math.abs(cfg.seed) % 3;
+        var g = gd === 0 ? ctx.createLinearGradient(0, 0, 0, H) : gd === 1 ? ctx.createLinearGradient(0, 0, W, H) : ctx.createRadialGradient(600, 560, 120, 600, 750, 1050);
         g.addColorStop(0, P.bg[0]); g.addColorStop(0.55, P.bg[1]); g.addColorStop(1, P.bg[2]);
         ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        bgPattern(ctx, cfg.seed, [P.primary, P.secondary, P.accent, P.spark]);
         /* subtle paper-dot texture in the spark colour (5% discipline) */
         var rng = mulberry32(cfg.seed * 131 + 7);
         ctx.fillStyle = P.spark;
@@ -9222,9 +9338,9 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
       }
       function motif(ctx, t) {
         var layout = GEN_LAYOUTS[cfg.layout];
-        var scale = layout === "arch" || layout === "medallion" ? 0.84 : layout === "corners" ? 0.92 : 1;
+        var scale = (layout === "arch" || layout === "medallion" ? 0.84 : layout === "corners" ? 0.92 : 1) * (0.92 + (Math.abs(cfg.seed) % 4) * 0.045);
         ctx.save();
-        ctx.translate(600, 592);
+        ctx.translate(600 + ((Math.abs(cfg.seed) % 5) - 2) * 34, 592 + ((Math.abs(cfg.seed) % 3) - 1) * 26);
         if (cfg.anim === 0) ctx.translate(0, Math.sin(t * 1.25 + cfg.seed) * 7);
         else ctx.rotate(Math.sin(t * 0.9 + cfg.seed) * 0.018);
         ctx.scale(scale, scale);
@@ -10635,7 +10751,12 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
       for (var k = 0; k < 5; k++) oid += chars.charAt(Math.floor(Math.random() * chars.length));
       var designField = document.getElementById("orderDesign");
       var designShown = designField ? designField.value.trim() : "";
-      if (!designShown || designShown.indexOf("(" + state.design + ")") < 0) {
+      var cartItems = [];
+      try { cartItems = JSON.parse(localStorage.getItem("acm-cart-v2") || "[]") || []; } catch (e) {}
+      if (cartItems.length) {
+        designShown = cartItems.map(function (it) { return it.name + " (" + it.id + ") · " + it.occasion + " · " + it.type + " x" + it.qty; }).join(" | ");
+      }
+      if (!cartItems.length && (!designShown || designShown.indexOf("(" + state.design + ")") < 0)) {
         syncOrderDesign();
         err.textContent = "Please check your chosen card design in the order form — it now shows the design in the preview. Tap Submit again if it matches.";
         var op = document.getElementById("orderPanel");
@@ -10663,6 +10784,10 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         "Sender name: " + (state.sender.trim() || "(none)"),
         "Message: " + (state.message.trim() || "(none)"),
         "",
+        cartItems.length ? "Cart (" + cartItems.length + " line(s)) — every card has its own design, person and message:" : "",
+        cartItems.length ? cartItems.map(function (it, i) {
+          return (i + 1) + ". " + (it.recipient || "(recipient)") + " — " + it.occasion + " — " + it.name + " (" + it.id + ") — " + it.type + " x" + it.qty + " — Message: " + (it.message || "(none)") + (it.sender ? " — From: " + it.sender : "");
+        }).join("\n") : "",
         bundleCount ? "Bundle card list (" + bundleCount + " cards):" : "",
         bundleCount ? (bundleDetails || "(To be sent by reply email)") : "",
         bundleCount ? "" : "",
@@ -18814,30 +18939,57 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
 #checkout .btn-buy.acm-route-selected{box-shadow:0 0 0 3px #1e7d46}
 @media(max-width:640px){.acm-type{flex-basis:100%}.acm-cart-actions .btn{flex:1}}
 </style>
+<style>
+/* acm-cart-v2 multi-cart rows + badge */
+.acm-item{display:flex;gap:12px;border:1px solid var(--line,#ccd);border-radius:14px;padding:12px;margin:10px 0;background:var(--surface,#fff);align-items:flex-start}
+.acm-item-editing{border-color:#1e7d46;box-shadow:0 0 0 2px #1e7d46 inset}
+.acm-item-thumb{width:72px;height:90px;border-radius:8px;flex:0 0 auto;background:#eee}
+.acm-item-main{flex:1 1 auto;display:grid;gap:6px;min-width:0}
+.acm-item-meta{font-size:.85rem;color:var(--ink-soft,#556)}
+.acm-item-lab{display:grid;gap:4px;font-size:.8rem;font-weight:700}
+.acm-item-recipient,.acm-item-message{width:100%;border:1px solid var(--line,#ccd);border-radius:10px;padding:8px 10px;font:inherit;background:var(--surface-2,#f7f7f7);color:inherit}
+.acm-item-warn{color:#8a5a00;font-weight:600;font-size:.85rem}
+.acm-item-side{display:grid;gap:8px;justify-items:end;flex:0 0 auto}
+.acm-qty{display:flex;gap:6px;align-items:center}
+.acm-qty .ghost-btn{min-width:36px;padding:6px 10px}
+.acm-item-price{font-size:1rem}
+.acm-remove{color:#b02334}
+.acm-totals{margin:12px 0 4px;padding-left:20px}
+.acm-subtotal{font-size:1.1rem;font-weight:800;margin:6px 0 0}
+.acm-cart-empty{color:var(--ink-soft,#556)}
+.acm-pay-note{flex-basis:100%;font-size:.88rem;color:var(--ink-soft,#556)}
+.acm-cart-badge{position:fixed;right:14px;bottom:86px;z-index:60;border:0;border-radius:999px;padding:12px 18px;background:#1e7d46;color:#fff;font:700 1rem system-ui,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.3);cursor:pointer}
+@media(max-width:640px){.acm-item{flex-wrap:wrap}.acm-item-side{justify-items:start}.acm-cart-badge{bottom:96px}}
+</style>
 <script>
-/* acm-cart-v1 — deep select -> add to cart -> payment flow.
-   Fixes: no add-to-cart step existed; selected state was only a thin
-   ring; pricing/checkout type (Free / Premium / Custom) was not a
-   synced choice, so the order form could say $4.99 while the buyer
-   clicked $9.99 (or a free design was pushed to paid buttons);
-   changing occasion silently swapped the selected design and left
-   any earlier choice stale. Now one cart state drives the tile
-   badge, type buttons, price, pay buttons, checkout summary and
-   the order-form product, and any design/type change after adding
-   marks the cart stale until the buyer adds it again. */
+/* acm-cart-v2 — shopping-style multi cart.
+   Many cards in one cart, each line keeps its OWN design, occasion,
+   type, recipient, sender and message (editing one line never
+   changes another). Quantity +/-, remove, edit-in-maker, per-line
+   message/recipient editing, subtotal, sticky cart badge.
+   Honest pricing: Premium HD Unlock is one payment for all 750
+   designs, so it is charged once even with many premium cards in
+   the cart (savings shown); Custom is $9.99 per card; Free is $0. */
 (function(){
   var OCC={christmas:"Christmas",newyear:"New Year",birthday:"Birthday",thanks:"Thank You",love:"Love"};
   var TYPES={
-    free:{label:"Free Basic",price:0,priceText:"$0",desc:"4 free designs · PNG with small store line"},
-    premium:{label:"Premium HD — Make It Yourself",price:4.99,priceText:"$4.99 once",desc:"All 750 designs · clean HD animated video · instant Gumroad key"},
-    custom:{label:"Custom — We Make It for You",price:9.99,priceText:"$9.99 once",desc:"1 finished card made for you · by email within 24 hours"}
+    free:{label:"Free Basic",price:0,desc:"4 free designs · PNG with small store line"},
+    premium:{label:"Premium HD — Make It Yourself",price:4.99,desc:"All 750 designs · clean HD animated video · instant Gumroad key"},
+    custom:{label:"Custom — We Make It for You",price:9.99,desc:"1 finished card made for you · by email within 24 hours"}
   };
   var LINKS={
     premium:[["Pay on Gumroad — $4.99","https://usamoneystories.gumroad.com/l/bbnegg"],["Pay on Ko-fi — $4.99","https://ko-fi.com/s/290547f082"]],
-    custom:[["Pay on Gumroad — $9.99","https://usamoneystories.gumroad.com/l/lrbjx"]]
+    custom:[["Pay on Gumroad — Custom $9.99/card","https://usamoneystories.gumroad.com/l/lrbjx"]]
   };
-  var userType=null, added=null, lastKey="", notice="", syncing=false;
-  try{added=JSON.parse(localStorage.getItem("acm-cart-v1")||"null");}catch(e){}
+  var items=[],userType=null,editingId=null,notice="",syncing=false,lastKey="";
+  try{items=JSON.parse(localStorage.getItem("acm-cart-v2")||"[]")||[];}catch(e){items=[];}
+  if(!items.length){ /* migrate single-cart v1 */
+    try{var v1=JSON.parse(localStorage.getItem("acm-cart-v1")||"null");
+      if(v1&&v1.id)items=[{cid:"c"+Date.now(),id:v1.id,name:v1.name||v1.id,occasion:v1.occasion,type:v1.type||"premium",qty:1,recipient:"",sender:"",message:"",relation:"",tone:"",lang:"en",font:""}];
+    }catch(e){}
+  }
+  function save(){try{localStorage.setItem("acm-cart-v2",JSON.stringify(items));}catch(e){}}
+  function money(n){return "$"+n.toFixed(2);}
   function cur(){
     if(typeof state==="undefined"||typeof DESIGNS==="undefined")return null;
     var d=null;
@@ -18848,35 +19000,200 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
     return {id:d.id,name:name,occasion:state.occasion,occLabel:OCC[state.occasion]||state.occasion,locked:locked,style:d.style||""};
   }
   function typeOf(c){return userType||(c.locked?"premium":"free");}
-  function fresh(c,t){return !!(added&&added.id===c.id&&added.occasion===c.occasion&&added.type===t);}
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
+  function totals(){
+    var count=0,premiumCards=0,customCards=0,freeCards=0;
+    items.forEach(function(it){count+=it.qty;
+      if(it.type==="premium")premiumCards+=it.qty;
+      else if(it.type==="custom")customCards+=it.qty;
+      else freeCards+=it.qty;});
+    var total=(premiumCards?4.99:0)+customCards*9.99;
+    var listTotal=premiumCards*4.99+customCards*9.99;
+    return {count:count,premiumCards:premiumCards,customCards:customCards,freeCards:freeCards,total:total,saved:listTotal-total};
+  }
   var cart=el("div","acm-cart");cart.id="acmCart";
-  cart.innerHTML='<h3>Your card</h3><p class="acm-cart-sub">Step 1: select a design above. Step 2: choose your card type. Step 3: add to cart, then pay.</p>'
+  cart.innerHTML='<h3>🛒 Your cart</h3><p class="acm-cart-sub">Shopping style: add as many cards as you like. Every card in the cart keeps its own design, person and message — change one, the others stay as they are.</p>'
     +'<div class="acm-cart-row"><div><small>Selected design</small><strong id="acmCartDesign">—</strong></div>'
-    +'<div><small>Card type (occasion)</small><strong id="acmCartOcc">—</strong></div>'
-    +'<div><small>Quality</small><strong id="acmCartQuality">—</strong></div>'
-    +'<div><small>Total</small><strong id="acmCartPrice">—</strong></div></div>'
+    +'<div><small>Occasion</small><strong id="acmCartOcc">—</strong></div>'
+    +'<div><small>For</small><strong id="acmCartFor">—</strong></div>'
+    +'<div><small>Message</small><strong id="acmCartMsg">—</strong></div></div>'
     +'<div class="acm-types" role="group" aria-label="Choose your card type"></div>'
     +'<p class="acm-cart-warn" id="acmCartWarn" hidden></p>'
     +'<div class="acm-cart-actions"><button type="button" class="btn btn-buy btn-gold" id="acmAddCart">Add to Cart</button>'
+    +'<button type="button" class="ghost-btn" id="acmAddAnother">➕ Add another card</button>'
     +'<button type="button" class="ghost-btn" id="acmChangeDesign">Change design</button></div>'
     +'<p class="acm-cart-status" id="acmCartStatus" role="status" aria-live="polite"></p>'
+    +'<div id="acmCartItems"></div>'
+    +'<div id="acmCartTotals"></div>'
     +'<div class="acm-cart-pay" id="acmCartPay"></div>';
   var typesBox=cart.querySelector(".acm-types");
   Object.keys(TYPES).forEach(function(k){
     var b=el("button","acm-type");b.type="button";b.setAttribute("data-acm-type",k);b.setAttribute("aria-pressed","false");
     b.innerHTML="<strong></strong><span></span>";
-    b.querySelector("strong").textContent=TYPES[k].label+" · "+TYPES[k].priceText;
+    b.querySelector("strong").textContent=TYPES[k].label+" · "+money(TYPES[k].price)+(k==="free"?"":" once");
     b.querySelector("span").textContent=TYPES[k].desc;
     b.addEventListener("click",function(){userType=k;notice="";render();});
     typesBox.appendChild(b);
   });
+  var badge=el("button","acm-cart-badge");badge.type="button";badge.id="acmCartBadge";
+  badge.addEventListener("click",function(){cart.scrollIntoView({behavior:"smooth",block:"start"});});
   function mount(){
-    if(document.getElementById("acmCart"))return true;
-    var more=document.getElementById("designMore"),grid=document.getElementById("designs");
-    if(more&&more.parentNode){more.parentNode.insertBefore(cart,more.nextSibling);return true;}
-    if(grid&&grid.parentNode){grid.parentNode.insertBefore(cart,grid.nextSibling);return true;}
-    return false;
+    if(!document.getElementById("acmCart")){
+      var more=document.getElementById("designMore"),grid=document.getElementById("designs");
+      if(more&&more.parentNode)more.parentNode.insertBefore(cart,more.nextSibling);
+      else if(grid&&grid.parentNode)grid.parentNode.insertBefore(cart,grid.nextSibling);
+      else return false;
+    }
+    if(!document.getElementById("acmCartBadge")&&document.body)document.body.appendChild(badge);
+    return true;
+  }
+  function snapshot(c,t){
+    return {cid:editingId||("c"+Date.now()+Math.floor(Math.random()*999)),
+      id:c.id,name:c.name,occasion:c.occasion,type:t,qty:1,
+      recipient:(state.recipient||"").trim(),sender:(state.sender||"").trim(),
+      message:(state.message||"").trim(),relation:state.relation||"",tone:state.tone||"",
+      lang:state.lang||"en",font:state.font||""};
+  }
+  function addToCart(){
+    var c=cur();if(!c)return null;var t=typeOf(c);
+    if(t==="free"&&c.locked){notice="This design is Premium HD — choose Premium HD, or pick one of the 4 free designs.";render();return null;}
+    var snap=snapshot(c,t);
+    if(editingId){
+      for(var i=0;i<items.length;i++)if(items[i].cid===editingId){snap.qty=items[i].qty;items[i]=snap;break;}
+      notice="✓ Cart item updated: "+snap.name+" for "+(snap.recipient||"your person")+". Other cards in the cart are unchanged.";
+      editingId=null;
+    }else{
+      var dup=null;
+      items.forEach(function(it){
+        if(it.id===snap.id&&it.occasion===snap.occasion&&it.type===snap.type&&it.recipient===snap.recipient&&it.message===snap.message)dup=it;});
+      if(dup){dup.qty++;notice="✓ Same card again — quantity is now "+dup.qty+" in your cart.";}
+      else{
+        var sameMsg=items.some(function(it){return snap.message&&it.message===snap.message&&it.recipient!==snap.recipient;});
+        items.push(snap);
+        notice="✓ Added to cart: "+snap.name+" · "+(OCC[snap.occasion]||snap.occasion)+" · "+TYPES[t].label
+          +(snap.recipient?" · for "+snap.recipient:"")+"."
+          +(sameMsg?" ⚠ This message is the same as another card in your cart — edit it in the cart below so every person gets their own words.":"");
+      }
+    }
+    save();render();return snap;
+  }
+  function loadItem(it){
+    editingId=it.cid;userType=it.type;
+    var occBtn=document.getElementById("occ-"+it.occasion);
+    if(typeof state!=="undefined"&&state.occasion!==it.occasion&&occBtn)occBtn.click();
+    setTimeout(function(){
+      if(typeof state!=="undefined"){
+        state.design=it.id;state.recipient=it.recipient||"";state.sender=it.sender||"";
+        state.message=it.message||"";if(it.relation)state.relation=it.relation;if(it.tone)state.tone=it.tone;
+      }
+      var r=document.getElementById("recipient"),sd=document.getElementById("sender"),m=document.getElementById("message"),sm=document.getElementById("studioMessage");
+      if(r)r.value=it.recipient||"";if(sd)sd.value=it.sender||"";
+      if(m){m.value=it.message||"";m.dispatchEvent(new Event("input",{bubbles:true}));}
+      if(sm)sm.value=it.message||"";
+      var tile=document.querySelector('#designs .design-btn[data-design-id="'+it.id+'"]');
+      if(tile)tile.click();else if(typeof renderDesigns==="function")try{renderDesigns();}catch(e){}
+      /* tile click must not wipe the loaded message */
+      if(typeof state!=="undefined"){state.message=it.message||"";state.recipient=it.recipient||"";state.sender=it.sender||"";}
+      if(m)m.value=it.message||"";
+      notice="Editing cart card: "+it.name+(it.recipient?" for "+it.recipient:"")+". Change design, person or message, then tap Update Cart Item. Other cart cards stay untouched.";
+      render();
+      var maker=document.getElementById("maker");if(maker)maker.scrollIntoView({behavior:"smooth",block:"start"});
+    },120);
+  }
+  function renderItems(){
+    var box=document.getElementById("acmCartItems");if(!box)return;box.innerHTML="";
+    if(!items.length){box.appendChild(el("p","acm-cart-empty","Your cart is empty. Select a design, write its message, then tap Add to Cart. Add as many different cards as you like — for Mom, Dad, friends — each with its own message."));return;}
+    items.forEach(function(it,idx){
+      var row=el("div","acm-item"+(it.cid===editingId?" acm-item-editing":""));
+      var thumb=el("canvas","acm-item-thumb");thumb.width=120;thumb.height=150;
+      thumb.setAttribute("aria-hidden","true");
+      try{
+        if(typeof drawCard==="function"){
+          var tc=thumb.getContext("2d");tc.setTransform(0.1,0,0,0.1,0,0);
+          drawCard(tc,{occasion:it.occasion,design:it.id,recipient:it.recipient,sender:it.sender,message:it.message,photo:null,hideFooter:false,previewMark:it.type!=="free"},1.2);
+        }
+      }catch(e){}
+      row.appendChild(thumb);
+      var main=el("div","acm-item-main");
+      var title=el("strong","", (idx+1)+". "+it.name+" · "+(OCC[it.occasion]||it.occasion));
+      main.appendChild(title);
+      main.appendChild(el("span","acm-item-meta",TYPES[it.type].label+" · "+(it.type==="premium"?"included in one $4.99 Unlock":it.type==="custom"?money(9.99)+" per card":"$0")));
+      var rLab=el("label","acm-item-lab","For (recipient)");var rIn=el("input","acm-item-recipient");
+      rIn.type="text";rIn.value=it.recipient||"";rIn.placeholder="e.g. Mom";rIn.maxLength=40;
+      rIn.addEventListener("input",function(){it.recipient=rIn.value;save();renderTotals();});
+      rLab.appendChild(rIn);main.appendChild(rLab);
+      var mLab=el("label","acm-item-lab","Message for this card only");var mIn=el("textarea","acm-item-message");
+      mIn.rows=3;mIn.maxLength=420;mIn.value=it.message||"";mIn.placeholder="Write this person's own message…";
+      mIn.addEventListener("input",function(){it.message=mIn.value;save();});
+      mLab.appendChild(mIn);main.appendChild(mLab);
+      var same=items.some(function(o){return o!==it&&it.message&&o.message===it.message;});
+      if(same)main.appendChild(el("span","acm-item-warn","⚠ Same message as another card — make this one different for this person."));
+      row.appendChild(main);
+      var side=el("div","acm-item-side");
+      var qty=el("div","acm-qty");
+      var minus=el("button","ghost-btn","−");minus.type="button";minus.setAttribute("aria-label","Decrease quantity");
+      var qn=el("strong","",String(it.qty));
+      var plus=el("button","ghost-btn","+");plus.type="button";plus.setAttribute("aria-label","Increase quantity");
+      minus.addEventListener("click",function(){if(it.qty>1)it.qty--;save();render();});
+      plus.addEventListener("click",function(){if(it.qty<20)it.qty++;save();render();});
+      qty.appendChild(minus);qty.appendChild(qn);qty.appendChild(plus);side.appendChild(qty);
+      side.appendChild(el("strong","acm-item-price",it.type==="custom"?money(9.99*it.qty):it.type==="premium"?"in Unlock":"$0"));
+      var edit=el("button","ghost-btn","✏️ Edit");edit.type="button";
+      edit.addEventListener("click",function(){loadItem(it);});
+      side.appendChild(edit);
+      var rem=el("button","ghost-btn acm-remove","🗑 Remove");rem.type="button";
+      rem.addEventListener("click",function(){
+        items=items.filter(function(o){return o.cid!==it.cid;});
+        if(editingId===it.cid)editingId=null;
+        notice="Removed from cart: "+it.name+".";save();render();});
+      side.appendChild(rem);
+      row.appendChild(side);
+      box.appendChild(row);
+    });
+  }
+  function renderTotals(){
+    var box=document.getElementById("acmCartTotals");if(!box)return;
+    var tt=totals();
+    badge.textContent="🛒 Cart ("+tt.count+") · "+money(tt.total);
+    badge.style.display=tt.count?"":"none";
+    if(!items.length){box.innerHTML="";return;}
+    var lines=[];
+    if(tt.freeCards)lines.push("Free cards × "+tt.freeCards+" — $0");
+    if(tt.premiumCards)lines.push("Premium HD Unlock × 1 (covers "+tt.premiumCards+" premium card"+(tt.premiumCards>1?"s":"")+" + all 750 designs) — $4.99");
+    if(tt.customCards)lines.push("Custom made-for-you × "+tt.customCards+" — "+money(9.99*tt.customCards));
+    box.innerHTML="";
+    var ul=el("ul","acm-totals");
+    lines.forEach(function(l){ul.appendChild(el("li","",l));});
+    box.appendChild(ul);
+    box.appendChild(el("p","acm-subtotal","Subtotal: "+money(tt.total)+(tt.saved>0?"  ·  You save "+money(tt.saved)+" — Premium Unlock is paid once, not per card.":"")));
+    /* checkout summary + order form carry the whole cart */
+    var co=document.getElementById("checkout");
+    if(co){
+      var sum=document.getElementById("acmCheckoutSummary");
+      if(!sum){sum=el("p","acm-checkout-summary");sum.id="acmCheckoutSummary";var h=co.querySelector("h3");if(h&&h.nextSibling)co.insertBefore(sum,h.nextSibling);else co.insertBefore(sum,co.firstChild);}
+      sum.textContent="Your cart: "+tt.count+" card(s) · Subtotal "+money(tt.total)
+        +(tt.premiumCards?" · Premium Unlock $4.99 once for all premium cards":"")
+        +(tt.customCards?" · Custom "+tt.customCards+" × $9.99":"")
+        +". Every card keeps its own design, person and message.";
+    }
+    var bd=document.getElementById("bundleDetails");
+    if(bd)bd.value=items.map(function(it,i){
+      return (i+1)+". "+(it.recipient||"(recipient)")+" — "+(OCC[it.occasion]||it.occasion)+" — "+it.name+" ("+it.id+") — "+TYPES[it.type].label+" × "+it.qty+" — Message: "+(it.message||"(none)")+(it.sender?" — From: "+it.sender:"");
+    }).join("\n");
+  }
+  function renderPay(){
+    var pay=document.getElementById("acmCartPay");if(!pay)return;pay.innerHTML="";
+    var tt=totals();if(!items.length)return;
+    if(tt.freeCards&&!tt.premiumCards&&!tt.customCards){
+      var dl=el("button","btn btn-buy btn-gold","Download my free card — $0");dl.type="button";
+      dl.addEventListener("click",function(){var b=document.getElementById("downloadBtn");if(b){b.scrollIntoView({behavior:"smooth",block:"center"});b.click();}});
+      pay.appendChild(dl);return;
+    }
+    if(tt.premiumCards)LINKS.premium.forEach(function(pair){
+      var a=el("a","btn btn-buy btn-gold",pair[0]);a.href=pair[1];a.rel="noopener";pay.appendChild(a);});
+    if(tt.customCards)LINKS.custom.forEach(function(pair){
+      var a=el("a","btn btn-buy btn-gold",pair[0]+(tt.customCards>1?" × "+tt.customCards+" = "+money(9.99*tt.customCards):""));a.href=pair[1];a.rel="noopener";pay.appendChild(a);});
+    pay.appendChild(el("span","acm-pay-note","Pay once per product above. Gumroad key unlocks instantly here; Custom cards come by email within 24 hours. Your cart (designs, people, messages) is saved on this device and goes in your order email."));
   }
   function syncOrderProduct(t){
     var prod=document.getElementById("orderProduct");if(!prod||t==="free")return;
@@ -18886,87 +19203,60 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
   function render(){
     if(!mount())return;
     var c=cur();if(!c)return;
-    var t=typeOf(c),isFresh=fresh(c,t),stale=!!added&&!isFresh;
-    document.getElementById("acmCartDesign").textContent=c.name+(c.locked?" (Premium design)":" (Free design)");
+    var t=typeOf(c);
+    document.getElementById("acmCartDesign").textContent=c.name+(c.locked?" (Premium design)":" (Free design)")+(c.style?" · "+c.style:"");
     document.getElementById("acmCartOcc").textContent=c.occLabel;
-    document.getElementById("acmCartQuality").textContent=TYPES[t].label;
-    document.getElementById("acmCartPrice").textContent=TYPES[t].priceText;
+    document.getElementById("acmCartFor").textContent=(state.recipient||"").trim()||"— write name in Step 3";
+    var msg=(state.message||"").trim();
+    document.getElementById("acmCartMsg").textContent=msg?(msg.length>42?msg.slice(0,42)+"…":msg):"— write message in Step 3";
     typesBox.querySelectorAll(".acm-type").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-acm-type")===t?"true":"false");});
     var warn=document.getElementById("acmCartWarn");
     if(t==="free"&&c.locked){warn.hidden=false;warn.textContent="This design is Premium HD, so the free download does not include it. Choose Premium HD, or pick one of the 4 free designs.";}
     else if(t==="premium"&&!c.locked){warn.hidden=false;warn.textContent="Good news: this design is free. Premium HD is only needed if you want all 750 designs and clean HD video.";}
     else warn.hidden=true;
     var addBtn=document.getElementById("acmAddCart");
-    addBtn.textContent=isFresh?"✓ Added to Cart":(stale?"Update Cart":"Add to Cart");
+    addBtn.textContent=editingId?"Update Cart Item":"🛒 Add to Cart";
     addBtn.disabled=(t==="free"&&c.locked);
-    var status=document.getElementById("acmCartStatus");
-    status.textContent=notice||(isFresh?"✓ In your cart: "+c.name+" · "+c.occLabel+" · "+TYPES[t].label+" · "+TYPES[t].priceText+". Now pay below — your design is saved for your order."
-      :stale?"Your selection changed, so your cart is out of date. Tap Update Cart before you pay."
-      :"Selected: "+c.name+". Choose your type, then tap Add to Cart.");
-    var pay=document.getElementById("acmCartPay");pay.innerHTML="";
-    if(isFresh){
-      if(t==="free"){
-        var dl=el("button","btn btn-buy btn-gold","Download my free card — $0");dl.type="button";
-        dl.addEventListener("click",function(){var b=document.getElementById("downloadBtn");if(b){b.scrollIntoView({behavior:"smooth",block:"center"});b.click();}});
-        pay.appendChild(dl);
-      }else{
-        LINKS[t].forEach(function(pair){
-          var a=el("a","btn btn-buy btn-gold",pair[0]);a.href=pair[1];a.rel="noopener";pay.appendChild(a);
-        });
-      }
-    }
-    /* Checkout panel: same summary + ring on the matching pay route */
-    var co=document.getElementById("checkout");
-    if(co){
-      var sum=document.getElementById("acmCheckoutSummary");
-      if(!sum){sum=el("p","acm-checkout-summary");sum.id="acmCheckoutSummary";var h=co.querySelector("h3");if(h&&h.nextSibling)co.insertBefore(sum,h.nextSibling);else co.insertBefore(sum,co.firstChild);}
-      sum.textContent="Your cart: "+c.name+" · "+c.occLabel+" · "+TYPES[t].label+" · "+TYPES[t].priceText+(isFresh?"":" — add it to your cart in the maker above before paying, so your order matches.");
-      co.querySelectorAll(".btn-buy").forEach(function(a){
-        var href=a.getAttribute("href")||"";
-        var match=(t==="premium"&&(href.indexOf("/l/bbnegg")>-1||href.indexOf("290547f082")>-1))||(t==="custom"&&href.indexOf("/l/lrbjx")>-1);
-        a.classList.toggle("acm-route-selected",!!match);
-      });
-    }
+    var tt=totals();
+    document.getElementById("acmCartStatus").textContent=notice||
+      (tt.count?("Cart: "+tt.count+" card(s) · Subtotal "+money(tt.total)+". Add another card for another person, or pay below.")
+               :"Selected: "+c.name+". Write this person's message, choose type, then tap Add to Cart.");
+    renderItems();renderTotals();renderPay();
     syncOrderProduct(t);
     if(typeof syncOrderDesign==="function")try{syncOrderDesign();}catch(e){}
   }
-  function addToCart(){
-    var c=cur();if(!c)return;var t=typeOf(c);
-    if(t==="free"&&c.locked)return;
-    added={id:c.id,name:c.name,occasion:c.occasion,type:t,price:TYPES[t].price,ts:Date.now()};
-    try{localStorage.setItem("acm-cart-v1",JSON.stringify(added));}catch(e){}
-    notice="";render();
-  }
-  cart.querySelector("#acmAddCart").addEventListener("click",addToCart);
+  cart.querySelector("#acmAddCart").addEventListener("click",function(){addToCart();});
+  cart.querySelector("#acmAddAnother").addEventListener("click",function(){
+    /* Fresh card for the next person: keep sender, clear recipient
+       and message so no two cards share the same words by accident. */
+    editingId=null;userType=null;
+    if(typeof state!=="undefined"){state.recipient="";state.message="";}
+    ["recipient","message","studioMessage"].forEach(function(id){var e=document.getElementById(id);if(e)e.value="";});
+    var cc=document.getElementById("charCount");if(cc)cc.textContent="0";
+    notice="New card started. Pick a design, write the next person's name and their own message, then Add to Cart. Cards already in your cart are safe.";
+    render();
+    var g=document.getElementById("designs");if(g)g.scrollIntoView({behavior:"smooth",block:"start"});
+    var r=document.getElementById("recipient");if(r)setTimeout(function(){r.focus({preventScroll:true});},500);
+  });
   cart.querySelector("#acmChangeDesign").addEventListener("click",function(){
     var g=document.getElementById("designs");if(g)g.scrollIntoView({behavior:"smooth",block:"start"});
   });
-  /* Any design/occasion change (tile, occasion button, filters,
-     surprise, trending/wish cards, restore) resets the type to the
-     honest default for the new design and stales an old cart. */
   function watch(){
     var c=cur();if(!c)return;
-    var key=c.id+"|"+c.occasion;
-    if(lastKey&&key!==lastKey){
-      var occChanged=lastKey.split("|")[1]!==c.occasion;
-      userType=null;
-      notice=occChanged?("Card type changed to "+c.occLabel+" — the selected design is now "+c.name+". Check it, choose your type, then add to cart."):"";
-      render();
-    }
+    var key=c.id+"|"+c.occasion+"|"+((state.recipient||"").trim())+"|"+((state.message||"").trim().length);
+    if(lastKey&&key!==lastKey)render();
     lastKey=key;
   }
   document.addEventListener("click",function(e){
     var t=e.target;
-    if(t.closest&&t.closest("#designs .design-btn"))setTimeout(function(){watch();render();},40);
-    if(t.closest&&t.closest(".occasion button"))setTimeout(function(){watch();render();},80);
-    /* Pricing / checkout pay buttons set the type and add the exact
-       current design to the cart before leaving for payment. */
+    if(t.closest&&t.closest("#designs .design-btn"))setTimeout(function(){if(!editingId)userType=null;render();},40);
+    if(t.closest&&t.closest(".occasion button"))setTimeout(function(){if(!editingId)userType=null;render();},120);
     var a=t.closest?t.closest("a"):null;
     if(a){
       var href=a.getAttribute("href")||"";
       if(a.id==="priceFreeCta"){userType="free";render();}
-      else if(href.indexOf("/l/bbnegg")>-1||href.indexOf("290547f082")>-1){userType="premium";addToCart();}
-      else if(href.indexOf("/l/lrbjx")>-1){userType="custom";addToCart();}
+      else if(href.indexOf("/l/bbnegg")>-1||href.indexOf("290547f082")>-1){userType="premium";}
+      else if(href.indexOf("/l/lrbjx")>-1){userType="custom";}
     }
   },true);
   var prod=document.getElementById("orderProduct");
@@ -18977,10 +19267,11 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
     else return;
     notice="";render();
   });
-  mount();watch();render();
-  setInterval(function(){watch();},600);
-  window.__acmCart={render:render,add:addToCart,current:cur};
+  mount();render();
+  setInterval(watch,700);
+  window.__acmCart={render:render,add:addToCart,items:function(){return items;},totals:totals,current:cur};
 })();
 </script>
+
 </body>
 </html>
