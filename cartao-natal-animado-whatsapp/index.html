@@ -517,7 +517,7 @@ try{
       par Help chhup jata hai (JS), strip ka text na dhake.
    4) Button sirf 2 style: PRIMARY pine bhara, SECONDARY
       safed outline. Gold/green/white teen variant band. */
-
+.back-top,#backTop{display:none!important;visibility:hidden!important;pointer-events:none!important}
 footer{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}
 .wish-ticker{padding-right:196px!important;box-sizing:border-box}
 @media(max-width:640px){.wish-ticker{padding-right:150px!important}}
@@ -575,7 +575,8 @@ footer .acm-back-top-link{color:#FFD873!important;font-weight:800;min-height:44p
 (function(){
 "use strict";
 try{
-  /* Back-to-top circle hata diya, footer link hi hai */
+  /* Back-to-top circle hatao, footer link hi rakho */
+  document.querySelectorAll(".back-top,#backTop").forEach(function(el){el.remove();});
   var footer=document.querySelector("footer");
   if(footer&&!footer.querySelector(".acm-back-top-link")){
     var host=footer.querySelector(".acm-legal-links")||footer.querySelector(".footer-bottom")||footer;
@@ -602,46 +603,4 @@ try{
 }catch(e){}
 })();
 </script>
-<style id="acm-button-text-fix-24-12">
-/* BUTTON TEXT + BUNDLE HEADING FIX 24/12/2026 (live audit 3 galti)
-   1) Back-to-top circle element/CSS/JS hata diya, footer link hi hai.
-   2) Dark-green primary button par rest par hi safed text.
-   3) Bundle heading/text dark-green background par safed. */
-.btn,a.btn,.btn-buy,.btn-gold,.btn-generate,.btn-hero-main,.cta,.buy,
-.home-more-btn,.see-more-btn,.how-video-btn,.btn-download,.btn-wa,
-.btn-copy,.btn-video,.btn-voice,.sel-use,
-button[aria-pressed="true"],.acm-type[aria-pressed="true"],
-.occasion button[aria-pressed="true"],.fchip.active,.chip.active,
-.filter-chip.active,.occasion-btn.active,button.active,button.selected{
-background:#0E4A27!important;color:#FFFFFF!important;border-color:#08331B!important}
-.btn *,a.btn *,.btn-buy *,.btn-gold *,.btn-generate *,.btn-hero-main *,
-.cta *,.buy *,button[aria-pressed="true"] *{color:#FFFFFF!important}
-.btn:hover,a.btn:hover,.btn-buy:hover,.btn-gold:hover,.btn-generate:hover,
-.btn-hero-main:hover,.cta:hover,.buy:hover,.home-more-btn:hover,
-.see-more-btn:hover,.how-video-btn:hover,.btn-download:hover,
-button[aria-pressed="true"]:hover{
-background:#08331B!important;color:#FFFFFF!important;border-color:#08331B!important}
-.btn:hover *,a.btn:hover *,.btn-buy:hover *{color:#FFFFFF!important}
-/* Secondary safed button gehra text hi rakhe, topbar safed button bhi */
-.ghost-btn,.btn-hero-ghost,.use-msg-btn,.fchip:not(.active),
-.topbar .btn,.topbar a.btn,.topbar .cta,.topbar .master-cta{
-background:#FFFFFF!important;color:#08331B!important}
-.ghost-btn *,.use-msg-btn *,.topbar .btn *,.topbar .master-cta *{color:#08331B!important}
-button:disabled,.btn:disabled,.buy:disabled{
-background:#D8DCD2!important;color:#3A4A3E!important}
-/* Bundle dark section: heading + text safed, card ke andar gehra */
-.bundle-section{background-color:#0D2C1A!important;color:#FFFFFF!important}
-.bundle-section>h3,.bundle-section #bundle-h,.bundle-section>h2{
-color:#FFFFFF!important}
-.bundle-section>.bundle-intro,.bundle-section>.bundle-note,
-.bundle-section .bundle-how h4{color:#F0CD6B!important}
-.bundle-section>.bundle-intro,.bundle-section>.bundle-note,
-.bundle-section .bundle-how li{color:#EAF4EA!important}
-.bundle-section .bundle-card,.bundle-section .bundle-card p,
-.bundle-section .bundle-card li,.bundle-section .bundle-card h3,
-.bundle-section .bundle-card h4,.bundle-section .bundle-card span{
-color:#15231A!important}
-.bundle-section .bundle-card .btn,.bundle-section .bundle-card a.btn,
-.bundle-section .bundle-card .btn *{color:#FFFFFF!important}
-</style>
 </body></html>
