@@ -2494,7 +2494,8 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
               <select id="motifFilter" aria-label="Filter designs by motif"></select>
               <select id="paletteFilter" aria-label="Filter designs by colour palette"></select>
             </div>
-            <div class="design-tools-row"><p class="design-count" id="designCount" role="status"></p><button type="button" class="ghost-btn" id="surpriseBtn">Surprise me</button></div>
+            <div class="design-tools-row"><p class="design-count" id="designCount" role="status"></p><button type="button" class="ghost-btn" id="clearFilters" hidden>Clear search &amp; filters</button><button type="button" class="ghost-btn" id="surpriseBtn">Surprise me</button></div>
+            <p id="freeNote" hidden style="margin:4px 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)"><strong>Preview is free here.</strong> The 4 free-download designs are under <button type="button" class="ghost-btn" id="freeNoteGo" style="min-height:36px;padding:4px 12px">Christmas &amp; New Year — see free designs</button> Every design in this occasion is Premium HD, included in the one-time $4.99 Unlock.</p>
             <div class="designs" id="designs"><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div><div class="design-skel" aria-hidden="true"></div></div>
             <button type="button" class="ghost-btn design-more" id="designMore" hidden>Show more designs</button>
           </div>
@@ -3025,7 +3026,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
               <li>PNG picture download with a small store line</li>
               <li>No premium download, photo, video or voice — those are Unlock features</li>
             </ul>
-            <a class="btn btn-buy" id="priceFreeCta" href="#occ-christmas" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Start making — free</a>
+            <a class="btn btn-buy" id="priceFreeCta" href="#maker">Start making — free</a>
           </div>
           <div class="tier featured">
             <span class="tier-badge">Best value</span>
@@ -3086,7 +3087,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
                 <li data-bundle-t="f4">Clean PNG + WhatsApp-ready animated video for every card, with one small correction each</li>
               </ul>
               <p class="bundle-delivery" data-bundle-t="d10">Finished set by email within 48 hours after payment confirmation and your complete list.</p>
-              <a class="btn btn-buy bundle-pay" href="https://usamoneystories.gumroad.com" data-bundle-choice="10" data-bundle-t="pay10" target="_blank" rel="noopener">Order on Gumroad — $39.99</a>
+              <a class="btn btn-buy bundle-pay" href="https://usamoneystories.gumroad.com" data-bundle-choice="10" data-bundle-t="pay10" rel="noopener">See it in our Gumroad store — $39.99</a>
             </article>
             <article class="bundle-card featured">
               <span class="bundle-badge" data-bundle-t="best">Best value</span>
@@ -3107,7 +3108,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
                 <li data-bundle-t="f4">Clean PNG + WhatsApp-ready animated video for every card, with one small correction each</li>
               </ul>
               <p class="bundle-delivery" data-bundle-t="d15">Finished set by email within 72 hours after payment confirmation and your complete list.</p>
-              <a class="btn btn-buy btn-gold" href="https://usamoneystories.gumroad.com" data-bundle-choice="15" data-bundle-t="pay15" target="_blank" rel="noopener">Order on Gumroad — $49.99</a>
+              <a class="btn btn-buy btn-gold" href="https://usamoneystories.gumroad.com" data-bundle-choice="15" data-bundle-t="pay15" rel="noopener">See it in our Gumroad store — $49.99</a>
             </article>
           </div>
           <div class="bundle-how">
@@ -3257,49 +3258,49 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
             <span class="sku-badge">Most Popular</span><span class="sc-tag">One flat payment · Email delivery</span>
             <h3>Complete Pack</h3>
             <p>Everything together: the animated card link, a WhatsApp-ready MP4 video and a printable PDF — one card, every way to send it. Delivered by email after payment verification.</p>
-            <div class="price-row"><span class="price">$6.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Order on Gumroad — $6.99</a></div>
+            <div class="price-row"><span class="price">$6.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" rel="noopener">See it in our Gumroad store — $6.99</a></div>
           </div>
           <div class="store-card sku-card" data-badge="">
             <span class="sc-tag">One flat payment · Email delivery</span>
             <h3>Animated Party Invitation</h3>
             <p>One animated invitation for unlimited guests — a shareable link plus a WhatsApp video version. No per-guest fees, ever. Delivered by email after payment verification.</p>
-            <div class="price-row"><span class="price">$8.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Order on Gumroad — $8.99</a></div>
+            <div class="price-row"><span class="price">$8.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" rel="noopener">See it in our Gumroad store — $8.99</a></div>
           </div>
           <div class="store-card sku-card" data-badge="">
             <span class="sc-tag">One flat payment · Email delivery</span>
             <h3>5-Card Credit Pack</h3>
             <p>Five unlock codes for five different cards — Mom, your boss, your best friend… Codes never expire and are emailed after payment verification.</p>
-            <div class="price-row"><span class="price">$12.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Order on Gumroad — $12.99</a></div>
+            <div class="price-row"><span class="price">$12.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" rel="noopener">See it in our Gumroad store — $12.99</a></div>
           </div>
           <div class="store-card sku-card" data-badge="renew">
             <span class="sku-badge sku-badge-renew">NO AUTO-RENEWAL — EVER</span><span class="sc-tag">One flat payment · Email delivery</span>
             <h3>12-Month All-Occasion Pass</h3>
             <p>Up to 30 cards across a whole year — Christmas, birthdays, Valentine's and more. One payment, and it NEVER auto-renews. Your pass code is emailed after payment verification.</p>
-            <div class="price-row"><span class="price">$19.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Order on Gumroad — $19.99</a></div>
+            <div class="price-row"><span class="price">$19.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" rel="noopener">See it in our Gumroad store — $19.99</a></div>
           </div>
           <div class="store-card sku-card" data-badge="">
             <span class="sc-tag">One flat payment · Email delivery</span>
             <h3>Photo Year-in-Review Video</h3>
             <p>Send us 5–8 favourite photos and we turn them into a keepsake animated video within 24 hours. Delivered by email after payment verification.</p>
-            <div class="price-row"><span class="price">$14.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Order on Gumroad — $14.99</a></div>
+            <div class="price-row"><span class="price">$14.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" rel="noopener">See it in our Gumroad store — $14.99</a></div>
           </div>
           <div class="store-card sku-card" data-badge="">
             <span class="sc-tag">One flat payment · Email delivery</span>
             <h3>Group Signed Card</h3>
             <p>One beautiful card signed by up to 25 people — perfect for a boss, teacher or grandparent. Delivered by email after payment verification.</p>
-            <div class="price-row"><span class="price">$12.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Order on Gumroad — $12.99</a></div>
+            <div class="price-row"><span class="price">$12.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" rel="noopener">See it in our Gumroad store — $12.99</a></div>
           </div>
           <div class="store-card sku-card" data-badge="">
             <span class="sc-tag">One flat payment · Email delivery</span>
             <h3>Business Branded eCard Pack</h3>
             <p>Your logo and brand colours on an animated card for every client — plus a clickable link to your website. Delivered by email after payment verification.</p>
-            <div class="price-row"><span class="price">$29.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Order on Gumroad — $29.99</a></div>
+            <div class="price-row"><span class="price">$29.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" rel="noopener">See it in our Gumroad store — $29.99</a></div>
           </div>
           <div class="store-card sku-card" data-badge="">
             <span class="sc-tag">One flat payment · Email delivery</span>
             <h3>Rush 2-Hour Delivery</h3>
             <p>Add-on for custom items: jump the queue and get your finished card by email within 2 hours of payment verification.</p>
-            <div class="price-row"><span class="price">$7.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Order on Gumroad — $7.99</a></div>
+            <div class="price-row"><span class="price">$7.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" rel="noopener">See it in our Gumroad store — $7.99</a></div>
           </div>
         </div>
         <h3 class="store-sub" id="svcHead">Digital services — unique designs, honest prices</h3>
@@ -3321,7 +3322,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
             <span class="sc-tag">Service · Business &amp; family</span>
             <h3>Business / Logo Card</h3>
             <p>Your photo or logo on a one-of-a-kind animated card for clients, teams and family — designed by us, approved by you.</p>
-            <div class="price-row"><span class="price"><small>from</small> $15</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com/l/trdzpw" target="_blank" rel="noopener">Order custom</a></div>
+            <div class="price-row"><span class="price"><small>from</small> $15</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com/l/trdzpw" rel="noopener">Order custom</a></div>
           </div>
           <div class="store-card">
             <span class="sc-tag">Service · New</span>
@@ -3345,55 +3346,55 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
             <span class="sc-tag">Service · Unique design</span>
             <h3>Logo design</h3>
             <p>A one-of-a-kind logo made for your brand — 2 concepts, PNG + transparent files, 1 revision included.</p>
-            <div class="price-row"><span class="price">$9</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Order on Gumroad — $9</a></div>
+            <div class="price-row"><span class="price">$9</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" rel="noopener">See it in our Gumroad store — $9</a></div>
           </div>
           <div class="store-card svc-card">
             <span class="sc-tag">Service · Unique design</span>
             <h3>Social media post pack (5 posts)</h3>
             <p>5 ready-to-post designs in your colours and style — feed and story sizes, made only for you.</p>
-            <div class="price-row"><span class="price">$7</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Order on Gumroad — $7</a></div>
+            <div class="price-row"><span class="price">$7</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" rel="noopener">See it in our Gumroad store — $7</a></div>
           </div>
           <div class="store-card svc-card">
             <span class="sc-tag">Service · Unique design</span>
             <h3>YouTube thumbnail</h3>
             <p>One bold, click-worthy thumbnail with your photo and title — 1280 × 720, 1 revision included.</p>
-            <div class="price-row"><span class="price">$4</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Order on Gumroad — $4</a></div>
+            <div class="price-row"><span class="price">$4</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" rel="noopener">See it in our Gumroad store — $4</a></div>
           </div>
           <div class="store-card svc-card">
             <span class="sc-tag">Service · Unique design</span>
             <h3>Resume design</h3>
             <p>A clean, professional resume layout that gets read — print-ready PDF plus an editable copy.</p>
-            <div class="price-row"><span class="price">$5</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Order on Gumroad — $5</a></div>
+            <div class="price-row"><span class="price">$5</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" rel="noopener">See it in our Gumroad store — $5</a></div>
           </div>
           <div class="store-card svc-card">
             <span class="sc-tag">Service · Unique design</span>
             <h3>Birthday invitation</h3>
             <p>A one-of-a-kind invitation with their name, date and photo — WhatsApp and print sizes.</p>
-            <div class="price-row"><span class="price">$6</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Order on Gumroad — $6</a></div>
+            <div class="price-row"><span class="price">$6</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" rel="noopener">See it in our Gumroad store — $6</a></div>
           </div>
           <div class="store-card svc-card">
             <span class="sc-tag">Service · Unique design</span>
             <h3>Wedding invitation</h3>
             <p>An elegant invitation with your names, date and venue — print-ready plus a WhatsApp version.</p>
-            <div class="price-row"><span class="price">$12</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Order on Gumroad — $12</a></div>
+            <div class="price-row"><span class="price">$12</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" rel="noopener">See it in our Gumroad store — $12</a></div>
           </div>
           <div class="store-card svc-card">
             <span class="sc-tag">Service · Unique design</span>
             <h3>Business card</h3>
             <p>Front and back business card design in your brand style — print-ready with bleed.</p>
-            <div class="price-row"><span class="price">$6</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Order on Gumroad — $6</a></div>
+            <div class="price-row"><span class="price">$6</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" rel="noopener">See it in our Gumroad store — $6</a></div>
           </div>
           <div class="store-card svc-card">
             <span class="sc-tag">Service · Unique design</span>
             <h3>Instagram highlight covers</h3>
             <p>5 matching highlight covers in your colours and icons — a tidy, branded profile in one go.</p>
-            <div class="price-row"><span class="price">$5</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Order on Gumroad — $5</a></div>
+            <div class="price-row"><span class="price">$5</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" rel="noopener">See it in our Gumroad store — $5</a></div>
           </div>
           <div class="store-card svc-card">
             <span class="sc-tag">Service · Unique design</span>
             <h3>Photo retouch</h3>
             <p>One photo polished by hand — light, colour and clean-up, delivered in high resolution.</p>
-            <div class="price-row"><span class="price">$4</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Order on Gumroad — $4</a></div>
+            <div class="price-row"><span class="price">$4</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com" rel="noopener">See it in our Gumroad store — $4</a></div>
           </div>
         </div>
         <p style="margin:18px 0 8px; font-weight:700" id="morePacksLine">More from our store — printable packs:</p>
@@ -3442,7 +3443,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
             <span class="sc-tag">Service · Business &amp; family</span>
             <h3>Business / Logo Card</h3>
             <p>Your photo or logo on a one-of-a-kind animated card for clients, teams and family — designed by us, approved by you.</p>
-            <div class="price-row"><span class="price"><small>from</small> $15</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com/l/trdzpw" target="_blank" rel="noopener">Order custom</a></div>
+            <div class="price-row"><span class="price"><small>from</small> $15</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com/l/trdzpw" rel="noopener">Order custom</a></div>
           </div>
           <div class="store-card">
             <span class="sc-tag">Service · New</span>
@@ -3460,19 +3461,19 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
             <span class="sc-tag">Printable pack · Christmas</span>
             <h3>Printable Christmas Cards Pack</h3>
             <p>24 festive designs ready to print at home — fold, write inside, hand over or mail.</p>
-            <div class="price-row"><span class="price">$5.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com/l/reqsbi" target="_blank" rel="noopener">Get the pack</a></div>
+            <div class="price-row"><span class="price">$5.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com/l/reqsbi" rel="noopener">Get the pack</a></div>
           </div>
           <div class="store-card">
             <span class="sc-tag">Printable pack · New Year</span>
             <h3>Printable New Year Cards</h3>
             <p>8 elegant designs for ringing in 2027 — fireworks, champagne and midnight sparkle.</p>
-            <div class="price-row"><span class="price">$3.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com/l/gmvmtv" target="_blank" rel="noopener">Get the pack</a></div>
+            <div class="price-row"><span class="price">$3.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com/l/gmvmtv" rel="noopener">Get the pack</a></div>
           </div>
           <div class="store-card">
             <span class="sc-tag">Printable pack · Bundle</span>
             <h3>Holiday Card Mega Bundle</h3>
             <p>All 32 printable designs — Christmas plus New Year — in one download for a long card list.</p>
-            <div class="price-row"><span class="price">$8.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com/l/kfqwsv" target="_blank" rel="noopener">Get the bundle</a></div>
+            <div class="price-row"><span class="price">$8.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com/l/kfqwsv" rel="noopener">Get the bundle</a></div>
           </div>
         </div>
         <h3 class="store-sub">Support &amp; downloads</h3>
@@ -3481,25 +3482,25 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
             <span class="sc-tag">Support · Ko-fi</span>
             <h3>Ko-fi Shop &amp; Support</h3>
             <p>Digital downloads &amp; support the maker</p>
-            <div class="price-row"><span class="price">Ko-fi</span><a class="btn btn-buy" href="https://ko-fi.com/s/290547f082" rel="noopener">Shop now</a></div>
+            <div class="price-row"><span class="price">Ko-fi</span><a class="btn btn-buy" href="https://ko-fi.com/stellaanim3d" rel="noopener">Shop now</a></div>
           </div>
           <div class="store-card">
             <span class="sc-tag">Printable pack · Best for families</span>
             <h3>Printable Christmas Cards Pack</h3>
             <p>24 festive designs ready to print at home — fold, write inside, and hand them over or pop them in the mail.</p>
-            <div class="price-row"><span class="price">$5.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com/l/reqsbi" target="_blank" rel="noopener">Get the pack</a></div>
+            <div class="price-row"><span class="price">$5.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com/l/reqsbi" rel="noopener">Get the pack</a></div>
           </div>
           <div class="store-card">
             <span class="sc-tag">Printable pack · New Year</span>
             <h3>Printable New Year Cards</h3>
             <p>8 elegant designs for ringing in 2027 — fireworks, champagne and midnight sparkle, ready to print in minutes.</p>
-            <div class="price-row"><span class="price">$3.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com/l/gmvmtv" target="_blank" rel="noopener">Get the pack</a></div>
+            <div class="price-row"><span class="price">$3.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com/l/gmvmtv" rel="noopener">Get the pack</a></div>
           </div>
           <div class="store-card">
             <span class="sc-tag">Bundle · Best value</span>
             <h3>Holiday Card Mega Bundle</h3>
             <p>All 32 designs — the full Christmas pack plus the full New Year pack — in one download for a long card list.</p>
-            <div class="price-row"><span class="price">$8.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com/l/kfqwsv" target="_blank" rel="noopener">Get the bundle</a></div>
+            <div class="price-row"><span class="price">$8.99</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com/l/kfqwsv" rel="noopener">Get the bundle</a></div>
           </div>
           <div class="store-card">
             <span class="sc-tag">Digital unlock · Gumroad checkout</span>
@@ -3517,13 +3518,13 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
             <span class="sc-tag">Free · No purchase needed</span>
             <h3>Side Hustle Starter Kit — Free</h3>
             <p>Our beginner-friendly guide to earning your first dollars online. Yours free from the store — a thank-you for stopping by.</p>
-            <div class="price-row"><span class="price">$0</span><a class="btn btn-buy btn-gold" href="https://usamoneystories.gumroad.com/l/wgfyr" target="_blank" rel="noopener">Get it free</a></div>
+            <div class="price-row"><span class="price">$0</span><a class="btn btn-buy btn-gold" href="https://usamoneystories.gumroad.com/l/wgfyr" rel="noopener">Get it free</a></div>
           </div>
           <div class="store-card">
             <span class="sc-tag">Custom design · Business &amp; family</span>
             <h3>Business &amp; Logo Custom Cards</h3>
             <p>Send us your photo or logo and our team designs a one-of-a-kind card for your family or business — you just approve it and send it out.</p>
-            <div class="price-row"><span class="price"><small>from</small> $15</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com/l/trdzpw" target="_blank" rel="noopener">Order custom</a></div>
+            <div class="price-row"><span class="price"><small>from</small> $15</span><a class="btn btn-buy" href="https://usamoneystories.gumroad.com/l/trdzpw" rel="noopener">Order custom</a></div>
           </div>
         </div>
         <h3 class="store-sub">Follow / More gift ideas</h3>
@@ -3545,7 +3546,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
           <p>Holiday treat: use code <span class="code">CHRISTMAS20</span> for <strong>20% off everything</strong> in our store until December 25.</p>
           <button type="button" class="ghost-btn" id="copyCode">Copy code</button>
         </div>
-        <p class="tip-line">Browse everything: <a href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Gumroad store</a> · <a href="https://ko-fi.com/s/290547f082" rel="noopener">Ko-fi shop</a> · <a href="https://everydaydigitalstore.blogspot.com" target="_blank" rel="noopener">Blog — wishes &amp; guides</a></p>
+        <p class="tip-line">Browse everything: <a href="https://usamoneystories.gumroad.com" rel="noopener">Gumroad store</a> · <a href="https://ko-fi.com/stellaanim3d" rel="noopener">Ko-fi shop</a> · <a href="https://everydaydigitalstore.blogspot.com" target="_blank" rel="noopener">Blog — wishes &amp; guides</a></p>
       </section>
 
       <section class="block band" id="how-it-works" aria-labelledby="how-h">
@@ -3656,7 +3657,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
           <button type="button" class="wish-tab" role="tab" id="tab-jkr-h" data-wish-tab="jkr-h" aria-selected="false" aria-controls="panel-jkr-h">Japanese · Korean · Russian</button>
           <button type="button" class="wish-tab" role="tab" id="tab-ny-lang-h" data-wish-tab="ny-lang-h" aria-selected="false" aria-controls="panel-ny-lang-h">New Year in 4 languages</button>
           <button type="button" class="wish-tab" role="tab" id="tab-ru-ny-h" data-wish-tab="ru-ny-h" aria-selected="false" aria-controls="panel-ru-ny-h">Russian New Year</button>
-          <button type="button" class="wish-tab" role="tab" id="tab-ny2026-h" data-wish-tab="ny2026-h" aria-selected="false" aria-controls="panel-ny2026-h">New Year 2026 wishes</button>
+          <button type="button" class="wish-tab" role="tab" id="tab-ny2026-h" data-wish-tab="ny2026-h" aria-selected="false" aria-controls="panel-ny2026-h">New Year 2027 wishes</button>
           <button type="button" class="wish-tab" role="tab" id="tab-summer-h" data-wish-tab="summer-h" aria-selected="false" aria-controls="panel-summer-h">Australia, NZ, Japan &amp; Korea</button>
           <button type="button" class="wish-tab" role="tab" id="tab-wa-guide-h" data-wish-tab="wa-guide-h" aria-selected="false" aria-controls="panel-wa-guide-h">WhatsApp &amp; photo cards</button>
         </div>
@@ -3877,7 +3878,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         </div>
       </section>
       <section class="block wish-panel" aria-labelledby="ny2026-h" data-wish-panel="ny2026-h" id="panel-ny2026-h" role="tabpanel" hidden>
-        <h2 id="ny2026-h">Happy New Year 2026 Wishes — Short Messages to Send</h2>
+        <h2 id="ny2026-h">Happy New Year 2027 Wishes — Short Messages to Send</h2>
         <p class="lede">Short, copy-paste New Year wishes for texts, WhatsApp and cards. Tap one to load it into the <a href="#maker">card maker</a> and turn it into an animated New Year card.</p>
         <div class="wish-grid">
           <div class="wish-card">
@@ -4026,8 +4027,8 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
             <p><strong>Why we built this:</strong> a copied holiday text is easy to send and just as easy to forget. We wanted a simple way to turn a name, a favourite photo and a few sincere words into a living card that feels personal — no account, no app and no design skills needed.</p>
             <p>Alongside this free maker, our store carries printable card packs, planners, kids printables and practical digital guides. Start with the free Side Hustle Starter Kit, or browse the full store when you are looking for your next printable project.</p>
             <div class="about-actions">
-              <a class="btn btn-buy" href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Visit the Gumroad store</a>
-              <a class="btn btn-buy btn-gold" href="https://usamoneystories.gumroad.com/l/wgfyr" target="_blank" rel="noopener">Get the free Starter Kit</a>
+              <a class="btn btn-buy" href="https://usamoneystories.gumroad.com" rel="noopener">Visit the Gumroad store</a>
+              <a class="btn btn-buy btn-gold" href="https://usamoneystories.gumroad.com/l/wgfyr" rel="noopener">Get the free Starter Kit</a>
               <a class="btn btn-buy" href="https://everydaydigitalstore.blogspot.com" target="_blank" rel="noopener">Read wishes &amp; guides</a>
             </div>
           </div>
@@ -4053,8 +4054,8 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
             <div class="footer-links">
               <a href="#store">Card packs &amp; printables</a>
               <a href="#pricing">Pricing — $4.99 Unlock</a>
-              <a href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Gumroad store</a>
-              <a href="https://ko-fi.com/s/290547f082" rel="noopener">Ko-fi shop</a>
+              <a href="https://usamoneystories.gumroad.com" rel="noopener">Gumroad store</a>
+              <a href="https://ko-fi.com/stellaanim3d" rel="noopener">Ko-fi shop</a>
             </div>
           </nav>
           <nav aria-label="Footer help links">
@@ -9735,12 +9736,12 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         idx++;
         var label = document.createElement("span");
         label.className = "dname";
-        label.textContent = designName(d);
+        label.textContent = designName(d) + " ";
         btn.appendChild(c); btn.appendChild(label);
         if (d.style) {
           var stag = document.createElement("span");
           stag.className = "style-tag";
-          stag.textContent = designUi().styleMap[d.style] || d.style;
+          stag.textContent = (designUi().styleMap[d.style] || d.style) + " ";
           label.appendChild(stag);
         }
         if (LOCKED_DESIGNS[d.id]) {
@@ -9760,6 +9761,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
           ftag.textContent = "FREE · $0";
           label.appendChild(ftag);
         }
+        btn.setAttribute("aria-label", designName(d) + (LOCKED_DESIGNS[d.id] ? " — Premium HD, included in the $4.99 Unlock. Preview is free." : " — Free design, $0 download."));
         btn.addEventListener("click", function () {
           state.design = d.id;
           /* Selecting a design only moves the ring — rebuilding and
@@ -9984,7 +9986,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
       e.stopPropagation();
       var exP2 = (typeof EXTRA_T !== "undefined" && (EXTRA_T[state.lang] || EXTRA_T.en)) || {};
       showToast(exP2.photoLocked || "Your photo on the card is part of the $4.99 Unlock — pay with Gumroad/Ko-fi below and enter your unique code (Gumroad key / Ko-fi email code).", true);
-      document.getElementById("orderPanel").scrollIntoView({ behavior: "smooth", block: "center" });
+      (document.getElementById("checkout") || document.getElementById("orderPanel")).scrollIntoView({ behavior: "smooth", block: "center" });
     }
     var photoBtnEl = document.querySelector(".photo-btn");
     if (photoBtnEl) photoBtnEl.addEventListener("click", photoLockedPrompt);
@@ -12087,7 +12089,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         phEs: "Feliz Navidad — Christmas Wishes in Spanish", phFr: "Joyeux Noël — Christmas Wishes in French",
         phDe: "Frohe Weihnachten — Christmas Wishes in German", phJkr: "Merry Christmas in Japanese, Korean & Russian",
         phNyLang: "New Year Wishes in Spanish, French, German & Hindi", phRuNy: "New Year Wishes in Russian — S Novym Godom!",
-        phNy2026: "Happy New Year 2026 Wishes — Short Messages to Send", phSummer: "Summer Christmas Cards for Australia & New Zealand",
+        phNy2026: "Happy New Year 2027 Wishes — Short Messages to Send", phSummer: "Summer Christmas Cards for Australia & New Zealand",
         phWa: "Animated Christmas Card for WhatsApp Status",
         plGrand: "Grandparents get the warmest cards of all. Tap \"Use this message\" and the words land in the <a href=\"#maker\">card maker above</a> — add their names and your card is ready.",
         plWork: "Professional, warm and safe for the office — the kind of message you can send to the whole team or your best client. One tap puts it in the <a href=\"#maker\">card maker</a>.",
@@ -12109,9 +12111,9 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         storeSubs: ["Digital services — with prices", "Gift shops — ready to browse", "Card services — made for you", "Support & downloads", "Follow / More gift ideas"],
         codeBanner: "Holiday treat: use code <span class=\"code\">CHRISTMAS20</span> for <strong>20% off everything</strong> in our store until December 25.",
         copyCode: "Copy code",
-        tipLine: "Browse everything: <a href=\"https://usamoneystories.gumroad.com\" target=\"_blank\" rel=\"noopener\">Gumroad store</a> · <a href=\"https://ko-fi.com/s/290547f082\" target=\"_blank\" rel=\"noopener\">Ko-fi shop</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">Blog — wishes & guides</a>",
+        tipLine: "Browse everything: <a href=\"https://usamoneystories.gumroad.com\" rel=\"noopener\">Gumroad store</a> · <a href=\"https://ko-fi.com/stellaanim3d\" rel=\"noopener\">Ko-fi shop</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" rel=\"noopener\">Blog — wishes & guides</a>",
         storeTags: { "Service · Instant start": "Service · Instant start", "Service · Done for you": "Service · Done for you", "Service · Business & family": "Service · Business & family", "Service · New": "Service · New", "Printable packs": "Printable packs", "Printable pack · Christmas": "Printable pack · Christmas", "Printable pack · New Year": "Printable pack · New Year", "Printable pack · Bundle": "Printable pack · Bundle", "Printable pack · Best for families": "Printable pack · Best for families", "Gift shop · Zazzle": "Gift shop · Zazzle", "Gift shop · Threadless": "Gift shop · Threadless", "Gift shop · Redbubble": "Gift shop · Redbubble", "Support · Ko-fi": "Support · Ko-fi", "Bundle · Best value": "Bundle · Best value", "Digital unlock · Gumroad checkout": "Digital unlock · Gumroad checkout", "Done for you · 24 hours": "Done for you · 24 hours", "Free · No purchase needed": "Free · No purchase needed", "Custom design · Business & family": "Custom design · Business & family", "Ideas · Pinterest": "Ideas · Pinterest", "Ideas · Blog": "Ideas · Blog" },
-        storeBtns: { "Pay with Gumroad/Ko-fi": "Pay with Gumroad/Ko-fi", "Order on Gumroad": "Order on Gumroad", "Order custom": "Order custom", "Order here": "Order here", "Get the pack": "Get the pack", "Get the bundle": "Get the bundle", "See in Our Store": "See in Our Store", "Shop now": "Shop now", "Get it free": "Get it free", "Buy on Gumroad": "Buy on Gumroad" },
+        storeBtns: { "Pay with Gumroad/Ko-fi": "Browse our Gumroad store", "Order on Gumroad": "See it in our Gumroad store", "Order custom": "Order custom", "Order here": "Order here", "Get the pack": "Get the pack", "Get the bundle": "Get the bundle", "See in Our Store": "See in Our Store", "Shop now": "Shop now", "Get it free": "Get it free", "Buy on Gumroad": "Buy on Gumroad" },
         storeCounts: { "677 gifts": "677 gifts", "176 designs": "176 designs", "89 gift-idea pins": "89 gift-idea pins" },
         comingSoon: "Coming Soon",
         tierPayBtns: ["Pay with Gumroad/Ko-fi — $4.99", "Pay with Gumroad/Ko-fi — $9.99"],
@@ -12119,7 +12121,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         contactH: "Questions or order help?",
         aboutBtns: ["Visit the Gumroad store", "Get the free Starter Kit", "Read wishes & guides"],
         footHeads: ["Store", "Help", "Wishes", "Contact"],
-        footLinks: { "#store": "Card packs & printables", "#pricing": "Pricing — $4.99 Unlock", "https://usamoneystories.gumroad.com": "Gumroad store", "https://ko-fi.com/s/290547f082": "Ko-fi shop", "#faq-h": "FAQ", "#how-it-works": "How it works", "#checkout": "Pay with Gumroad/Ko-fi", "#reviews": "Reviews", "#maker": "Make a card", "#wishes-h": "Christmas wishes", "#ny2026-h": "New Year wishes", "#wish-wall": "Wishes people are sending", "#trending": "Trending this week", "#es-wishes-h": "Feliz Navidad wishes", "#contact": "About & contact", "https://everydaydigitalstore.blogspot.com": "Blog — wishes & guides" },
+        footLinks: { "#store": "Card packs & printables", "#pricing": "Pricing — $4.99 Unlock", "https://usamoneystories.gumroad.com": "Gumroad store", "https://ko-fi.com/stellaanim3d": "Ko-fi shop", "#faq-h": "FAQ", "#how-it-works": "How it works", "#checkout": "Pay with Gumroad/Ko-fi", "#reviews": "Reviews", "#maker": "Make a card", "#wishes-h": "Christmas wishes", "#ny2026-h": "New Year wishes", "#wish-wall": "Wishes people are sending", "#trending": "Trending this week", "#es-wishes-h": "Feliz Navidad wishes", "#contact": "About & contact", "https://everydaydigitalstore.blogspot.com": "Blog — wishes & guides" },
         footTagA: "<strong>By Everyday Digital Store</strong> — free tools, printable cards and thoughtful digital gifts.",
         footTagB: "More wishes, guides & card ideas on our <a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">blog</a>.",
         footLegal: "<strong>Privacy:</strong> your photos and card designs are processed in your browser; photos are not uploaded to this website. <strong>Terms:</strong> this is a digital product — Gumroad license keys are issued instantly by Gumroad and verified here; Ko-fi codes and finished custom cards are emailed after payment confirmation.",
@@ -12285,7 +12287,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         storeSubs: ["Servicios digitales — con precios", "Tiendas de regalos — listas para explorar", "Servicios de tarjetas — hechos para ti", "Soporte y descargas", "Sigue / Más ideas de regalo"],
         codeBanner: "Regalo navideño: usa el código <span class=\"code\">CHRISTMAS20</span> para un <strong>20% de descuento en todo</strong> en nuestra tienda hasta el 25 de diciembre.",
         copyCode: "Copiar código",
-        tipLine: "Explora todo: <a href=\"https://usamoneystories.gumroad.com\" target=\"_blank\" rel=\"noopener\">Tienda Gumroad</a> · <a href=\"https://ko-fi.com/s/290547f082\" target=\"_blank\" rel=\"noopener\">Tienda Ko-fi</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">Blog — deseos y guías</a>",
+        tipLine: "Explora todo: <a href=\"https://usamoneystories.gumroad.com\" rel=\"noopener\">Tienda Gumroad</a> · <a href=\"https://ko-fi.com/stellaanim3d\" rel=\"noopener\">Tienda Ko-fi</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" rel=\"noopener\">Blog — deseos y guías</a>",
         storeTags: { "Service · Instant start": "Servicio · Inicio instantáneo", "Service · Done for you": "Servicio · Hecho para ti", "Service · Business & family": "Servicio · Negocios y familia", "Service · New": "Servicio · Nuevo", "Printable packs": "Paquetes imprimibles", "Printable pack · Christmas": "Paquete imprimible · Navidad", "Printable pack · New Year": "Paquete imprimible · Año Nuevo", "Printable pack · Bundle": "Paquete imprimible · Combo", "Printable pack · Best for families": "Paquete imprimible · Ideal para familias", "Gift shop · Zazzle": "Tienda de regalos · Zazzle", "Gift shop · Threadless": "Tienda de regalos · Threadless", "Gift shop · Redbubble": "Tienda de regalos · Redbubble", "Support · Ko-fi": "Soporte · Ko-fi", "Bundle · Best value": "Combo · Mejor valor", "Digital unlock · Gumroad checkout": "Desbloqueo digital · Igual que Gumroad/Ko-fi", "Done for you · 24 hours": "Hecho para ti · 24 horas", "Free · No purchase needed": "Gratis · Sin compra necesaria", "Custom design · Business & family": "Diseño personalizado · Negocios y familia", "Ideas · Pinterest": "Ideas · Pinterest", "Ideas · Blog": "Ideas · Blog" },
         storeBtns: { "Pay with Gumroad/Ko-fi": "Pagar con Gumroad/Ko-fi", "Order on Gumroad": "Pedir en Gumroad", "Order custom": "Pedir personalizado", "Order here": "Pedir aquí", "Get the pack": "Obtener el paquete", "Get the bundle": "Obtener el combo", "See in Our Store": "Ver en nuestra tienda", "Shop now": "Comprar ahora", "Get it free": "Obtenerlo gratis", "Buy on Gumroad": "Comprar en Gumroad" },
         storeCounts: { "677 gifts": "677 regalos", "176 designs": "176 diseños", "89 gift-idea pins": "89 pines de ideas de regalo" },
@@ -12295,7 +12297,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         contactH: "¿Preguntas o ayuda con un pedido?",
         aboutBtns: ["Visitar la tienda Gumroad", "Obtener el kit de inicio gratis", "Leer deseos y guías"],
         footHeads: ["Tienda", "Ayuda", "Deseos", "Contacto"],
-        footLinks: { "#store": "Paquetes de tarjetas e imprimibles", "#pricing": "Precios — Desbloqueo $4.99", "https://usamoneystories.gumroad.com": "Tienda Gumroad", "https://ko-fi.com/s/290547f082": "Tienda Ko-fi", "#faq-h": "Preguntas frecuentes", "#how-it-works": "Cómo funciona", "#checkout": "Pagar con Gumroad/Ko-fi", "#reviews": "Reseñas", "#maker": "Crear una tarjeta", "#wishes-h": "Deseos de Navidad", "#ny2026-h": "Deseos de Año Nuevo", "#wish-wall": "Deseos que la gente está enviando", "#trending": "Tendencias de esta semana", "#es-wishes-h": "Deseos de Feliz Navidad", "#contact": "Acerca de y contacto", "https://everydaydigitalstore.blogspot.com": "Blog — deseos y guías" },
+        footLinks: { "#store": "Paquetes de tarjetas e imprimibles", "#pricing": "Precios — Desbloqueo $4.99", "https://usamoneystories.gumroad.com": "Tienda Gumroad", "https://ko-fi.com/stellaanim3d": "Tienda Ko-fi", "#faq-h": "Preguntas frecuentes", "#how-it-works": "Cómo funciona", "#checkout": "Pagar con Gumroad/Ko-fi", "#reviews": "Reseñas", "#maker": "Crear una tarjeta", "#wishes-h": "Deseos de Navidad", "#ny2026-h": "Deseos de Año Nuevo", "#wish-wall": "Deseos que la gente está enviando", "#trending": "Tendencias de esta semana", "#es-wishes-h": "Deseos de Feliz Navidad", "#contact": "Acerca de y contacto", "https://everydaydigitalstore.blogspot.com": "Blog — deseos y guías" },
         footTagA: "<strong>Por Everyday Digital Store</strong> — herramientas gratuitas, tarjetas imprimibles y regalos digitales con cariño.",
         footTagB: "Más deseos, guías e ideas de tarjetas en nuestro <a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">blog</a>.",
         footLegal: "<strong>Privacidad:</strong> tus fotos y diseños de tarjetas se procesan en tu navegador; las fotos no se suben a este sitio web. <strong>Términos:</strong> esto es un producto digital: los códigos de desbloqueo y las tarjetas personalizadas terminadas se envían por correo tras confirmar el pago.",
@@ -12461,7 +12463,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         storeSubs: ["Services numériques — avec prix", "Boutiques de cadeaux — prêtes à parcourir", "Services de cartes — faits pour vous", "Assistance et téléchargements", "Suivre / Plus d'idées cadeaux"],
         codeBanner: "Cadeau des fêtes : utilisez le code <span class=\"code\">CHRISTMAS20</span> pour <strong>20 % de réduction sur tout</strong> dans notre boutique jusqu'au 25 décembre.",
         copyCode: "Copier le code",
-        tipLine: "Tout parcourir : <a href=\"https://usamoneystories.gumroad.com\" target=\"_blank\" rel=\"noopener\">Boutique Gumroad</a> · <a href=\"https://ko-fi.com/s/290547f082\" target=\"_blank\" rel=\"noopener\">Boutique Ko-fi</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">Blog — vœux et guides</a>",
+        tipLine: "Tout parcourir : <a href=\"https://usamoneystories.gumroad.com\" rel=\"noopener\">Boutique Gumroad</a> · <a href=\"https://ko-fi.com/stellaanim3d\" rel=\"noopener\">Boutique Ko-fi</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" rel=\"noopener\">Blog — vœux et guides</a>",
         storeTags: { "Service · Instant start": "Service · Démarrage instantané", "Service · Done for you": "Service · Fait pour vous", "Service · Business & family": "Service · Entreprise et famille", "Service · New": "Service · Nouveau", "Printable packs": "Packs imprimables", "Printable pack · Christmas": "Pack imprimable · Noël", "Printable pack · New Year": "Pack imprimable · Nouvel An", "Printable pack · Bundle": "Pack imprimable · Lot", "Printable pack · Best for families": "Pack imprimable · Idéal familles", "Gift shop · Zazzle": "Boutique cadeaux · Zazzle", "Gift shop · Threadless": "Boutique cadeaux · Threadless", "Gift shop · Redbubble": "Boutique cadeaux · Redbubble", "Support · Ko-fi": "Assistance · Ko-fi", "Bundle · Best value": "Lot · Meilleur rapport", "Digital unlock · Gumroad checkout": "Déblocage numérique · Comme Gumroad/Ko-fi", "Done for you · 24 hours": "Fait pour vous · 24 heures", "Free · No purchase needed": "Gratuit · Aucun achat requis", "Custom design · Business & family": "Design personnalisé · Entreprise et famille", "Ideas · Pinterest": "Idées · Pinterest", "Ideas · Blog": "Idées · Blog" },
         storeBtns: { "Pay with Gumroad/Ko-fi": "Payer avec Gumroad/Ko-fi", "Order on Gumroad": "Commander sur Gumroad", "Order custom": "Commander sur mesure", "Order here": "Commander ici", "Get the pack": "Obtenir le pack", "Get the bundle": "Obtenir le lot", "See in Our Store": "Voir dans notre boutique", "Shop now": "Acheter", "Get it free": "L'obtenir gratuitement", "Buy on Gumroad": "Acheter sur Gumroad" },
         storeCounts: { "677 gifts": "677 cadeaux", "176 designs": "176 motifs", "89 gift-idea pins": "89 épingles d'idées cadeaux" },
@@ -12471,7 +12473,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         contactH: "Des questions ou de l'aide pour une commande ?",
         aboutBtns: ["Visiter la boutique Gumroad", "Obtenir le kit de démarrage gratuit", "Lire les vœux et guides"],
         footHeads: ["Boutique", "Aide", "Vœux", "Contact"],
-        footLinks: { "#store": "Packs de cartes et imprimables", "#pricing": "Tarifs — Déblocage 4,99 $", "https://usamoneystories.gumroad.com": "Boutique Gumroad", "https://ko-fi.com/s/290547f082": "Boutique Ko-fi", "#faq-h": "FAQ", "#how-it-works": "Comment ça marche", "#checkout": "Payer avec Gumroad/Ko-fi", "#reviews": "Avis", "#maker": "Créer une carte", "#wishes-h": "Vœux de Noël", "#ny2026-h": "Vœux de Nouvel An", "#wish-wall": "Les vœux que les gens envoient", "#trending": "Tendances de la semaine", "#es-wishes-h": "Vœux Feliz Navidad", "#contact": "À propos et contact", "https://everydaydigitalstore.blogspot.com": "Blog — vœux et guides" },
+        footLinks: { "#store": "Packs de cartes et imprimables", "#pricing": "Tarifs — Déblocage 4,99 $", "https://usamoneystories.gumroad.com": "Boutique Gumroad", "https://ko-fi.com/stellaanim3d": "Boutique Ko-fi", "#faq-h": "FAQ", "#how-it-works": "Comment ça marche", "#checkout": "Payer avec Gumroad/Ko-fi", "#reviews": "Avis", "#maker": "Créer une carte", "#wishes-h": "Vœux de Noël", "#ny2026-h": "Vœux de Nouvel An", "#wish-wall": "Les vœux que les gens envoient", "#trending": "Tendances de la semaine", "#es-wishes-h": "Vœux Feliz Navidad", "#contact": "À propos et contact", "https://everydaydigitalstore.blogspot.com": "Blog — vœux et guides" },
         footTagA: "<strong>Par Everyday Digital Store</strong> — outils gratuits, cartes imprimables et cadeaux numériques pleins d'attention.",
         footTagB: "Plus de vœux, guides et idées de cartes sur notre <a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">blog</a>.",
         footLegal: "<strong>Confidentialité :</strong> vos photos et designs de cartes sont traités dans votre navigateur ; les photos ne sont pas téléversées sur ce site. <strong>Conditions :</strong> ceci est un produit numérique — les codes de déblocage et les cartes personnalisées terminées sont envoyés par e-mail après confirmation du paiement.",
@@ -12637,7 +12639,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         storeSubs: ["Digitale Services — mit Preisen", "Geschenkshops — bereit zum Stöbern", "Kartenservices — für Sie gemacht", "Support & Downloads", "Folgen / Mehr Geschenkideen"],
         codeBanner: "Feiertags-Leckerbissen: Nutzen Sie den Code <span class=\"code\">CHRISTMAS20</span> für <strong>20 % Rabatt auf alles</strong> in unserem Shop bis zum 25. Dezember.",
         copyCode: "Code kopieren",
-        tipLine: "Alles stöbern: <a href=\"https://usamoneystories.gumroad.com\" target=\"_blank\" rel=\"noopener\">Gumroad-Shop</a> · <a href=\"https://ko-fi.com/s/290547f082\" target=\"_blank\" rel=\"noopener\">Ko-fi-Shop</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">Blog — Wünsche & Anleitungen</a>",
+        tipLine: "Alles stöbern: <a href=\"https://usamoneystories.gumroad.com\" rel=\"noopener\">Gumroad-Shop</a> · <a href=\"https://ko-fi.com/stellaanim3d\" rel=\"noopener\">Ko-fi-Shop</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" rel=\"noopener\">Blog — Wünsche & Anleitungen</a>",
         storeTags: { "Service · Instant start": "Service · Sofortstart", "Service · Done for you": "Service · Für Sie gemacht", "Service · Business & family": "Service · Business & Familie", "Service · New": "Service · Neu", "Printable packs": "Druck-Packs", "Printable pack · Christmas": "Druck-Pack · Weihnachten", "Printable pack · New Year": "Druck-Pack · Neujahr", "Printable pack · Bundle": "Druck-Pack · Bundle", "Printable pack · Best for families": "Druck-Pack · Ideal für Familien", "Gift shop · Zazzle": "Geschenkshop · Zazzle", "Gift shop · Threadless": "Geschenkshop · Threadless", "Gift shop · Redbubble": "Geschenkshop · Redbubble", "Support · Ko-fi": "Support · Ko-fi", "Bundle · Best value": "Bundle · Bester Wert", "Digital unlock · Gumroad checkout": "Digitale Freischaltung · Wie Gumroad/Ko-fi", "Done for you · 24 hours": "Für Sie gemacht · 24 Stunden", "Free · No purchase needed": "Kostenlos · Kein Kauf nötig", "Custom design · Business & family": "Maßdesign · Business & Familie", "Ideas · Pinterest": "Ideen · Pinterest", "Ideas · Blog": "Ideen · Blog" },
         storeBtns: { "Pay with Gumroad/Ko-fi": "Mit Gumroad/Ko-fi zahlen", "Order on Gumroad": "Auf Gumroad bestellen", "Order custom": "Maßanfertigung bestellen", "Order here": "Hier bestellen", "Get the pack": "Das Pack holen", "Get the bundle": "Das Bundle holen", "See in Our Store": "In unserem Shop ansehen", "Shop now": "Jetzt shoppen", "Get it free": "Kostenlos holen", "Buy on Gumroad": "Auf Gumroad kaufen" },
         storeCounts: { "677 gifts": "677 Geschenke", "176 designs": "176 Designs", "89 gift-idea pins": "89 Pins mit Geschenkideen" },
@@ -12647,7 +12649,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         contactH: "Fragen oder Hilfe zur Bestellung?",
         aboutBtns: ["Den Gumroad-Shop besuchen", "Das kostenlose Starter-Kit holen", "Wünsche & Anleitungen lesen"],
         footHeads: ["Shop", "Hilfe", "Wünsche", "Kontakt"],
-        footLinks: { "#store": "Karten-Packs & Drucke", "#pricing": "Preise — $4.99 Freischaltung", "https://usamoneystories.gumroad.com": "Gumroad-Shop", "https://ko-fi.com/s/290547f082": "Ko-fi-Shop", "#faq-h": "FAQ", "#how-it-works": "So funktioniert es", "#checkout": "Mit Gumroad/Ko-fi zahlen", "#reviews": "Bewertungen", "#maker": "Eine Karte machen", "#wishes-h": "Weihnachtswünsche", "#ny2026-h": "Neujahrswünsche", "#wish-wall": "Wünsche, die Menschen senden", "#trending": "Trend der Woche", "#es-wishes-h": "Feliz Navidad Wünsche", "#contact": "Über uns & Kontakt", "https://everydaydigitalstore.blogspot.com": "Blog — Wünsche & Anleitungen" },
+        footLinks: { "#store": "Karten-Packs & Drucke", "#pricing": "Preise — $4.99 Freischaltung", "https://usamoneystories.gumroad.com": "Gumroad-Shop", "https://ko-fi.com/stellaanim3d": "Ko-fi-Shop", "#faq-h": "FAQ", "#how-it-works": "So funktioniert es", "#checkout": "Mit Gumroad/Ko-fi zahlen", "#reviews": "Bewertungen", "#maker": "Eine Karte machen", "#wishes-h": "Weihnachtswünsche", "#ny2026-h": "Neujahrswünsche", "#wish-wall": "Wünsche, die Menschen senden", "#trending": "Trend der Woche", "#es-wishes-h": "Feliz Navidad Wünsche", "#contact": "Über uns & Kontakt", "https://everydaydigitalstore.blogspot.com": "Blog — Wünsche & Anleitungen" },
         footTagA: "<strong>Von Everyday Digital Store</strong> — kostenlose Tools, Druckkarten und durchdachte digitale Geschenke.",
         footTagB: "Mehr Wünsche, Anleitungen & Kartenideen auf unserem <a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">Blog</a>.",
         footLegal: "<strong>Privatsphäre:</strong> Ihre Fotos und Kartendesigns werden in Ihrem Browser verarbeitet; Fotos werden nicht auf diese Website hochgeladen. <strong>Bedingungen:</strong> Dies ist ein digitales Produkt — Freischaltcodes und fertige Maßkarten werden nach Zahlungsbestätigung gemailt.",
@@ -12813,7 +12815,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         storeSubs: ["Serviços digitais — com preços", "Lojas de presentes — prontas para explorar", "Serviços de cartões — feitos para você", "Suporte e downloads", "Siga / Mais ideias de presentes"],
         codeBanner: "Presente de fim de ano: use o código <span class=\"code\">CHRISTMAS20</span> para <strong>20% de desconto em tudo</strong> na nossa loja até 25 de dezembro.",
         copyCode: "Copiar código",
-        tipLine: "Explore tudo: <a href=\"https://usamoneystories.gumroad.com\" target=\"_blank\" rel=\"noopener\">Loja Gumroad</a> · <a href=\"https://ko-fi.com/s/290547f082\" target=\"_blank\" rel=\"noopener\">Loja Ko-fi</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">Blog — desejos e guias</a>",
+        tipLine: "Explore tudo: <a href=\"https://usamoneystories.gumroad.com\" rel=\"noopener\">Loja Gumroad</a> · <a href=\"https://ko-fi.com/stellaanim3d\" rel=\"noopener\">Loja Ko-fi</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" rel=\"noopener\">Blog — desejos e guias</a>",
         storeTags: { "Service · Instant start": "Serviço · Início instantâneo", "Service · Done for you": "Serviço · Feito para você", "Service · Business & family": "Serviço · Negócios e família", "Service · New": "Serviço · Novo", "Printable packs": "Pacotes imprimíveis", "Printable pack · Christmas": "Pacote imprimível · Natal", "Printable pack · New Year": "Pacote imprimível · Ano Novo", "Printable pack · Bundle": "Pacote imprimível · Combo", "Printable pack · Best for families": "Pacote imprimível · Ideal para famílias", "Gift shop · Zazzle": "Loja de presentes · Zazzle", "Gift shop · Threadless": "Loja de presentes · Threadless", "Gift shop · Redbubble": "Loja de presentes · Redbubble", "Support · Ko-fi": "Suporte · Ko-fi", "Bundle · Best value": "Combo · Melhor custo-benefício", "Digital unlock · Gumroad checkout": "Desbloqueio digital · Igual ao Gumroad/Ko-fi", "Done for you · 24 hours": "Feito para você · 24 horas", "Free · No purchase needed": "Grátis · Sem compra necessária", "Custom design · Business & family": "Design personalizado · Negócios e família", "Ideas · Pinterest": "Ideias · Pinterest", "Ideas · Blog": "Ideias · Blog" },
         storeBtns: { "Pay with Gumroad/Ko-fi": "Pagar com Gumroad/Ko-fi", "Order on Gumroad": "Pedir no Gumroad", "Order custom": "Pedir personalizado", "Order here": "Pedir aqui", "Get the pack": "Obter o pacote", "Get the bundle": "Obter o combo", "See in Our Store": "Ver na nossa loja", "Shop now": "Comprar agora", "Get it free": "Obter grátis", "Buy on Gumroad": "Comprar no Gumroad" },
         storeCounts: { "677 gifts": "677 presentes", "176 designs": "176 designs", "89 gift-idea pins": "89 pins de ideias de presentes" },
@@ -12823,7 +12825,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         contactH: "Perguntas ou ajuda com um pedido?",
         aboutBtns: ["Visitar a loja Gumroad", "Obter o kit inicial grátis", "Ler desejos e guias"],
         footHeads: ["Loja", "Ajuda", "Desejos", "Contato"],
-        footLinks: { "#store": "Pacotes de cartões e imprimíveis", "#pricing": "Preços — Desbloqueio $4.99", "https://usamoneystories.gumroad.com": "Loja Gumroad", "https://ko-fi.com/s/290547f082": "Loja Ko-fi", "#faq-h": "Perguntas frequentes", "#how-it-works": "Como funciona", "#checkout": "Pagar com Gumroad/Ko-fi", "#reviews": "Avaliações", "#maker": "Criar um cartão", "#wishes-h": "Desejos de Natal", "#ny2026-h": "Desejos de Ano Novo", "#wish-wall": "Desejos que as pessoas estão enviando", "#trending": "Em alta esta semana", "#es-wishes-h": "Desejos de Feliz Navidad", "#contact": "Sobre e contato", "https://everydaydigitalstore.blogspot.com": "Blog — desejos e guias" },
+        footLinks: { "#store": "Pacotes de cartões e imprimíveis", "#pricing": "Preços — Desbloqueio $4.99", "https://usamoneystories.gumroad.com": "Loja Gumroad", "https://ko-fi.com/stellaanim3d": "Loja Ko-fi", "#faq-h": "Perguntas frequentes", "#how-it-works": "Como funciona", "#checkout": "Pagar com Gumroad/Ko-fi", "#reviews": "Avaliações", "#maker": "Criar um cartão", "#wishes-h": "Desejos de Natal", "#ny2026-h": "Desejos de Ano Novo", "#wish-wall": "Desejos que as pessoas estão enviando", "#trending": "Em alta esta semana", "#es-wishes-h": "Desejos de Feliz Navidad", "#contact": "Sobre e contato", "https://everydaydigitalstore.blogspot.com": "Blog — desejos e guias" },
         footTagA: "<strong>Por Everyday Digital Store</strong> — ferramentas gratuitas, cartões imprimíveis e presentes digitais atenciosos.",
         footTagB: "Mais desejos, guias e ideias de cartões no nosso <a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">blog</a>.",
         footLegal: "<strong>Privacidade:</strong> suas fotos e designs de cartões são processados no seu navegador; as fotos não são enviadas para este site. <strong>Termos:</strong> este é um produto digital — códigos de desbloqueio e cartões personalizados prontos são enviados por e-mail após a confirmação do pagamento.",
@@ -12989,7 +12991,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         storeSubs: ["Servizi digitali — con prezzi", "Negozi di regali — pronti da esplorare", "Servizi di cartoline — fatti per te", "Supporto e download", "Segui / Altre idee regalo"],
         codeBanner: "Dolcezza natalizia: usa il codice <span class=\"code\">CHRISTMAS20</span> per il <strong>20% di sconto su tutto</strong> nel nostro negozio fino al 25 dicembre.",
         copyCode: "Copia codice",
-        tipLine: "Esplora tutto: <a href=\"https://usamoneystories.gumroad.com\" target=\"_blank\" rel=\"noopener\">Negozio Gumroad</a> · <a href=\"https://ko-fi.com/s/290547f082\" target=\"_blank\" rel=\"noopener\">Negozio Ko-fi</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">Blog — auguri e guide</a>",
+        tipLine: "Esplora tutto: <a href=\"https://usamoneystories.gumroad.com\" rel=\"noopener\">Negozio Gumroad</a> · <a href=\"https://ko-fi.com/stellaanim3d\" rel=\"noopener\">Negozio Ko-fi</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" rel=\"noopener\">Blog — auguri e guide</a>",
         storeTags: { "Service · Instant start": "Servizio · Inizio istantaneo", "Service · Done for you": "Servizio · Fatto per te", "Service · Business & family": "Servizio · Business e famiglia", "Service · New": "Servizio · Nuovo", "Printable packs": "Pacchetti stampabili", "Printable pack · Christmas": "Pacchetto stampabile · Natale", "Printable pack · New Year": "Pacchetto stampabile · Capodanno", "Printable pack · Bundle": "Pacchetto stampabile · Bundle", "Printable pack · Best for families": "Pacchetto stampabile · Ideale per famiglie", "Gift shop · Zazzle": "Negozio regali · Zazzle", "Gift shop · Threadless": "Negozio regali · Threadless", "Gift shop · Redbubble": "Negozio regali · Redbubble", "Support · Ko-fi": "Supporto · Ko-fi", "Bundle · Best value": "Bundle · Miglior valore", "Digital unlock · Gumroad checkout": "Sblocco digitale · Come Gumroad/Ko-fi", "Done for you · 24 hours": "Fatto per te · 24 ore", "Free · No purchase needed": "Gratis · Nessun acquisto necessario", "Custom design · Business & family": "Design personalizzato · Business e famiglia", "Ideas · Pinterest": "Idee · Pinterest", "Ideas · Blog": "Idee · Blog" },
         storeBtns: { "Pay with Gumroad/Ko-fi": "Paga con Gumroad/Ko-fi", "Order on Gumroad": "Ordina su Gumroad", "Order custom": "Ordina su misura", "Order here": "Ordina qui", "Get the pack": "Ottieni il pacchetto", "Get the bundle": "Ottieni il bundle", "See in Our Store": "Vedi nel nostro negozio", "Shop now": "Acquista ora", "Get it free": "Ottienilo gratis", "Buy on Gumroad": "Compra su Gumroad" },
         storeCounts: { "677 gifts": "677 regali", "176 designs": "176 disegni", "89 gift-idea pins": "89 pin di idee regalo" },
@@ -12999,7 +13001,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         contactH: "Domande o aiuto per un ordine?",
         aboutBtns: ["Visita il negozio Gumroad", "Ottieni il kit iniziale gratuito", "Leggi auguri e guide"],
         footHeads: ["Negozio", "Aiuto", "Auguri", "Contatti"],
-        footLinks: { "#store": "Pacchetti di cartoline e stampabili", "#pricing": "Prezzi — Sblocco $4.99", "https://usamoneystories.gumroad.com": "Negozio Gumroad", "https://ko-fi.com/s/290547f082": "Negozio Ko-fi", "#faq-h": "FAQ", "#how-it-works": "Come funziona", "#checkout": "Paga con Gumroad/Ko-fi", "#reviews": "Recensioni", "#maker": "Crea una cartolina", "#wishes-h": "Auguri di Natale", "#ny2026-h": "Auguri di Capodanno", "#wish-wall": "Auguri che la gente sta inviando", "#trending": "Di tendenza questa settimana", "#es-wishes-h": "Auguri Feliz Navidad", "#contact": "Chi siamo e contatti", "https://everydaydigitalstore.blogspot.com": "Blog — auguri e guide" },
+        footLinks: { "#store": "Pacchetti di cartoline e stampabili", "#pricing": "Prezzi — Sblocco $4.99", "https://usamoneystories.gumroad.com": "Negozio Gumroad", "https://ko-fi.com/stellaanim3d": "Negozio Ko-fi", "#faq-h": "FAQ", "#how-it-works": "Come funziona", "#checkout": "Paga con Gumroad/Ko-fi", "#reviews": "Recensioni", "#maker": "Crea una cartolina", "#wishes-h": "Auguri di Natale", "#ny2026-h": "Auguri di Capodanno", "#wish-wall": "Auguri che la gente sta inviando", "#trending": "Di tendenza questa settimana", "#es-wishes-h": "Auguri Feliz Navidad", "#contact": "Chi siamo e contatti", "https://everydaydigitalstore.blogspot.com": "Blog — auguri e guide" },
         footTagA: "<strong>Di Everyday Digital Store</strong> — strumenti gratuiti, cartoline stampabili e regali digitali pieni di attenzione.",
         footTagB: "Altri auguri, guide e idee per cartoline sul nostro <a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">blog</a>.",
         footLegal: "<strong>Privacy:</strong> le tue foto e i design delle cartoline vengono elaborati nel tuo browser; le foto non vengono caricate su questo sito. <strong>Termini:</strong> questo è un prodotto digitale — i codici di sblocco e le cartoline personalizzate finite vengono inviati via e-mail dopo la conferma del pagamento.",
@@ -13165,7 +13167,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         storeSubs: ["デジタルサービス — 価格付き", "ギフトショップ — 閲覧準備完了", "カードサービス — あなたのために制作", "サポートとダウンロード", "フォロー / その他のギフトアイデア"],
         codeBanner: "ホリデーのお楽しみ：コード<span class=\"code\">CHRISTMAS20</span>で、12月25日までストアの<strong>すべてが20%オフ</strong>。",
         copyCode: "コードをコピー",
-        tipLine: "すべて見る：<a href=\"https://usamoneystories.gumroad.com\" target=\"_blank\" rel=\"noopener\">Gumroadストア</a> · <a href=\"https://ko-fi.com/s/290547f082\" target=\"_blank\" rel=\"noopener\">Ko-fiショップ</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">ブログ — 挨拶とガイド</a>",
+        tipLine: "すべて見る：<a href=\"https://usamoneystories.gumroad.com\" rel=\"noopener\">Gumroadストア</a> · <a href=\"https://ko-fi.com/stellaanim3d\" rel=\"noopener\">Ko-fiショップ</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" rel=\"noopener\">ブログ — 挨拶とガイド</a>",
         storeTags: { "Service · Instant start": "サービス · 即時開始", "Service · Done for you": "サービス · おまかせ制作", "Service · Business & family": "サービス · ビジネスと家族", "Service · New": "サービス · 新着", "Printable packs": "印刷用パック", "Printable pack · Christmas": "印刷用パック · クリスマス", "Printable pack · New Year": "印刷用パック · お正月", "Printable pack · Bundle": "印刷用パック · バンドル", "Printable pack · Best for families": "印刷用パック · 家族に最適", "Gift shop · Zazzle": "ギフトショップ · Zazzle", "Gift shop · Threadless": "ギフトショップ · Threadless", "Gift shop · Redbubble": "ギフトショップ · Redbubble", "Support · Ko-fi": "サポート · Ko-fi", "Bundle · Best value": "バンドル · 最もお得", "Digital unlock · Gumroad checkout": "デジタル解除 · Gumroad/Ko-fiと同じ", "Done for you · 24 hours": "おまかせ制作 · 24時間", "Free · No purchase needed": "無料 · 購入不要", "Custom design · Business & family": "カスタムデザイン · ビジネスと家族", "Ideas · Pinterest": "アイデア · Pinterest", "Ideas · Blog": "アイデア · ブログ" },
         storeBtns: { "Pay with Gumroad/Ko-fi": "Gumroad/Ko-fiで支払う", "Order on Gumroad": "Gumroadで注文", "Order custom": "カスタムを注文", "Order here": "ここで注文", "Get the pack": "パックを入手", "Get the bundle": "バンドルを入手", "See in Our Store": "ストアで見る", "Shop now": "今すぐ購入", "Get it free": "無料で入手", "Buy on Gumroad": "Gumroadで購入" },
         storeCounts: { "677 gifts": "677点のギフト", "176 designs": "176デザイン", "89 gift-idea pins": "ギフトアイデアのピン89件" },
@@ -13175,7 +13177,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         contactH: "質問や注文のサポートは？",
         aboutBtns: ["Gumroadストアを見る", "無料スターターキットを入手", "挨拶とガイドを読む"],
         footHeads: ["ストア", "ヘルプ", "メッセージ", "お問い合わせ"],
-        footLinks: { "#store": "カードパックと印刷物", "#pricing": "料金 — $4.99解除", "https://usamoneystories.gumroad.com": "Gumroadストア", "https://ko-fi.com/s/290547f082": "Ko-fiショップ", "#faq-h": "よくある質問", "#how-it-works": "使い方", "#checkout": "Gumroad/Ko-fiで支払う", "#reviews": "レビュー", "#maker": "カードを作る", "#wishes-h": "クリスマスの挨拶", "#ny2026-h": "新年の挨拶", "#wish-wall": "みんなが送っているメッセージ", "#trending": "今週のトレンド", "#es-wishes-h": "Feliz Navidadの挨拶", "#contact": "概要とお問い合わせ", "https://everydaydigitalstore.blogspot.com": "ブログ — 挨拶とガイド" },
+        footLinks: { "#store": "カードパックと印刷物", "#pricing": "料金 — $4.99解除", "https://usamoneystories.gumroad.com": "Gumroadストア", "https://ko-fi.com/stellaanim3d": "Ko-fiショップ", "#faq-h": "よくある質問", "#how-it-works": "使い方", "#checkout": "Gumroad/Ko-fiで支払う", "#reviews": "レビュー", "#maker": "カードを作る", "#wishes-h": "クリスマスの挨拶", "#ny2026-h": "新年の挨拶", "#wish-wall": "みんなが送っているメッセージ", "#trending": "今週のトレンド", "#es-wishes-h": "Feliz Navidadの挨拶", "#contact": "概要とお問い合わせ", "https://everydaydigitalstore.blogspot.com": "ブログ — 挨拶とガイド" },
         footTagA: "<strong>Everyday Digital Store 製</strong> — 無料ツール、印刷用カード、心のこもったデジタルギフト。",
         footTagB: "その他の挨拶、ガイド、カードのアイデアは<a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">ブログ</a>で。",
         footLegal: "<strong>プライバシー：</strong>あなたの写真とカードデザインはブラウザ内で処理されます。写真がこのウェブサイトにアップロードされることはありません。<strong>規約：</strong>これはデジタル製品です — 解除コードと完成したカスタムカードは支払い確認後にメールで送られます。",
@@ -13341,7 +13343,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         storeSubs: ["디지털 서비스 — 가격 포함", "선물 가게 — 둘러볼 준비 완료", "카드 서비스 — 당신을 위해 제작", "지원 및 다운로드", "팔로우 / 더 많은 선물 아이디어"],
         codeBanner: "연말 선물: 코드 <span class=\"code\">CHRISTMAS20</span>을 사용하면 12월 25일까지 스토어의 <strong>모든 것이 20% 할인</strong>됩니다.",
         copyCode: "코드 복사",
-        tipLine: "모두 둘러보기: <a href=\"https://usamoneystories.gumroad.com\" target=\"_blank\" rel=\"noopener\">Gumroad 스토어</a> · <a href=\"https://ko-fi.com/s/290547f082\" target=\"_blank\" rel=\"noopener\">Ko-fi 상점</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">블로그 — 인사와 가이드</a>",
+        tipLine: "모두 둘러보기: <a href=\"https://usamoneystories.gumroad.com\" rel=\"noopener\">Gumroad 스토어</a> · <a href=\"https://ko-fi.com/stellaanim3d\" rel=\"noopener\">Ko-fi 상점</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" rel=\"noopener\">블로그 — 인사와 가이드</a>",
         storeTags: { "Service · Instant start": "서비스 · 즉시 시작", "Service · Done for you": "서비스 · 대신 제작", "Service · Business & family": "서비스 · 비즈니스와 가족", "Service · New": "서비스 · 신규", "Printable packs": "인쇄용 팩", "Printable pack · Christmas": "인쇄용 팩 · 크리스마스", "Printable pack · New Year": "인쇄용 팩 · 새해", "Printable pack · Bundle": "인쇄용 팩 · 번들", "Printable pack · Best for families": "인쇄용 팩 · 가족에게 최적", "Gift shop · Zazzle": "선물 가게 · Zazzle", "Gift shop · Threadless": "선물 가게 · Threadless", "Gift shop · Redbubble": "선물 가게 · Redbubble", "Support · Ko-fi": "지원 · Ko-fi", "Bundle · Best value": "번들 · 최고의 가치", "Digital unlock · Gumroad checkout": "디지털 잠금 해제 · Gumroad/Ko-fi과 동일", "Done for you · 24 hours": "대신 제작 · 24시간", "Free · No purchase needed": "무료 · 구매 불필요", "Custom design · Business & family": "맞춤 디자인 · 비즈니스와 가족", "Ideas · Pinterest": "아이디어 · Pinterest", "Ideas · Blog": "아이디어 · 블로그" },
         storeBtns: { "Pay with Gumroad/Ko-fi": "Gumroad/Ko-fi로 결제", "Order on Gumroad": "Gumroad에서 주문", "Order custom": "맞춤 주문", "Order here": "여기서 주문", "Get the pack": "팩 받기", "Get the bundle": "번들 받기", "See in Our Store": "스토어에서 보기", "Shop now": "지금 쇼핑", "Get it free": "무료로 받기", "Buy on Gumroad": "Gumroad에서 구매" },
         storeCounts: { "677 gifts": "선물 677개", "176 designs": "디자인 176개", "89 gift-idea pins": "선물 아이디어 핀 89개" },
@@ -13351,7 +13353,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         contactH: "질문이나 주문 도움이 필요하신가요?",
         aboutBtns: ["Gumroad 스토어 방문", "무료 스타터 키트 받기", "인사와 가이드 읽기"],
         footHeads: ["스토어", "도움말", "축하 문구", "문의"],
-        footLinks: { "#store": "카드 팩과 인쇄물", "#pricing": "가격 — $4.99 잠금 해제", "https://usamoneystories.gumroad.com": "Gumroad 스토어", "https://ko-fi.com/s/290547f082": "Ko-fi 상점", "#faq-h": "자주 묻는 질문", "#how-it-works": "사용 방법", "#checkout": "Gumroad/Ko-fi로 결제", "#reviews": "리뷰", "#maker": "카드 만들기", "#wishes-h": "크리스마스 인사", "#ny2026-h": "새해 인사", "#wish-wall": "사람들이 보내는 축하 문구", "#trending": "이번 주 인기", "#es-wishes-h": "Feliz Navidad 인사", "#contact": "소개 및 문의", "https://everydaydigitalstore.blogspot.com": "블로그 — 인사와 가이드" },
+        footLinks: { "#store": "카드 팩과 인쇄물", "#pricing": "가격 — $4.99 잠금 해제", "https://usamoneystories.gumroad.com": "Gumroad 스토어", "https://ko-fi.com/stellaanim3d": "Ko-fi 상점", "#faq-h": "자주 묻는 질문", "#how-it-works": "사용 방법", "#checkout": "Gumroad/Ko-fi로 결제", "#reviews": "리뷰", "#maker": "카드 만들기", "#wishes-h": "크리스마스 인사", "#ny2026-h": "새해 인사", "#wish-wall": "사람들이 보내는 축하 문구", "#trending": "이번 주 인기", "#es-wishes-h": "Feliz Navidad 인사", "#contact": "소개 및 문의", "https://everydaydigitalstore.blogspot.com": "블로그 — 인사와 가이드" },
         footTagA: "<strong>Everyday Digital Store 제작</strong> — 무료 도구, 인쇄용 카드, 정성 어린 디지털 선물.",
         footTagB: "더 많은 인사, 가이드, 카드 아이디어는 <a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">블로그</a>에서.",
         footLegal: "<strong>개인정보:</strong> 사진과 카드 디자인은 브라우저에서 처리됩니다. 사진은 이 웹사이트에 업로드되지 않습니다. <strong>약관:</strong> 이것은 디지털 제품입니다 — 잠금 해제 코드와 완성된 맞춤 카드는 결제 확인 후 이메일로 발송됩니다.",
@@ -13517,7 +13519,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         storeSubs: ["Цифровые услуги — с ценами", "Магазины подарков — готовы к просмотру", "Услуги открыток — сделано для вас", "Поддержка и загрузки", "Подписаться / Больше идей подарков"],
         codeBanner: "Праздничное угощение: используйте код <span class=\"code\">CHRISTMAS20</span> для <strong>скидки 20% на всё</strong> в нашем магазине до 25 декабря.",
         copyCode: "Скопировать код",
-        tipLine: "Смотреть всё: <a href=\"https://usamoneystories.gumroad.com\" target=\"_blank\" rel=\"noopener\">Магазин Gumroad</a> · <a href=\"https://ko-fi.com/s/290547f082\" target=\"_blank\" rel=\"noopener\">Магазин Ko-fi</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">Блог — пожелания и руководства</a>",
+        tipLine: "Смотреть всё: <a href=\"https://usamoneystories.gumroad.com\" rel=\"noopener\">Магазин Gumroad</a> · <a href=\"https://ko-fi.com/stellaanim3d\" rel=\"noopener\">Магазин Ko-fi</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" rel=\"noopener\">Блог — пожелания и руководства</a>",
         storeTags: { "Service · Instant start": "Услуга · Мгновенный старт", "Service · Done for you": "Услуга · Сделано для вас", "Service · Business & family": "Услуга · Бизнес и семья", "Service · New": "Услуга · Новое", "Printable packs": "Печатные наборы", "Printable pack · Christmas": "Печатный набор · Рождество", "Printable pack · New Year": "Печатный набор · Новый год", "Printable pack · Bundle": "Печатный набор · Комплект", "Printable pack · Best for families": "Печатный набор · Лучше для семей", "Gift shop · Zazzle": "Магазин подарков · Zazzle", "Gift shop · Threadless": "Магазин подарков · Threadless", "Gift shop · Redbubble": "Магазин подарков · Redbubble", "Support · Ko-fi": "Поддержка · Ko-fi", "Bundle · Best value": "Комплект · Лучшая цена", "Digital unlock · Gumroad checkout": "Цифровая разблокировка · Как Gumroad/Ko-fi", "Done for you · 24 hours": "Сделано для вас · 24 часа", "Free · No purchase needed": "Бесплатно · Покупка не нужна", "Custom design · Business & family": "Индивидуальный дизайн · Бизнес и семья", "Ideas · Pinterest": "Идеи · Pinterest", "Ideas · Blog": "Идеи · Блог" },
         storeBtns: { "Pay with Gumroad/Ko-fi": "Оплатить через Gumroad/Ko-fi", "Order on Gumroad": "Заказать на Gumroad", "Order custom": "Заказать индивидуально", "Order here": "Заказать здесь", "Get the pack": "Получить набор", "Get the bundle": "Получить комплект", "See in Our Store": "Смотреть в нашем магазине", "Shop now": "Купить сейчас", "Get it free": "Получить бесплатно", "Buy on Gumroad": "Купить на Gumroad" },
         storeCounts: { "677 gifts": "677 подарков", "176 designs": "176 дизайнов", "89 gift-idea pins": "89 пинов с идеями подарков" },
@@ -13527,7 +13529,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         contactH: "Вопросы или помощь с заказом?",
         aboutBtns: ["Посетить магазин Gumroad", "Получить бесплатный стартовый набор", "Читать пожелания и руководства"],
         footHeads: ["Магазин", "Помощь", "Пожелания", "Контакты"],
-        footLinks: { "#store": "Наборы открыток и печать", "#pricing": "Цены — разблокировка $4.99", "https://usamoneystories.gumroad.com": "Магазин Gumroad", "https://ko-fi.com/s/290547f082": "Магазин Ko-fi", "#faq-h": "Вопросы", "#how-it-works": "Как это работает", "#checkout": "Оплатить через Gumroad/Ko-fi", "#reviews": "Отзывы", "#maker": "Сделать открытку", "#wishes-h": "Рождественские пожелания", "#ny2026-h": "Новогодние пожелания", "#wish-wall": "Пожелания, которые отправляют люди", "#trending": "В тренде на этой неделе", "#es-wishes-h": "Пожелания Feliz Navidad", "#contact": "О нас и контакты", "https://everydaydigitalstore.blogspot.com": "Блог — пожелания и руководства" },
+        footLinks: { "#store": "Наборы открыток и печать", "#pricing": "Цены — разблокировка $4.99", "https://usamoneystories.gumroad.com": "Магазин Gumroad", "https://ko-fi.com/stellaanim3d": "Магазин Ko-fi", "#faq-h": "Вопросы", "#how-it-works": "Как это работает", "#checkout": "Оплатить через Gumroad/Ko-fi", "#reviews": "Отзывы", "#maker": "Сделать открытку", "#wishes-h": "Рождественские пожелания", "#ny2026-h": "Новогодние пожелания", "#wish-wall": "Пожелания, которые отправляют люди", "#trending": "В тренде на этой неделе", "#es-wishes-h": "Пожелания Feliz Navidad", "#contact": "О нас и контакты", "https://everydaydigitalstore.blogspot.com": "Блог — пожелания и руководства" },
         footTagA: "<strong>От Everyday Digital Store</strong> — бесплатные инструменты, печатные открытки и душевные цифровые подарки.",
         footTagB: "Больше пожеланий, руководств и идей открыток в нашем <a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">блоге</a>.",
         footLegal: "<strong>Конфиденциальность:</strong> ваши фото и дизайны открыток обрабатываются в вашем браузере; фото не загружаются на этот сайт. <strong>Условия:</strong> это цифровой продукт — коды разблокировки и готовые индивидуальные открытки присылаются по почте после подтверждения платежа.",
@@ -13693,7 +13695,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         storeSubs: ["डिजिटल सेवाएँ — कीमतों के साथ", "गिफ़्ट शॉप — देखने के लिए तैयार", "कार्ड सेवाएँ — आपके लिए बनाई गईं", "सहायता और डाउनलोड", "फ़ॉलो करें / और गिफ़्ट आइडिया"],
         codeBanner: "छुट्टियों का तोहफ़ा: 25 दिसंबर तक हमारे स्टोर में <strong>हर चीज़ पर 20% छूट</strong> के लिए कोड <span class=\"code\">CHRISTMAS20</span> इस्तेमाल करें।",
         copyCode: "कोड कॉपी करें",
-        tipLine: "सब कुछ देखें: <a href=\"https://usamoneystories.gumroad.com\" target=\"_blank\" rel=\"noopener\">Gumroad स्टोर</a> · <a href=\"https://ko-fi.com/s/290547f082\" target=\"_blank\" rel=\"noopener\">Ko-fi शॉप</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">ब्लॉग — शुभकामनाएँ और गाइड</a>",
+        tipLine: "सब कुछ देखें: <a href=\"https://usamoneystories.gumroad.com\" rel=\"noopener\">Gumroad स्टोर</a> · <a href=\"https://ko-fi.com/stellaanim3d\" rel=\"noopener\">Ko-fi शॉप</a> · <a href=\"https://everydaydigitalstore.blogspot.com\" rel=\"noopener\">ब्लॉग — शुभकामनाएँ और गाइड</a>",
         storeTags: { "Service · Instant start": "सेवा · तुरंत शुरुआत", "Service · Done for you": "सेवा · आपके लिए बनाया गया", "Service · Business & family": "सेवा · व्यवसाय और परिवार", "Service · New": "सेवा · नया", "Printable packs": "प्रिंट करने योग्य पैक", "Printable pack · Christmas": "प्रिंट पैक · क्रिसमस", "Printable pack · New Year": "प्रिंट पैक · नया साल", "Printable pack · Bundle": "प्रिंट पैक · बंडल", "Printable pack · Best for families": "प्रिंट पैक · परिवारों के लिए सर्वोत्तम", "Gift shop · Zazzle": "गिफ़्ट शॉप · Zazzle", "Gift shop · Threadless": "गिफ़्ट शॉप · Threadless", "Gift shop · Redbubble": "गिफ़्ट शॉप · Redbubble", "Support · Ko-fi": "सहायता · Ko-fi", "Bundle · Best value": "बंडल · सबसे अच्छा मूल्य", "Digital unlock · Gumroad checkout": "डिजिटल अनलॉक · Gumroad/Ko-fi जैसा ही", "Done for you · 24 hours": "आपके लिए बनाया गया · 24 घंटे", "Free · No purchase needed": "मुफ़्त · कोई ख़रीद ज़रूरी नहीं", "Custom design · Business & family": "कस्टम डिज़ाइन · व्यवसाय और परिवार", "Ideas · Pinterest": "आइडिया · Pinterest", "Ideas · Blog": "आइडिया · ब्लॉग" },
         storeBtns: { "Pay with Gumroad/Ko-fi": "Gumroad/Ko-fi से भुगतान करें", "Order on Gumroad": "Gumroad पर ऑर्डर करें", "Order custom": "कस्टम ऑर्डर करें", "Order here": "यहाँ ऑर्डर करें", "Get the pack": "पैक पाएँ", "Get the bundle": "बंडल पाएँ", "See in Our Store": "हमारे स्टोर में देखें", "Shop now": "अभी ख़रीदें", "Get it free": "मुफ़्त पाएँ", "Buy on Gumroad": "Gumroad पर ख़रीदें" },
         storeCounts: { "677 gifts": "677 गिफ़्ट", "176 designs": "176 डिज़ाइन", "89 gift-idea pins": "89 गिफ़्ट-आइडिया पिन" },
@@ -13703,7 +13705,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
         contactH: "सवाल या ऑर्डर में मदद चाहिए?",
         aboutBtns: ["Gumroad स्टोर देखें", "मुफ़्त स्टार्टर किट पाएँ", "शुभकामनाएँ और गाइड पढ़ें"],
         footHeads: ["स्टोर", "मदद", "शुभकामनाएँ", "संपर्क"],
-        footLinks: { "#store": "कार्ड पैक और प्रिंटेबल", "#pricing": "कीमतें — $4.99 अनलॉक", "https://usamoneystories.gumroad.com": "Gumroad स्टोर", "https://ko-fi.com/s/290547f082": "Ko-fi शॉप", "#faq-h": "आम सवाल", "#how-it-works": "यह कैसे काम करता है", "#checkout": "Gumroad/Ko-fi से भुगतान करें", "#reviews": "समीक्षाएँ", "#maker": "कार्ड बनाएँ", "#wishes-h": "क्रिसमस शुभकामनाएँ", "#ny2026-h": "नए साल की शुभकामनाएँ", "#wish-wall": "लोग जो शुभकामनाएँ भेज रहे हैं", "#trending": "इस हफ़्ते ट्रेंडिंग", "#es-wishes-h": "Feliz Navidad शुभकामनाएँ", "#contact": "परिचय और संपर्क", "https://everydaydigitalstore.blogspot.com": "ब्लॉग — शुभकामनाएँ और गाइड" },
+        footLinks: { "#store": "कार्ड पैक और प्रिंटेबल", "#pricing": "कीमतें — $4.99 अनलॉक", "https://usamoneystories.gumroad.com": "Gumroad स्टोर", "https://ko-fi.com/stellaanim3d": "Ko-fi शॉप", "#faq-h": "आम सवाल", "#how-it-works": "यह कैसे काम करता है", "#checkout": "Gumroad/Ko-fi से भुगतान करें", "#reviews": "समीक्षाएँ", "#maker": "कार्ड बनाएँ", "#wishes-h": "क्रिसमस शुभकामनाएँ", "#ny2026-h": "नए साल की शुभकामनाएँ", "#wish-wall": "लोग जो शुभकामनाएँ भेज रहे हैं", "#trending": "इस हफ़्ते ट्रेंडिंग", "#es-wishes-h": "Feliz Navidad शुभकामनाएँ", "#contact": "परिचय और संपर्क", "https://everydaydigitalstore.blogspot.com": "ब्लॉग — शुभकामनाएँ और गाइड" },
         footTagA: "<strong>Everyday Digital Store द्वारा</strong> — मुफ़्त टूल, प्रिंट करने योग्य कार्ड और सोच-समझकर बनाए गए डिजिटल तोहफ़े।",
         footTagB: "और शुभकामनाएँ, गाइड और कार्ड आइडिया हमारे <a href=\"https://everydaydigitalstore.blogspot.com\" target=\"_blank\" rel=\"noopener\">ब्लॉग</a> पर।",
         footLegal: "<strong>गोपनीयता:</strong> आपकी फ़ोटो और कार्ड डिज़ाइन आपके ब्राउज़र में प्रोसेस होते हैं; फ़ोटो इस वेबसाइट पर अपलोड नहीं होतीं। <strong>शर्तें:</strong> यह एक डिजिटल उत्पाद है — अनलॉक कोड और तैयार कस्टम कार्ड भुगतान की पुष्टि के बाद ईमेल किए जाते हैं।",
@@ -14079,8 +14081,11 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
       setText(el("copyCode"), E.copyCode);
       setHTML(document.querySelector(".tip-line"), E.tipLine);
       var tierBtns = document.querySelectorAll("#pricing .tier .btn-buy");
-      if (tierBtns[1]) tierBtns[1].textContent = E.tierPayBtns[0];
-      if (tierBtns[2]) tierBtns[2].textContent = E.tierPayBtns[1];
+      /* Page order: free, Gumroad $4.99, Ko-fi $4.99, Custom $9.99.
+         Old code put the $9.99 label on the Ko-fi $4.99 button. */
+      if (tierBtns[1]) tierBtns[1].textContent = E.tierPayBtns[0].replace("Gumroad/Ko-fi", "Gumroad");
+      if (tierBtns[2]) tierBtns[2].textContent = E.tierPayBtns[0].replace("Gumroad/Ko-fi", "Ko-fi");
+      if (tierBtns[3]) tierBtns[3].textContent = E.tierPayBtns[1].replace("Gumroad/Ko-fi", "Gumroad");
 
       } catch (e) {}
       try { /* Season theme buttons in the top bar */
@@ -14644,7 +14649,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
           ru: "Нажмите «Скачать открытку (PNG) — бесплатно» под предпросмотром — открытка бесплатно сохранится как картинка. Затем прикрепите картинку в WhatsApp, в письме или в соцсетях и отправьте. Нужна анимированная версия? Скачивание видео входит в разблокировку за $4.99.",
           hi: "प्रीव्यू के नीचे “कार्ड की तस्वीर डाउनलोड करें (PNG) — मुफ़्त” पर टैप करें — आपका कार्ड मुफ़्त में तस्वीर के रूप में सेव हो जाएगा। फिर उस तस्वीर को WhatsApp, ईमेल या किसी भी सोशल ऐप में अटैच करके भेज दें। एनिमेटेड वीडियो चाहिए? वीडियो डाउनलोड $4.99 अनलॉक का हिस्सा है।"
         } },
-      { id: "cost", keys: ["cost", "price", "free", "pay", "charge", "cuesta", "precio", "gratis", "cuánto", "prix", "gratuit", "combien", "kostenlos", "preis", "was kostet", "preço", "quanto custa", "prezzo", "quanto costa", "料金", "いくら", "無料", "가격", "얼마", "무료", "цена", "сколько стоит", "бесплатн", "कीमत", "कितना", "मुफ़्त", "मुफ्त"],
+      { id: "cost", keys: ["how much", "much is", "much does", "cost", "price", "free", "pay", "charge", "dollar", "subscription", "renew", "cuesta", "precio", "gratis", "cuánto", "prix", "gratuit", "combien", "kostenlos", "preis", "was kostet", "preço", "quanto custa", "prezzo", "quanto costa", "料金", "いくら", "無料", "가격", "얼마", "무료", "цена", "сколько стоит", "бесплатн", "कीमत", "कितना", "मुफ़्त", "मुफ्त"],
         a: {
           en: "Making a card is free: 4 designs, the message writer and the picture download, with no signup. The one-time $4.99 Unlock adds all 750 designs, your photo, voice, a video message and animated video downloads. A fully custom card is $9.99.",
           es: "Crear una tarjeta es gratis: 4 diseños, el redactor de mensajes y la descarga de la imagen, sin registro. El desbloqueo único de $4.99 añade los 750 diseños, tu foto, voz, mensaje en video y descargas de video animado. Una tarjeta totalmente personalizada cuesta $9.99.",
@@ -17877,8 +17882,8 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
       '<div class="sel-stage"><div class="sel-tilt" id="selTilt">' +
       '<canvas id="selCanvas" width="600" height="750"></canvas><span class="sel-shine" aria-hidden="true"></span>' +
       "</div></div>" +
-      '<div class="sel-actions"><button type="button" class="sel-use" id="selUse"></button>' +
-      '<button type="button" class="sel-change" id="selChange"></button></div>' +
+      '<div class="sel-actions"><button type="button" class="sel-use" id="selUse">Use this design</button>' +
+      '<button type="button" class="sel-change" id="selChange">Change design</button></div>' +
       '<p class="sel-note" id="selNote"></p></div>';
     document.body.appendChild(pop);
     /* a little snowfall inside the popup too */
@@ -18623,7 +18628,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
   "use strict";
   function $(id) { return document.getElementById(id); }
   var T = {
-    en:{h:"Your whole card list, done for you",intro:"Have a long list? Pay once and we will make every card for you — each person gets their own design, name and message, not the same card copied 10 or 15 times.",best:"Best value",aud10:"For family and close friends",name10:"10-Card Family Bundle",oneTime:"one time",per10:"$4.00 per card",save10:"10 single Custom Cards would be $99.90 — save $59.91",aud15:"For the full celebration list",name15:"15-Card Celebration Bundle",per15:"$3.33 per card",save15:"15 single Custom Cards would be $149.85 — save $99.86",f1:"Each card made separately — recipient, occasion, design and message",f2:"Mix Christmas, New Year, birthday, thank-you and love cards in 10 languages",f3:"Optional photo, animated sender name and voice greeting",f4:"Clean PNG + WhatsApp-ready animated video for every card, with one small correction each",d10:"Finished set by email within 48 hours after payment confirmation and your complete list.",d15:"Finished set by email within 72 hours after payment confirmation and your complete list.",pay10:"Pay with Gumroad/Ko-fi — 10 cards $39.99",pay15:"Pay with Gumroad/Ko-fi — 15 cards $49.99",howH:"How the bundle works",s1:"Order the 10 or 15 card bundle on Gumroad or Ko-fi.",s2:"Return here and add one line per person in the order form. Attach any photos in your email app.",s3:"We confirm the real Gumroad/Ko-fi payment, make the set and email every finished card.",note:"One payment, no subscription and no auto-renewal. These bundles are for cards we make for you; the $4.99 Unlock is still the make-it-yourself option. Rush 2-hour delivery applies to single custom cards only.",detailsH:"Your bundle list",detailsIntro:"One line per card: recipient — occasion — language — design or feeling. You can leave this blank now and reply to the order email later; delivery time starts when the complete list arrives.",detailsLabel:"Cards to make (optional now)",detailsNote:"Photos are optional. Attach them in your email app and use the recipient's name in the file name or message. Never put bank or card details here.",placeholder:"1. Mom — Christmas — English — cozy fireplace, warm\n2. Alex — Birthday — Spanish — balloons, funny",faqQ:"Can you make 10 or 15 cards for one payment?",faqA:"Yes. The 10-Card Family Bundle is $39.99 and the 15-Card Celebration Bundle is $49.99, each paid once with no subscription. Every card is made separately with its own recipient, occasion, design and message, and delivered by email as a clean PNG plus a WhatsApp-ready animated video. The 10-card set is delivered within 48 hours and the 15-card set within 72 hours after payment confirmation and your complete list."},
+    en:{h:"Your whole card list, done for you",intro:"Have a long list? Pay once and we will make every card for you — each person gets their own design, name and message, not the same card copied 10 or 15 times.",best:"Best value",aud10:"For family and close friends",name10:"10-Card Family Bundle",oneTime:"one time",per10:"$4.00 per card",save10:"10 single Custom Cards would be $99.90 — save $59.91",aud15:"For the full celebration list",name15:"15-Card Celebration Bundle",per15:"$3.33 per card",save15:"15 single Custom Cards would be $149.85 — save $99.86",f1:"Each card made separately — recipient, occasion, design and message",f2:"Mix Christmas, New Year, birthday, thank-you and love cards in 10 languages",f3:"Optional photo, animated sender name and voice greeting",f4:"Clean PNG + WhatsApp-ready animated video for every card, with one small correction each",d10:"Finished set by email within 48 hours after payment confirmation and your complete list.",d15:"Finished set by email within 72 hours after payment confirmation and your complete list.",pay10:"See the 10-card bundle in our Gumroad store — $39.99",pay15:"See the 15-card bundle in our Gumroad store — $49.99",howH:"How the bundle works",s1:"Order the 10 or 15 card bundle on Gumroad or Ko-fi.",s2:"Return here and add one line per person in the order form. Attach any photos in your email app.",s3:"We confirm the real Gumroad/Ko-fi payment, make the set and email every finished card.",note:"One payment, no subscription and no auto-renewal. These bundles are for cards we make for you; the $4.99 Unlock is still the make-it-yourself option. Rush 2-hour delivery applies to single custom cards only.",detailsH:"Your bundle list",detailsIntro:"One line per card: recipient — occasion — language — design or feeling. You can leave this blank now and reply to the order email later; delivery time starts when the complete list arrives.",detailsLabel:"Cards to make (optional now)",detailsNote:"Photos are optional. Attach them in your email app and use the recipient's name in the file name or message. Never put bank or card details here.",placeholder:"1. Mom — Christmas — English — cozy fireplace, warm\n2. Alex — Birthday — Spanish — balloons, funny",faqQ:"Can you make 10 or 15 cards for one payment?",faqA:"Yes. The 10-Card Family Bundle is $39.99 and the 15-Card Celebration Bundle is $49.99, each paid once with no subscription. Every card is made separately with its own recipient, occasion, design and message, and delivered by email as a clean PNG plus a WhatsApp-ready animated video. The 10-card set is delivered within 48 hours and the 15-card set within 72 hours after payment confirmation and your complete list."},
     es:{h:"Toda tu lista de tarjetas, hecha para ti",intro:"¿Tienes una lista larga? Paga una sola vez y haremos cada tarjeta para ti: cada persona recibe su propio diseño, nombre y mensaje, no la misma tarjeta copiada 10 o 15 veces.",best:"Mejor valor",aud10:"Para familia y amigos cercanos",name10:"Paquete familiar de 10 tarjetas",oneTime:"pago único",per10:"$4.00 por tarjeta",save10:"10 tarjetas personalizadas por separado costarían $99.90 — ahorras $59.91",aud15:"Para toda la lista de celebración",name15:"Paquete de celebración de 15 tarjetas",per15:"$3.33 por tarjeta",save15:"15 tarjetas personalizadas por separado costarían $149.85 — ahorras $99.86",f1:"Cada tarjeta se hace por separado: persona, ocasión, diseño y mensaje",f2:"Mezcla tarjetas de Navidad, Año Nuevo, cumpleaños, agradecimiento y amor en 10 idiomas",f3:"Foto opcional, nombre animado de quien envía y saludo de voz",f4:"PNG limpio + video animado listo para WhatsApp en cada tarjeta, con una corrección pequeña por tarjeta",d10:"Conjunto terminado por correo en 48 horas después de confirmar el pago y recibir la lista completa.",d15:"Conjunto terminado por correo en 72 horas después de confirmar el pago y recibir la lista completa.",pay10:"Pagar con Gumroad/Ko-fi — 10 tarjetas $39.99",pay15:"Pagar con Gumroad/Ko-fi — 15 tarjetas $49.99",howH:"Cómo funciona el paquete",s1:"Paga una sola vez con Gumroad/Ko-fi por 10 o 15 tarjetas.",s2:"Vuelve aquí y añade una línea por persona en el formulario. Adjunta las fotos en tu aplicación de correo.",s3:"Confirmamos el pago real de Gumroad/Ko-fi, hacemos el conjunto y enviamos cada tarjeta terminada por correo.",note:"Un solo pago, sin suscripción ni renovación automática. Estos paquetes son tarjetas que hacemos para ti; el desbloqueo de $4.99 sigue siendo la opción para hacerlas tú mismo. La entrega urgente en 2 horas es solo para tarjetas personalizadas individuales.",detailsH:"Tu lista del paquete",detailsIntro:"Una línea por tarjeta: persona — ocasión — idioma — diseño o sentimiento. Puedes dejarlo en blanco ahora y responder luego al correo del pedido; el tiempo de entrega empieza cuando llega la lista completa.",detailsLabel:"Tarjetas que hay que hacer (opcional ahora)",detailsNote:"Las fotos son opcionales. Adjúntalas en tu aplicación de correo y usa el nombre de la persona en el archivo o el mensaje. Nunca pongas aquí datos bancarios o de tarjeta.",placeholder:"1. Mamá — Navidad — español — chimenea acogedora, cálida\n2. Alex — cumpleaños — inglés — globos, divertida",faqQ:"¿Pueden hacer 10 o 15 tarjetas con un solo pago?",faqA:"Sí. El paquete familiar de 10 tarjetas cuesta $39.99 y el paquete de celebración de 15 tarjetas $49.99, cada uno con un solo pago y sin suscripción. Cada tarjeta se hace por separado con su persona, ocasión, diseño y mensaje, y se entrega por correo como PNG limpio y video animado listo para WhatsApp. El conjunto de 10 se entrega en 48 horas y el de 15 en 72 horas después de confirmar el pago y recibir la lista completa."},
     fr:{h:"Toute votre liste de cartes, faite pour vous",intro:"Vous avez une longue liste ? Payez une seule fois et nous ferons chaque carte pour vous : chaque personne reçoit son propre design, son nom et son message, pas la même carte copiée 10 ou 15 fois.",best:"Meilleure valeur",aud10:"Pour la famille et les amis proches",name10:"Pack famille de 10 cartes",oneTime:"paiement unique",per10:"$4.00 par carte",save10:"10 cartes personnalisées séparées coûteraient $99.90 — vous économisez $59.91",aud15:"Pour toute la liste de fête",name15:"Pack célébration de 15 cartes",per15:"$3.33 par carte",save15:"15 cartes personnalisées séparées coûteraient $149.85 — vous économisez $99.86",f1:"Chaque carte est faite séparément : destinataire, occasion, design et message",f2:"Mélangez Noël, Nouvel An, anniversaire, merci et amour, en 10 langues",f3:"Photo facultative, nom animé de l'expéditeur et message vocal",f4:"PNG propre + vidéo animée prête pour WhatsApp pour chaque carte, avec une petite correction par carte",d10:"Ensemble terminé par e-mail sous 48 heures après confirmation du paiement et réception de la liste complète.",d15:"Ensemble terminé par e-mail sous 72 heures après confirmation du paiement et réception de la liste complète.",pay10:"Payer avec Gumroad/Ko-fi — 10 cartes $39.99",pay15:"Payer avec Gumroad/Ko-fi — 15 cartes $49.99",howH:"Comment fonctionne le pack",s1:"Payez une seule fois avec Gumroad/Ko-fi pour 10 ou 15 cartes.",s2:"Revenez ici et ajoutez une ligne par personne dans le formulaire. Joignez les photos dans votre application e-mail.",s3:"Nous confirmons le vrai paiement Gumroad/Ko-fi, créons l'ensemble et envoyons chaque carte terminée par e-mail.",note:"Un seul paiement, sans abonnement ni renouvellement automatique. Ces packs sont des cartes que nous faisons pour vous ; le déblocage à $4.99 reste l'option à faire soi-même. La livraison urgente en 2 heures concerne uniquement les cartes personnalisées individuelles.",detailsH:"Votre liste du pack",detailsIntro:"Une ligne par carte : destinataire — occasion — langue — design ou sentiment. Vous pouvez laisser ce champ vide maintenant et répondre plus tard à l'e-mail de commande ; le délai commence à l'arrivée de la liste complète.",detailsLabel:"Cartes à créer (facultatif maintenant)",detailsNote:"Les photos sont facultatives. Joignez-les dans votre application e-mail et indiquez le nom du destinataire dans le fichier ou le message. Ne mettez jamais ici de coordonnées bancaires ou de carte.",placeholder:"1. Maman — Noël — français — cheminée chaleureuse, tendre\n2. Alex — anniversaire — anglais — ballons, drôle",faqQ:"Pouvez-vous faire 10 ou 15 cartes pour un seul paiement ?",faqA:"Oui. Le pack famille de 10 cartes coûte $39.99 et le pack célébration de 15 cartes $49.99, chacun en un seul paiement et sans abonnement. Chaque carte est faite séparément avec son destinataire, son occasion, son design et son message, puis livrée par e-mail en PNG propre et vidéo animée prête pour WhatsApp. L'ensemble de 10 arrive sous 48 heures et celui de 15 sous 72 heures après confirmation du paiement et réception de la liste complète."},
     de:{h:"Ihre ganze Kartenliste, für Sie gemacht",intro:"Lange Liste? Einmal zahlen, und wir machen jede Karte für Sie — jede Person bekommt ein eigenes Design, den eigenen Namen und eine eigene Nachricht, nicht dieselbe Karte 10- oder 15-mal kopiert.",best:"Bester Wert",aud10:"Für Familie und enge Freunde",name10:"Familien-Bundle mit 10 Karten",oneTime:"einmalig",per10:"$4.00 pro Karte",save10:"10 einzelne individuelle Karten würden $99.90 kosten — Sie sparen $59.91",aud15:"Für die ganze Festliste",name15:"Fest-Bundle mit 15 Karten",per15:"$3.33 pro Karte",save15:"15 einzelne individuelle Karten würden $149.85 kosten — Sie sparen $99.86",f1:"Jede Karte einzeln gemacht — Person, Anlass, Design und Nachricht",f2:"Weihnachten, Neujahr, Geburtstag, Danke und Liebe in 10 Sprachen mischen",f3:"Optionales Foto, animierter Absendername und Sprachgruß",f4:"Sauberes PNG + WhatsApp-fertiges animiertes Video für jede Karte, mit einer kleinen Korrektur pro Karte",d10:"Fertiges Set per E-Mail innerhalb von 48 Stunden nach Zahlungsbestätigung und vollständiger Liste.",d15:"Fertiges Set per E-Mail innerhalb von 72 Stunden nach Zahlungsbestätigung und vollständiger Liste.",pay10:"Mit Gumroad/Ko-fi zahlen — 10 Karten $39.99",pay15:"Mit Gumroad/Ko-fi zahlen — 15 Karten $49.99",howH:"So funktioniert das Bundle",s1:"Einmal mit Gumroad/Ko-fi für 10 oder 15 Karten zahlen.",s2:"Hierher zurückkehren und im Bestellformular eine Zeile pro Person eintragen. Fotos in der E-Mail-App anhängen.",s3:"Wir bestätigen die echte Gumroad/Ko-fi-Zahlung, machen das Set und senden jede fertige Karte per E-Mail.",note:"Eine Zahlung, kein Abo und keine automatische Verlängerung. Diese Bundles sind Karten, die wir für Sie machen; die $4.99-Freischaltung bleibt die Selbermachen-Option. Die 2-Stunden-Eillieferung gilt nur für einzelne individuelle Karten.",detailsH:"Ihre Bundle-Liste",detailsIntro:"Eine Zeile pro Karte: Person — Anlass — Sprache — Design oder Gefühl. Sie können das Feld jetzt leer lassen und später auf die Bestell-E-Mail antworten; die Lieferzeit beginnt, wenn die vollständige Liste da ist.",detailsLabel:"Zu machende Karten (jetzt optional)",detailsNote:"Fotos sind optional. Hängen Sie sie in Ihrer E-Mail-App an und nennen Sie die Person im Dateinamen oder in der Nachricht. Tragen Sie hier niemals Bank- oder Kartendaten ein.",placeholder:"1. Mama — Weihnachten — Deutsch — gemütlicher Kamin, herzlich\n2. Alex — Geburtstag — Englisch — Ballons, lustig",faqQ:"Können Sie 10 oder 15 Karten für eine Zahlung machen?",faqA:"Ja. Das Familien-Bundle mit 10 Karten kostet $39.99 und das Fest-Bundle mit 15 Karten $49.99, jedes mit einer Zahlung und ohne Abo. Jede Karte wird einzeln mit Person, Anlass, Design und Nachricht gemacht und als sauberes PNG plus WhatsApp-fertiges animiertes Video per E-Mail geliefert. Das 10er-Set kommt innerhalb von 48 Stunden, das 15er-Set innerhalb von 72 Stunden nach Zahlungsbestätigung und vollständiger Liste."},
@@ -18750,5 +18755,38 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
 })();
 </script>
 <script>(function(){var n=new Date();if(!(n.getMonth()===11&&n.getDate()<=25)){document.querySelectorAll("p,button").forEach(function(el){if(el.textContent.indexOf("CHRISTMAS20")>-1&&el.children.length<4)el.style.display="none";});}})();</script>
+<script>
+/* User-flow helpers: free-design note for occasions with no free
+   download, and a clear-filters button when search/filters hide designs. */
+(function(){
+  function pressedOcc(){var b=document.querySelector('.occasion button[aria-pressed="true"]');return b?b.id.replace('occ-',''):'';}
+  function update(){
+    var note=document.getElementById('freeNote');
+    if(note){var o=pressedOcc();note.hidden=!(o==='birthday'||o==='thanks'||o==='love');}
+    var cf=document.getElementById('clearFilters');
+    if(cf){
+      var q=document.getElementById('designSearch');
+      var mf=document.getElementById('motifFilter'),pf=document.getElementById('paletteFilter');
+      var aud=document.querySelector('#audFilters .fchip[aria-pressed="true"]');
+      var active=(q&&q.value.trim())||(mf&&mf.selectedIndex>0)||(pf&&pf.selectedIndex>0)||(aud&&aud.getAttribute('data-aud')!=='all');
+      cf.hidden=!active;
+    }
+  }
+  document.addEventListener('click',function(){setTimeout(update,60);});
+  document.addEventListener('input',function(){setTimeout(update,60);});
+  document.addEventListener('change',function(){setTimeout(update,60);});
+  var go=document.getElementById('freeNoteGo');
+  if(go)go.addEventListener('click',function(){var b=document.getElementById('occ-christmas');if(b)b.click();setTimeout(update,80);});
+  var cf=document.getElementById('clearFilters');
+  if(cf)cf.addEventListener('click',function(){
+    var q=document.getElementById('designSearch');
+    if(q){q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));}
+    ['motifFilter','paletteFilter'].forEach(function(id){var el=document.getElementById(id);if(el){el.selectedIndex=0;el.dispatchEvent(new Event('change',{bubbles:true}));}});
+    var all=document.querySelector('#audFilters .fchip[data-aud="all"]');if(all)all.click();
+    setTimeout(update,80);
+  });
+  setTimeout(update,400);
+})();
+</script>
 </body>
 </html>
