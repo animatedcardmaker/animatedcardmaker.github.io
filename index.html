@@ -2074,7 +2074,34 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
 }
 @media print{.bundle-section{box-shadow:none}.bundle-card .btn{display:none}}
 </style>
-<style id="mobile-fix-17-12">html,body{overflow-x:hidden;max-width:100%;-webkit-text-size-adjust:100%}img,canvas,video,svg{max-width:100%}*{box-sizing:border-box}@media(max-width:640px){body{font-size:16px}input,select,textarea{font-size:16px!important}}.back-top{bottom:190px!important}.how-video-btn{bottom:16px!important}.snow-toggle{bottom:132px!important}@media(max-width:640px){.back-top{bottom:176px!important;right:12px!important}.help-fab{bottom:76px!important}.snow-toggle{display:none!important}}</style><meta name="msvalidate.01" content="29F7FD35C6205C8E88538564AA4A439E" /></head>
+<style id="mobile-fix-17-12">html,body{overflow-x:hidden;max-width:100%;-webkit-text-size-adjust:100%}img,canvas,video,svg{max-width:100%}*{box-sizing:border-box}@media(max-width:640px){body{font-size:16px}input,select,textarea{font-size:16px!important}}.back-top{bottom:190px!important}.how-video-btn{bottom:16px!important}.snow-toggle{bottom:132px!important}@media(max-width:640px){.back-top{bottom:176px!important;right:12px!important}.help-fab{bottom:76px!important}.snow-toggle{display:none!important}}</style><meta name="msvalidate.01" content="29F7FD35C6205C8E88538564AA4A439E" /><style id="master-stroke-24-12">
+.ms-card{margin-top:18px;background:rgba(255,255,255,.96);color:#1d2b21;border-radius:18px;padding:16px;box-shadow:0 14px 34px rgba(0,0,0,.25);max-width:640px}
+.ms-kicker{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b02334;margin:0 0 4px}
+.ms-card h2{font-size:clamp(1.25rem,4vw,1.7rem);line-height:1.15;margin:0}
+.ms-card h2 .ms-price{color:#14532d;white-space:nowrap}
+.ms-urgency{margin:8px 0 0;font-weight:700;color:#8c1a29}
+.ms-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.ms-step{background:#f4f7f2;border:1px solid #cfdccf;border-radius:12px;padding:10px;font-size:.9rem;line-height:1.4}
+.ms-step b{display:block;color:#14532d;margin-bottom:2px}
+.ms-compare{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.ms-plan{flex:1 1 180px;border:1px solid #cfdccf;border-radius:12px;padding:10px 12px;font-size:.92rem}
+.ms-plan strong{font-size:1.15rem}
+.ms-plan.ms-best{border:2px solid #c99a1e;background:#fff8e1}
+.ms-actions{display:flex;gap:10px;flex-wrap:wrap}
+.ms-actions a{flex:1 1 200px;text-align:center;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 16px;min-height:48px}
+.ms-free{background:#14532d;color:#fff!important}
+.ms-unlock{background:#f0cd6b;color:#1d2b21!important;border:2px solid #a97b12}
+.ms-trust{margin:12px 0 0;font-size:.86rem;color:#4c5d50;line-height:1.5}
+.ms-sticky{display:none}
+@media(max-width:640px){
+ .ms-steps{grid-template-columns:1fr}
+ .ms-sticky{display:flex;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9998;background:rgba(13,58,32,.97);border-radius:999px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+ .ms-sticky a{flex:1;text-align:center;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 8px;font-size:.95rem}
+ .ms-sticky .ms-s-free{background:#fff;color:#14532d!important}
+ .ms-sticky .ms-s-unlock{background:#f0cd6b;color:#1d2b21!important}
+ body{padding-bottom:86px}
+}
+</style></head>
   <body>
     <canvas id="seasonCanvas" aria-hidden="true"></canvas>
     <div class="snow-layer" id="snowLayer" aria-hidden="true">
@@ -2292,6 +2319,25 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
               <a class="btn btn-hero-main" href="#maker" data-i18n="ctaMain">Make my free card</a>
               <a class="btn btn-hero-ghost" href="#price-h" data-i18n="ctaGhost">See the $4.99 Unlock</a>
             </div>
+            <section class="ms-card" aria-label="Start free, then unlock everything">
+              <p class="ms-kicker">Start free &middot; No signup &middot; No card needed</p>
+              <h2>Make it free. Love it? Unlock everything for <span class="ms-price">$4.99 once</span>.</h2>
+              <p class="ms-urgency" id="masterUrgency">Make your card now and send it in minutes.</p>
+              <div class="ms-steps">
+                <div class="ms-step"><b>1. Try it free</b>Pick a design, add names, and preview your card first.</div>
+                <div class="ms-step"><b>2. Unlock once</b>All 750 designs, your photo, voice, and clean animated video.</div>
+                <div class="ms-step"><b>3. Send it anywhere</b>Download for WhatsApp, Status, email, or social media.</div>
+              </div>
+              <div class="ms-compare">
+                <div class="ms-plan"><strong>Free &mdash; $0</strong><br>4 starter designs and a PNG picture with a small store line.</div>
+                <div class="ms-plan ms-best"><strong>Unlock &mdash; $4.99 once</strong><br>Every design, photo and video downloads, no store line, no subscription.</div>
+              </div>
+              <div class="ms-actions">
+                <a class="ms-free" href="#maker">Try free now</a>
+                <a class="ms-unlock" href="#checkout">Unlock everything &mdash; $4.99</a>
+              </div>
+              <p class="ms-trust">&#10003; Secure checkout on Gumroad or Ko-fi &nbsp;&middot;&nbsp; &#10003; Your photos stay on your device &nbsp;&middot;&nbsp; &#10003; One unique code per buyer, activated on one device &nbsp;&middot;&nbsp; Gumroad key verifies instantly; Ko-fi code is sent by email.</p>
+            </section>
             <div class="badges">
               <button type="button" class="badge" data-act="free-make" data-i18n="badgeFree">Free to make</button>
               <button type="button" class="badge" data-act="no-signup" data-i18n="badgeNoSignup">No signup</button>
@@ -18594,5 +18640,7 @@ html:not([data-route="home"]) #liveReviews{display:none!important}
 <a href="https://usamoneystories.gumroad.com" rel="noopener">Gumroad planners</a> ·
 <a href="https://ko-fi.com/stellaanim3d" rel="noopener">Ko-fi shop</a></p>
 <p>Free animated cards: <a href="/animated-new-year-cards/">New Year 2027 WhatsApp cards</a> · <a href="/christmas-card-for-whatsapp/">Christmas WhatsApp cards</a> · <a href="/birthday-card-maker/">Birthday card maker</a></p>
-</footer></body>
+</footer><nav class="ms-sticky" aria-label="Quick start"><a class="ms-s-free" href="#maker">Try free</a><a class="ms-s-unlock" href="#checkout">Unlock $4.99 once</a></nav>
+<script>(function(){var el=document.getElementById('masterUrgency');if(!el)return;var n=new Date(),y=n.getFullYear(),x=new Date(y,11,25),ny=new Date(y+1,0,1);function d(t){return Math.ceil((t-new Date(y,n.getMonth(),n.getDate()))/86400000)}if(n<x){var c=d(x);el.textContent=c===1?'Christmas is tomorrow \u2014 make your card now and send it in minutes.':'Christmas is in '+c+' days \u2014 make your card now, then reuse your unlock for New Year and birthdays.'}else if(n<ny){var c2=d(ny);el.textContent=c2===1?'New Year is tomorrow \u2014 make your card now and send it in minutes.':'New Year '+(y+1)+' is in '+c2+' days \u2014 make your card now and send it in minutes.'}else{el.textContent='Birthdays, thank-you notes and celebrations \u2014 make your card now and send it in minutes.'}})();</script>
+</body>
 </html>
