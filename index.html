@@ -20992,5 +20992,38 @@ footer h3,footer h4{color:#fff!important}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style id="header-phone-fix-24-12">
+/* HEADER+PHONE FIX: purani white-text layer specificity se jeet rahi thi */
+html body .topbar{background:rgba(255,255,255,.97)!important}
+html body .topbar .site-brand,html body .topbar .site-brand strong{color:#14231A!important;opacity:1!important;visibility:visible!important}
+html body .topbar .site-brand small{color:#4A5D4F!important}
+html body .topbar .site-nav a{color:#1E3A28!important;opacity:1!important;visibility:visible!important}
+html body .topbar .site-nav a:hover{background:#EEF3EC!important;color:#0E4A27!important}
+html body .topbar .master-cta{background:#0E4A27!important;color:#FFFFFF!important;border:2px solid #0E4A27!important}
+html body .topbar .lang-switch select{color:#14231A!important;background:#FFFFFF!important}
+html body .topbar .theme-toggle,html body .topbar .store-btn{display:none!important}
+/* phone badge title na dhake, bubble safed text */
+html body .wa-card-art{padding-top:52px!important}
+html body .wa-card-art .live3d-tag{position:absolute!important;top:10px!important;left:10px!important;right:auto!important;background:rgba(8,51,27,.85)!important;color:#FFFFFF!important;font-size:11px!important;font-weight:800;padding:4px 9px;border-radius:999px;z-index:4}
+html body .wa-bubble{background:#14532D!important}
+html body .wa-msg,html body .wa-time{color:#FFFFFF!important}
+html body .wa-reply{background:#0E4A27!important;color:#FFFFFF!important}
+/* floating hero par phone corner na dhake */
+body.hero-visible .help-fab,body.hero-visible #acmHelpBtn,body.hero-visible #acmCartBtn,body.hero-visible .acm-cart-badge,body.hero-visible .cart-fab{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+/* performance: bojh kam */
+section.block,.panel,.bundle-section{content-visibility:auto;contain-intrinsic-size:auto 600px}
+.snowdot:nth-child(n+3){display:none!important}
+.design-btn canvas,.live3d{will-change:auto!important}
+*{scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){.snowdot{display:none!important}}
+</style>
+<script id="header-phone-fix-js-24-12">
+(function(){"use strict";try{
+ var hero=document.querySelector(".hero");
+ if(hero&&"IntersectionObserver" in window){
+  new IntersectionObserver(function(es){document.body.classList.toggle("hero-visible",es[0].isIntersecting);},{threshold:.12}).observe(hero);
+ }
+}catch(e){}})();
+</script>
 </body>
 </html>
