@@ -19516,49 +19516,113 @@ try{
     document.querySelectorAll(".code-banner").forEach(function(el){el.style.display="none";});
   }
 }catch(e){}
-/* Draft autosave + message preservation on occasion change */
-var DRAFT_KEY="acm-draft-v1", userEdited=false;
-function fields(){return{message:document.getElementById("message"),studio:document.getElementById("studioMessage"),recipient:document.getElementById("recipient"),sender:document.getElementById("sender")};}
-function saveDraft(){
-  try{var f=fields();localStorage.setItem(DRAFT_KEY,JSON.stringify({
-    message:f.message?f.message.value:"",recipient:f.recipient?f.recipient.value:"",
+/* Draft autosave + message preservation on occasion change.
+   Bug fixed 24/12/2026: the maker auto-generates a message at load
+   BEFORE this script runs, so the old restore guard (!field.value)
+   never restored a typed draft - reload always showed the generated
+   text again. A saved draft now wins over the auto-generated text,
+   every field (message, studio box, recipient, studio name, sender)
+   is restored and kept in sync, and typing in any of them saves
+   immediately. */
+var DRAFT_KEY="acm-draft-v1", userEdited=false, restoringDraft=false, pendingKeep=null;
+function fields(){return{message:document.getElementById("message"),studio:document.getElementById("studioMessage"),recipient:document.getElementById("recipient"),studioName:document.getElementById("studioName"),sender:document.getElementById("sender")};}
+function saveDraft(source){
+  if(restoringDraft)return;
+  try{var f=fields();
+    var msg="";
+    if(source&&source===f.studio)msg=f.studio.value;
+    else if(f.message)msg=f.message.value;
+    else if(f.studio)msg=f.studio.value;
+    if(pendingKeep&&msg!==pendingKeep)msg=pendingKeep;
+    var rec=(f.recipient&&f.recipient.value)?f.recipient.value:(f.studioName?f.studioName.value:"");
+    if(source&&source===f.studioName)rec=f.studioName.value;
+    localStorage.setItem(DRAFT_KEY,JSON.stringify({
+    message:msg,recipient:rec,
     sender:f.sender?f.sender.value:"",edited:userEdited,at:Date.now()}));}catch(e){}
+}
+function applyDraft(d){
+  var f=fields();
+  restoringDraft=true;
+  try{
+    if(f.recipient&&typeof d.recipient==="string")f.recipient.value=d.recipient;
+    if(f.studioName&&typeof d.recipient==="string")f.studioName.value=d.recipient;
+    if(f.sender&&typeof d.sender==="string")f.sender.value=d.sender;
+    if(typeof d.message==="string"&&d.message){
+      if(f.message)f.message.value=d.message;
+      if(f.studio)f.studio.value=d.message;
+      var cc=document.getElementById("charCount");if(cc)cc.textContent=d.message.length;
+      var sc=document.getElementById("studioCount");if(sc)sc.textContent=d.message.length;
+    }
+    userEdited=!!d.edited;
+    if(typeof state!=="undefined"){
+      if(typeof d.message==="string"&&d.message){state.message=d.message;if(d.edited)state.generated=false;}
+      if(typeof d.recipient==="string")state.recipient=d.recipient;
+      if(typeof d.sender==="string")state.sender=d.sender;
+    }
+  /* Let the maker/studio listeners sync preview + share links while
+     restoringDraft is still true, so our own dispatch neither marks
+     the text user-edited nor re-saves over the draft. */
+  try{
+    if(f.message&&d.message)f.message.dispatchEvent(new Event("input",{bubbles:true}));
+    if(f.recipient&&d.recipient)f.recipient.dispatchEvent(new Event("input",{bubbles:true}));
+    if(f.sender&&d.sender)f.sender.dispatchEvent(new Event("input",{bubbles:true}));
+  }finally{restoringDraft=false;}
+  }catch(e){restoringDraft=false;}
 }
 function restoreDraft(){
   try{
-    var d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"null");if(!d)return;
-    var f=fields();
-    if(f.message&&!f.message.value&&d.message){f.message.value=d.message;userEdited=!!d.edited;
-      f.message.dispatchEvent(new Event("input",{bubbles:true}));}
-    if(f.recipient&&!f.recipient.value&&d.recipient)f.recipient.value=d.recipient;
-    if(f.sender&&!f.sender.value&&d.sender)f.sender.value=d.sender;
-  }catch(e){}
+    var d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"null");if(!d)return false;
+    if(!d.message&&!d.recipient&&!d.sender)return false;
+    applyDraft(d);return true;
+  }catch(e){return false;}
 }
 try{
   var f0=fields();
   [f0.message,f0.studio].forEach(function(el){
-    if(el)el.addEventListener("input",function(){userEdited=true;saveDraft();});
+    if(el){el.addEventListener("input",function(){if(restoringDraft)return;userEdited=true;saveDraft(el);});
+           el.addEventListener("change",function(){if(restoringDraft)return;userEdited=true;saveDraft(el);});}
   });
-  [f0.recipient,f0.sender].forEach(function(el){if(el)el.addEventListener("input",saveDraft);});
+  [f0.recipient,f0.studioName,f0.sender].forEach(function(el){
+    if(el){el.addEventListener("input",function(){saveDraft(el);});
+           el.addEventListener("change",function(){saveDraft(el);});}
+  });
   restoreDraft();
+  /* Last-chance save so a typed edit is never lost on refresh/close,
+     even if an input event was missed (autofill, IME, paste). */
+  window.addEventListener("pagehide",function(){saveDraft();});
+  document.addEventListener("visibilitychange",function(){if(document.hidden)saveDraft();});
+  /* Clearing for the next card / clearing the studio box must clear
+     the draft too, or reload would resurrect the old words. */
+  ["acmAddAnother","studioClear"].forEach(function(id){
+    var b=document.getElementById(id);
+    if(b)b.addEventListener("click",function(){setTimeout(function(){userEdited=false;saveDraft();},0);});
+  });
   /* Capture occasion clicks before the maker rewrites the message. */
   document.addEventListener("click",function(ev){
     var btn=ev.target.closest&&ev.target.closest("[id^='occ-'],[data-occasion]");
     if(!btn||!userEdited)return;
-    var f=fields();var keep=f.message?f.message.value:"";
+    var f=fields();var keep=f.message?f.message.value:(f.studio?f.studio.value:"");
     if(!keep)return;
-    saveDraft();
-    setTimeout(function(){
-      var f2=fields();
-      if(f2.message&&f2.message.value!==keep){
-        f2.message.value=keep;
-        f2.message.dispatchEvent(new Event("input",{bubbles:true}));
-        var note=document.getElementById("acmDraftNote");
-        if(!note){note=document.createElement("p");note.id="acmDraftNote";note.className="acm-cart-note";
-          note.setAttribute("role","status");f2.message.parentNode.appendChild(note);}
-        note.textContent="Your written message was kept when you changed the occasion. Edit it any time, or tap \u201CWrite my message\u201D for a fresh one.";
-      }
-    },80);
+    pendingKeep=keep;saveDraft();
+    setTimeout(function(){if(pendingKeep===keep)pendingKeep=null;},500);
+    var generated=null;
+    [80,350].forEach(function(delay){
+      setTimeout(function(){
+        var f2=fields();
+        var cur=f2.message?f2.message.value:"";
+        if(delay===80)generated=cur;
+        /* Restore only if the box still holds the generated text
+           (not words the user typed after switching). */
+        if(f2.message&&cur!==keep&&(delay===80||cur===generated)){
+          applyDraft({message:keep,recipient:f2.recipient?f2.recipient.value:"",sender:f2.sender?f2.sender.value:"",edited:true});
+          saveDraft();
+          var note=document.getElementById("acmDraftNote");
+          if(!note){note=document.createElement("p");note.id="acmDraftNote";note.className="acm-cart-note";
+            note.setAttribute("role","status");f2.message.parentNode.appendChild(note);}
+          note.textContent="Your written message was kept when you changed the occasion. Edit it any time, or tap \u201CWrite my message\u201D for a fresh one.";
+        }
+      },delay);
+    });
   },true);
 }catch(e){}
 /* Cart: quantity instruction, order-email total sync, clear-after-payment */
