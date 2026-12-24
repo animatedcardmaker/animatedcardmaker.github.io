@@ -20846,5 +20846,32 @@ html body .phone-screen .bubble,html body .phone .bubble{background:#14532D!impo
 html body .phone-screen .bubble *,html body .phone .bubble *{color:#fff!important}
 html body .santa-peek,html body .santa-buddy,html body .santa-fly{display:none!important}
 html body .tile .selected-check,html body .design-tile .selected-check{position:static!important;display:block;margin:4px 0}
-</style></body>
+</style><style id="final-polish-24-12">
+/* Final polish 24/12: layout fit, button shape, performance */
+:root{--fpw:min(1440px,calc(100% - 32px))}
+.wrap,.container,.hero-inner,.hero .wrap,section>.wrap,section>.container,main>.wrap,.section-inner,.inner{width:var(--fpw)!important;max-width:1440px!important;margin-left:auto!important;margin-right:auto!important}
+body.subpage main,body.subpage article,.subpage .wrap,.legal .wrap{width:var(--fpw)!important;max-width:1440px!important;margin-left:auto!important;margin-right:auto!important}
+.hero{min-height:0!important;padding-bottom:28px!important}
+.hero .wrap,.hero-inner{padding-bottom:0!important}
+.store-grid,.pricing-grid,.tier-grid,.products-grid{align-items:stretch!important}
+.store-card,.product-card,.tier-card{height:100%!important;display:flex!important;flex-direction:column!important}
+.store-card>*:last-child,.product-card>*:last-child{margin-top:auto!important}
+footer .wrap,footer .container{width:var(--fpw)!important;max-width:1440px!important}
+footer nav,footer .legal,footer .footer-links,.footer-bottom{text-align:center!important;justify-content:center!important;align-items:center!important}
+button,.btn,a.btn,.chip,.occ-btn,.type-btn,[class*="pay-btn"],[class*="occasion"] button{height:auto!important;min-height:48px!important;max-height:none!important;aspect-ratio:auto!important;border-radius:14px!important;white-space:normal!important;line-height:1.3!important;padding:12px 18px!important;overflow:visible!important;text-overflow:clip!important}
+section{content-visibility:auto;contain-intrinsic-size:auto 600px}
+.snow,.sparkles,.garland,[class*="snow-layer"]{display:none!important}
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.fp-paused *,.fp-paused{animation-play-state:paused!important}
+@media(max-width:640px){:root{--fpw:calc(100% - 24px)}button,.btn{min-height:46px!important;padding:11px 14px!important}}
+</style><script id="final-polish-js-24-12">
+(function(){
+function dedupeFooter(){document.querySelectorAll('footer').forEach(function(f){var seen={};f.querySelectorAll('a').forEach(function(a){var k=(a.getAttribute('href')||'')+'|'+a.textContent.trim().toLowerCase();if(seen[k])a.remove();else seen[k]=1;});});}
+function syncTotals(){var t=document.getElementById('acmCartTotals');if(!t)return;var m=t.textContent.match(/Total to pay[^$]*\$([0-9]+\.[0-9]{2})/i)||t.textContent.match(/\$([0-9]+\.[0-9]{2})/);if(!m)return;var amt='$'+m[1];document.querySelectorAll('body *').forEach(function(el){if(el.children.length||el.closest('#acmCartTotals'))return;var s=el.textContent;if(/subtotal|cart total/i.test(s)&&/\$[0-9]/.test(s)){var n=s.replace(/\$[0-9]+\.[0-9]{2}/g,amt);if(n!==s)el.textContent=n;}});}
+document.addEventListener('click',function(e){var b=e.target.closest('#acmCartBtn,.acm-cart-badge,.cart-fab,[class*="cart-fab"]');if(!b)return;var c=document.getElementById('acmCart');if(!c)return;e.preventDefault();var d=c.closest('details');if(d)d.open=true;c.scrollIntoView({behavior:'smooth',block:'start'});c.style.outline='3px solid #d9ab2e';setTimeout(function(){c.style.outline='';},1600);},true);
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(en){en.target.classList.toggle('fp-paused',!en.isIntersecting);});},{rootMargin:'200px'}):null;
+function init(){dedupeFooter();syncTotals();if(io)document.querySelectorAll('section').forEach(function(s){io.observe(s);});var t=document.getElementById('acmCartTotals');if(t)new MutationObserver(function(){syncTotals();}).observe(t,{childList:true,subtree:true,characterData:true});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script></body>
 </html>
