@@ -1102,8 +1102,8 @@ section.block .lede{font-size:1rem;margin:0 0 10px;line-height:1.5}
 html[data-route="home"] .view-banner{display:none!important}
 html:not([data-route="home"]) #explore{display:none!important}
 html[data-route="wishes"] #popularRail,html[data-route="pricing"] #popularRail,html[data-route="store"] #popularRail,html[data-route="help"] #popularRail{display:none!important}
-.back-top{position:fixed;right:16px;z-index:69;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold-bright);background:var(--surface);color:var(--ink);font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.28);bottom:calc(178px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
-.back-top.on{opacity:1;visibility:visible}
+
+
 footer{padding:20px 0 14px}
 @media (min-width:700px){
   .trend-grid{grid-template-columns:repeat(2,1fr)}
@@ -1167,7 +1167,7 @@ footer{padding:20px 0 14px}
   .rail-tile{flex-basis:112px}
 }
 @media (prefers-reduced-motion:reduce){
-  .collage-tile,.rail-tile,.back-top{transition:none}
+
   .rail,.collage{scroll-behavior:auto}
 }
 </style>
@@ -1195,7 +1195,7 @@ section.block.band{padding:14px 14px 6px;margin-top:10px;border-radius:18px}
 .info-card p{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .ba-card{padding:14px}
 .showcase-vs,.how-when{margin-top:12px}
-.back-top{opacity:1;visibility:visible}
+
 .help-fab.help-away{opacity:1;visibility:visible;pointer-events:auto}
 .tpl-panel .tpl-body[hidden]{display:none}
 @media (max-width:860px){
@@ -1235,7 +1235,7 @@ section.block.band{padding:14px 14px 6px;margin-top:10px;border-radius:18px}
 .maker,.controls-col,.preview-col,.panel{min-width:0}
 .collage-tile{min-width:0}
 .collage-tile span{max-width:100%}
-.back-top[hidden]{display:none!important}
+
 .help-fab.help-away{display:none!important}
 @media (max-width:860px){
   .topbar .site-brand strong{font-size:.84rem;white-space:normal;line-height:1.08;overflow:visible}
@@ -1631,7 +1631,7 @@ body.sel-open{overflow:hidden}
 .teaser{transition:transform .2s ease,box-shadow .2s ease}
 .teaser:hover{transform:translateY(-5px) rotate(-.8deg) scale(1.03);box-shadow:0 14px 28px rgba(13,42,26,.22)}
 .help-chip:hover{transform:translateY(-3px) scale(1.05)}
-.back-top:hover{transform:translateY(-6px) scale(1.1)}
+
 
 /* ---- live 3D animated cards in the hero (phone + float cards) ---- */
 .wa-card-art{min-height:150px}
@@ -2266,6 +2266,65 @@ body.subpage footer{background:none;color:var(--ink-soft);margin-top:36px;paddin
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
 }
+</style>
+<style id="acm-colour-final-24-12">
+/* COLOUR FINAL 24/12/2026 — baki pale/dark-on-dark jagah band.
+   1 countdown, 2 phone mockup, 3 occasion description,
+   4 cart type description + placeholder, 5 pricing/route banner,
+   6 har dark-green selected/button surface par safed text. */
+/* 1) Hero countdown: solid gehra pine, safed/gold saaf text */
+.countdown-box{background:#0D3A20!important;border:2px solid #0D3A20!important;color:#FFFFFF!important}
+.countdown-box .cd-label{color:#FFD873!important}
+.countdown-box .cd-unit{background:#FFFFFF!important;border:1px solid #FFFFFF!important}
+.countdown-box .cd-unit b{color:#0D3A20!important}
+.countdown-box .cd-unit span{color:#24382B!important;font-weight:800!important}
+.countdown-box .cd-cta{background:#FFD873!important;color:#231A02!important}
+.countdown-box .cd-cta:hover{background:#FFFFFF!important;color:#0D3A20!important}
+/* 2) Hero phone mockup: grey/teal pale band, saaf safed */
+.wa-head{background:#1F2C34!important;color:#FFFFFF!important}
+.wa-head b{color:#FFFFFF!important}
+.wa-head span{color:#C9DCC6!important}
+.wa-body{background:#0B141A!important;color:#FFFFFF!important}
+.wa-bubble{background:#005C4B!important;color:#FFFFFF!important}
+.wa-msg,.wa-reply{color:#FFFFFF!important}
+.wa-reply{background:#1F2C34!important}
+.wa-time{color:#A7E8BD!important}
+.wa-card-art{color:#FFFFFF!important}
+.wa-card-art b,.wa-card-art i{color:#FFFFFF!important;text-shadow:0 2px 10px rgba(0,0,0,.65)}
+.wa-card-art .play{background:#FFFFFF!important;color:#0D3A20!important}
+/* 3+4) Selected occasion / cart type: description bhi safed */
+.occasion button[aria-pressed="true"],.acm-type[aria-pressed="true"],
+.fchip[aria-pressed="true"],.fchip.active,.chip.active,.filter-chip.active,
+button[aria-pressed="true"],button.active,button.selected{
+background:#0E4A27!important;color:#FFFFFF!important;border-color:#08331B!important}
+.occasion button[aria-pressed="true"] small,
+.acm-type[aria-pressed="true"] span,.acm-type[aria-pressed="true"] strong,
+.acm-type[aria-pressed="true"] small,
+.fchip[aria-pressed="true"] *,.fchip.active *,.chip.active *,
+button[aria-pressed="true"] *,button.active *,button.selected *{
+color:#FFFFFF!important}
+.occasion button[aria-pressed="false"] small{color:#24382B!important}
+.acm-type[aria-pressed="false"] span{color:#24382B!important}
+/* placeholder pale band */
+input::placeholder,textarea::placeholder{color:#43584A!important;opacity:1!important}
+/* 5) Pricing / route banner: heading, subtext, pills safed */
+.view-banner{background:#0D3A20!important;color:#FFFFFF!important}
+.view-banner h2,.view-banner p,.view-banner .vb-text,.view-banner .vb-text *{color:#FFFFFF!important}
+.view-banner .vb-chips a{background:#FFFFFF!important;color:#08331B!important;border:2px solid #FFFFFF!important}
+.view-banner .vb-chips a:hover{background:#FFD873!important;color:#231A02!important}
+/* 6) Har dark-green button/surface ke andar safed text pakka */
+.btn *,.btn-buy *,.btn-gold *,.btn-generate *,.btn-hero-main *,.cta *,.buy *,
+.btn-download *,.btn-wa *,.btn-copy *,.btn-video *,.btn-voice *,
+.acm-cart-badge *,#acmCartBtn *,.cart-fab *,
+.topbar .brand,.topbar nav a,.from-banner,.from-banner span,.from-banner b{
+color:#FFFFFF!important}
+.topbar .btn,.topbar a.btn,.topbar .cta,.topbar .master-cta{
+background:#FFFFFF!important;color:#08331B!important}
+.topbar .btn *,.topbar .master-cta *{color:#08331B!important}
+.from-banner a{background:#FFD873!important;color:#231A02!important}
+footer,footer p,footer li,footer span{color:#FFFFFF!important}
+footer a{color:#FFD873!important}
+button:disabled,button:disabled *{background:#D8DCD2!important;color:#3A4A3E!important}
 </style>
 </head>
   <body>
@@ -3505,7 +3564,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
       </section></details>
 <details class="clean-more"><summary>Card bundles and extra services</summary><section class="bundle-section" id="cardBundles" aria-labelledby="bundle-h">
           <h3 id="bundle-h" data-bundle-t="h">Your whole card list, done for you</h3>
-          <p class="bundle-intro" data-bundle-t="intro">Have a long list? Pay once and we will make every card for you — each person gets their own design, name and message, not the same card copied 10 or 15 times.</p>
+          <p class="bundle-intro" data-bundle-t="intro">Have a long list? Pay once and we will make every card for you — each person gets their own design, name and message, not the same card copied 10 or 15 times. 10-card bundle = 20 finished files, 15-card bundle = 30 finished files (PNG + video for every card).</p>
           <div class="bundle-grid">
             <article class="bundle-card">
               <div class="bundle-top">
@@ -3523,6 +3582,11 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
                 <li data-bundle-t="f2">Mix Christmas, New Year, birthday, thank-you and love cards in 10 languages</li>
                 <li data-bundle-t="f3">Optional photo, animated sender name and voice greeting</li>
                 <li data-bundle-t="f4">Clean PNG + WhatsApp-ready animated video for every card, with one small correction each</li>
+                <li>Every card in 2 formats: clean PNG picture (1200×1500) + animated video (1080×1920, WhatsApp-ready)</li>
+                <li>Your photo, animated sender name and voice greeting can be added to any card</li>
+                <li>One small correction per card included (name, date or wording fix)</li>
+                <li>Delivery by email as finished files — no app, no sign-up, no subscription</li>
+                <li>Refund: if we cannot deliver your set, ask through Gumroad/Ko-fi and the payment is refunded to the same method</li>
               </ul>
               <p class="bundle-delivery" data-bundle-t="d10">Finished set by email within 48 hours after payment confirmation and your complete list.</p>
               <a class="btn btn-buy bundle-pay" href="https://usamoneystories.gumroad.com" data-bundle-choice="10" data-bundle-t="pay10" rel="noopener">See it in our Gumroad store — $39.99</a>
@@ -3544,6 +3608,11 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
                 <li data-bundle-t="f2">Mix Christmas, New Year, birthday, thank-you and love cards in 10 languages</li>
                 <li data-bundle-t="f3">Optional photo, animated sender name and voice greeting</li>
                 <li data-bundle-t="f4">Clean PNG + WhatsApp-ready animated video for every card, with one small correction each</li>
+                <li>Every card in 2 formats: clean PNG picture (1200×1500) + animated video (1080×1920, WhatsApp-ready)</li>
+                <li>Your photo, animated sender name and voice greeting can be added to any card</li>
+                <li>One small correction per card included (name, date or wording fix)</li>
+                <li>Delivery by email as finished files — no app, no sign-up, no subscription</li>
+                <li>Refund: if we cannot deliver your set, ask through Gumroad/Ko-fi and the payment is refunded to the same method</li>
               </ul>
               <p class="bundle-delivery" data-bundle-t="d15">Finished set by email within 72 hours after payment confirmation and your complete list.</p>
               <a class="btn btn-buy btn-gold" href="https://usamoneystories.gumroad.com" data-bundle-choice="15" data-bundle-t="pay15" rel="noopener">See it in our Gumroad store — $49.99</a>
@@ -8980,19 +9049,25 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
       { id: "ivory", name: "Ivory & Gold", short: "Ivory", bg: ["#fffaf0", "#f7ead2", "#fffdf7"], panel: "rgba(169,123,18,.10)", primary: "#14532d", secondary: "#b02334", accent: "#a97b12", spark: "#a97b12", ink: "#2c2414", soft: "#5c4d2d", dark: true },
       { id: "plum", name: "Plum Aurora", short: "Plum", bg: ["#170a2e", "#2c1452", "#47206e"], panel: "rgba(240,205,107,.10)", primary: "#5b3a8e", secondary: "#2ec4b6", accent: "#f0cd6b", spark: "#ffffff", ink: "#f6efff", soft: "#d2c2f0", dark: false },
       { id: "teal", name: "Teal Winter", short: "Teal", bg: ["#04252a", "#073f46", "#0b5a61"], panel: "rgba(183,228,232,.10)", primary: "#0f766e", secondary: "#e0566b", accent: "#f4c95d", spark: "#dffbff", ink: "#ecfeff", soft: "#b7e4e8", dark: false },
-      { id: "charcoal", name: "Charcoal Rose", short: "Charcoal", bg: ["#151217", "#241c26", "#362633"], panel: "rgba(255,228,234,.09)", primary: "#4b3a4f", secondary: "#e0566b", accent: "#e8bc45", spark: "#ffe4ea", ink: "#fff1f4", soft: "#d8c2cc", dark: false }
+      { id: "charcoal", name: "Charcoal Rose", short: "Charcoal", bg: ["#151217", "#241c26", "#362633"], panel: "rgba(255,228,234,.09)", primary: "#4b3a4f", secondary: "#e0566b", accent: "#e8bc45", spark: "#ffe4ea", ink: "#fff1f4", soft: "#d8c2cc", dark: false },
+      { id: "emerald", name: "Emerald Glow", short: "Emerald", bg: ["#03251c", "#064e3b", "#0b7a5c"], panel: "rgba(209,250,229,.10)", primary: "#059669", secondary: "#f59e0b", accent: "#fde68a", spark: "#ecfdf5", ink: "#ecfdf5", soft: "#a7f3d0", dark: false },
+      { id: "sunset", name: "Sunset Coral", short: "Sunset", bg: ["#fff7ed", "#ffe4c7", "#fff1f2"], panel: "rgba(234,88,12,.10)", primary: "#ea580c", secondary: "#db2777", accent: "#b45309", spark: "#ea580c", ink: "#431407", soft: "#7c2d12", dark: true },
+      { id: "royal", name: "Royal Sapphire", short: "Royal", bg: ["#0b1026", "#172554", "#1e3a8a"], panel: "rgba(191,219,254,.10)", primary: "#2563eb", secondary: "#f43f5e", accent: "#facc15", spark: "#ffffff", ink: "#eff6ff", soft: "#bfdbfe", dark: false },
+      { id: "mint", name: "Mint Cream", short: "Mint", bg: ["#f0fdf9", "#ccfbf1", "#fffbeb"], panel: "rgba(13,148,136,.10)", primary: "#0d9488", secondary: "#e11d48", accent: "#a16207", spark: "#0d9488", ink: "#042f2e", soft: "#115e59", dark: true },
+      { id: "berry", name: "Berry Wine", short: "Berry", bg: ["#2a0a1e", "#500f36", "#831843"], panel: "rgba(251,207,232,.10)", primary: "#be185d", secondary: "#f59e0b", accent: "#fde68a", spark: "#fdf2f8", ink: "#fdf2f8", soft: "#fbcfe8", dark: false },
+      { id: "copper", name: "Copper Noir", short: "Copper", bg: ["#1c1210", "#3b2318", "#5c3a21"], panel: "rgba(254,215,170,.10)", primary: "#c2703d", secondary: "#2f855a", accent: "#f6c177", spark: "#fff7ed", ink: "#fff7ed", soft: "#fed7aa", dark: false }
     ];
     var GEN_LAYOUTS = ["classic", "arch", "medallion", "band", "corners"];
     var GEN_MOTIFS = {
-      christmas: ["tree", "wreath", "star", "gift", "ornament", "snowman", "candle", "bells", "stocking", "house"],
-      birthday: ["cake", "balloons", "gift", "star", "cupcake", "bunting", "partyhat", "candle", "confetti", "crown"],
-      newyear: ["fireworks", "champagne", "clock", "star", "skyline", "sparkler", "balloons", "moon", "numerals", "confetti"],
-      thanks: ["bouquet", "heart", "sun", "envelope", "wreath", "candle", "gift", "star", "coffee", "balloons"],
-      love: ["heart", "rose", "moon", "candle", "bouquet", "star", "envelope", "lantern", "gift", "wreath"]
+      christmas: ["tree", "wreath", "star", "gift", "ornament", "snowman", "candle", "bells", "stocking", "house", "lantern", "moon"],
+      birthday: ["cake", "balloons", "gift", "star", "cupcake", "bunting", "partyhat", "candle", "confetti", "crown", "sun", "envelope"],
+      newyear: ["fireworks", "champagne", "clock", "star", "skyline", "sparkler", "balloons", "moon", "numerals", "confetti", "lantern", "gift"],
+      thanks: ["bouquet", "heart", "sun", "envelope", "wreath", "candle", "gift", "star", "coffee", "balloons", "rose", "lantern"],
+      love: ["heart", "rose", "moon", "candle", "bouquet", "star", "envelope", "lantern", "gift", "wreath", "sun", "sparkler"]
     };
     var GEN_PALS_FOR = {
-      christmas: [0, 1, 2, 3], birthday: [3, 4, 2, 1], newyear: [1, 4, 2, 0],
-      thanks: [0, 3, 4, 2], love: [2, 3, 1]
+      christmas: [0, 1, 2, 3, 9, 11, 13], birthday: [3, 4, 2, 1, 10, 12, 9], newyear: [1, 4, 2, 0, 11, 13, 14],
+      thanks: [0, 3, 4, 2, 12, 10, 9], love: [2, 3, 1, 13, 10, 12]
     };
     /* Hand-excluded awkward combinations (motif@palette). */
     var GEN_SKIP = { "champagne@pine": 1, "clock@pine": 1, "snowman@cranberry": 1, "skyline@pine": 1, "coffee@midnight": 1, "sun@midnight": 1 };
@@ -9455,6 +9530,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
           var pal = pals[palI];
           if (GEN_SKIP[motif + "@" + GEN_PALETTES[pal].id]) continue;
           used[idx] = true; made++;
+          (window.__genCombos = window.__genCombos || {})[occ + "|" + motif + "|" + pal + "|" + layout + "|" + anim] = 1;
           var id = "g" + occ.slice(0, 2) + (made < 10 ? "00" : made < 100 ? "0" : "") + made;
           var d = {
             id: id, occasion: occ, gen: true, motif: motif, pal: pal, layout: layout, anim: anim,
@@ -9464,7 +9540,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
           DESIGNS.push(d);
           LOCKED_DESIGNS[id] = true;
           AUD[id] = audFor[motif] || (occ === "birthday" ? ["kids", "family", "friends"] : occ === "love" ? ["romantic"] : ["family", "friends"]);
-          PAINTERS[id] = genPainter({ occ: occ, motif: motif, pal: pal, layout: layout, anim: anim, seed: 1000 + made * 7 + occ.length * 131 });
+          PAINTERS[id] = genPainter({ occ: occ, motif: motif, pal: pal, layout: layout, anim: anim, seed: 31000 + made * 17 + occ.length * 733 });
         }
       });
     })();
@@ -9477,7 +9553,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
        Tagged "new" so the NEW chip and a search for "new" find them. */
     (function buildNewCollection() {
       var targets = { christmas: 80, birthday: 60, newyear: 50, thanks: 30, love: 30 };
-      var pals = [5, 6, 7, 8];
+      var pals = [9, 10, 11, 12, 13, 14, 5, 6, 7, 8];
       var audFor = {
         candle: ["romantic", "family"], rose: ["romantic"], heart: ["romantic"], lantern: ["romantic"],
         house: ["grandparents", "family"], wreath: ["grandparents", "family"], snowman: ["kids", "family"],
@@ -9492,10 +9568,12 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
         while (made < targets[occ] && step < total * 3) {
           var idx = (step * 53 + 17) % total; step++;
           if (used[idx]) continue;
-          used[idx] = true; made++;
+          used[idx] = true;
           var anim = idx % 2, layout = Math.floor(idx / 2) % 5;
           var pal = pals[Math.floor(idx / 10) % pals.length];
           var motif = motifs[Math.floor(idx / (10 * pals.length)) % motifs.length];
+          if (window.__genCombos && window.__genCombos[occ + "|" + motif + "|" + pal + "|" + layout + "|" + anim]) continue;
+          made++;
           var id = "n" + occ.slice(0, 2) + (made < 10 ? "00" : made < 100 ? "0" : "") + made;
           DESIGNS.push({
             id: id, occasion: occ, gen: true, isNew: true, motif: motif, pal: pal, layout: layout, anim: anim,
@@ -9504,8 +9582,24 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
           });
           LOCKED_DESIGNS[id] = true;
           AUD[id] = (audFor[motif] || (occ === "birthday" ? ["kids", "family", "friends"] : occ === "love" ? ["romantic"] : ["family", "friends"])).concat(["new"]);
-          PAINTERS[id] = genPainter({ occ: occ, motif: motif, pal: pal, layout: layout, anim: anim, seed: 7000 + made * 13 + occ.length * 271 });
+          PAINTERS[id] = genPainter({ occ: occ, motif: motif, pal: pal, layout: layout, anim: anim, seed: 47000 + made * 23 + occ.length * 911 });
         }
+      });
+    })();
+
+    /* Design value tiers (24/12/2026): designs are NOT all the same
+       value. Each premium design carries its own list value
+       ($2.99 / $4.99 / $7.99 special); the buyer still pays ONE
+       $4.99 Unlock for all 746 premium designs. Free = $0. */
+    (function assignValueTiers() {
+      DESIGNS.forEach(function (d) {
+        if (!LOCKED_DESIGNS[d.id]) { d.value = 0; d.tier = "Free"; return; }
+        var h = 0; for (var i = 0; i < d.id.length; i++) h = (h * 31 + d.id.charCodeAt(i)) % 997;
+        var r = h % 10;
+        if (!d.gen && (d.style === "3D" || r >= 8)) { d.value = 7.99; d.tier = "Special"; }
+        else if (r < 5) { d.value = 2.99; d.tier = "Premium"; }
+        else if (r < 8) { d.value = 4.99; d.tier = "Premium"; }
+        else { d.value = 7.99; d.tier = "Special"; }
       });
     })();
 
@@ -9947,12 +10041,12 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
           var audLbl = (audKey && designUi().audFor[audKey]) || "";
           var ptag = document.createElement("span");
           ptag.className = "prem-tag";
-          ptag.textContent = (d.style === "3D" ? "3D PREMIUM HD" : "PREMIUM HD") + (audLbl ? " · " + audLbl : "");
+          ptag.textContent = (d.style === "3D" ? "3D PREMIUM HD" : "PREMIUM HD") + (d.value ? " · $" + d.value.toFixed(2) + " value" : "") + (audLbl ? " · " + audLbl : "");
           label.appendChild(ptag);
         } else {
           var ftag = document.createElement("span");
           ftag.className = "prem-tag free-tag";
-          ftag.textContent = "FREE";
+          ftag.textContent = "FREE · $0";
           label.appendChild(ftag);
         }
         if (d.occasion !== state.occasion) {
@@ -17017,7 +17111,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
       sync();
     })();
     </script>
-    <button type="button" class="back-top" id="backTop" hidden aria-label="Back to top">↑</button>
+    
 <script>
 /* ===== v39 fill + compact layer: collage, popular rail, explore teasers,
    view banner, collapsibles, back-to-top. All strings in 10 languages. ===== */
@@ -17246,24 +17340,6 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
     copyBtn.textContent = T().copied;
     window.setTimeout(applyFill, 1600);
   });
-
-  /* ---- back to top ---- */
-  var backTop = $("backTop");
-  if (backTop) {
-    var ticking = false;
-    window.addEventListener("scroll", function () {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(function () {
-        backTop.hidden = window.scrollY <= 900;
-        backTop.classList.toggle("on", window.scrollY > 900);
-        ticking = false;
-      });
-    }, { passive: true });
-    backTop.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: reduceM ? "auto" : "smooth" });
-    });
-  }
 
   /* ---- desktop: secondary home sections pair up two-across ---- */
   (function () {
@@ -19154,11 +19230,13 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
     }catch(e){}
   }
   function save(){try{localStorage.setItem("acm-cart-v2",JSON.stringify(items));}catch(e){}}
-  try{
-    var savedType=localStorage.getItem("acm-cart-type-v1");
-    if(savedType&&TYPES[savedType])userType=savedType;
-  }catch(e){}
-  if(!userType&&items.length)userType=deriveTypeFromCart(items);
+  /* Select-confuse fix (24/12/2026): on load the selected design
+     decides the type/banner. A saved type or an old cart must not
+     make a free Classic Tree show PREMIUM $4.99. Cart items and
+     their totals are untouched; Custom is chosen only by tapping
+     the Custom type button in this visit. */
+  userType=null;
+  try{localStorage.removeItem("acm-cart-type-v1");}catch(e){}
   function money(n){return "$"+n.toFixed(2);}
   function cur(){
     if(typeof state==="undefined"||typeof DESIGNS==="undefined")return null;
@@ -19167,7 +19245,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
     if(!d)return null;
     var locked=typeof LOCKED_DESIGNS!=="undefined"&&!!LOCKED_DESIGNS[d.id];
     var name=(typeof DESIGN_NAMES!=="undefined"&&DESIGN_NAMES.en&&DESIGN_NAMES.en[d.id])||d.name||d.id;
-    return {id:d.id,name:name,occasion:state.occasion,occLabel:OCC[state.occasion]||state.occasion,locked:locked,style:d.style||""};
+    return {id:d.id,name:name,occasion:state.occasion,occLabel:OCC[state.occasion]||state.occasion,locked:locked,style:d.style||"",value:(typeof d.value==="number"?d.value:null),tier:d.tier||""};
   }
   function typeOf(c){return userType||(c.locked?"premium":"free");}
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
@@ -19180,7 +19258,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
     var alreadyUnlocked=(typeof window.isUnlocked==="function"&&window.isUnlocked());
     var premiumItems=items.filter(function(it){return it.type==="premium";}).length;
     var total=(premiumCards&&!alreadyUnlocked?4.99:0)+customCards*9.99;
-    var listTotal=(alreadyUnlocked?0:premiumItems*4.99)+customCards*9.99;
+    var listTotal=(alreadyUnlocked?0:premiumCards*4.99)+customCards*9.99;
     return {count:count,premiumCards:premiumCards,customCards:customCards,freeCards:freeCards,total:total,saved:listTotal-total};
   }
   var cart=el("div","acm-cart");cart.id="acmCart";
@@ -19309,7 +19387,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
       minus.addEventListener("click",function(){if(it.qty>1)it.qty--;save();render();});
       plus.addEventListener("click",function(){if(it.qty<20)it.qty++;save();render();});
       qty.appendChild(minus);qty.appendChild(qn);qty.appendChild(plus);side.appendChild(qty);
-      side.appendChild(el("strong","acm-item-price",it.type==="custom"?money(9.99*it.qty):it.type==="premium"?"in Unlock":"$0"));
+      side.appendChild(el("strong","acm-item-price",it.type==="custom"?money(9.99*it.qty):it.type==="premium"?((typeof window.isUnlocked==="function"&&window.isUnlocked())?"$0 \u00b7 unlocked":"$0 extra \u00b7 in Unlock"):"$0"));
       var edit=el("button","ghost-btn","✏️ Edit");edit.type="button";
       edit.addEventListener("click",function(){loadItem(it);});
       side.appendChild(edit);
@@ -19328,7 +19406,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
     var tt=totals();
     badge.textContent="🛒 Cart ("+tt.count+") · "+money(tt.total);
     badge.style.display=tt.count?"":"none";
-    if(!items.length){box.innerHTML="";return;}
+    if(!items.length){box.innerHTML="";syncStaticCheckout(tt);return;}
     var lines=[];
     if(tt.freeCards)lines.push("Free cards × "+tt.freeCards+" — $0");
     if(tt.premiumCards)lines.push((typeof window.isUnlocked==="function"&&window.isUnlocked())?"Premium HD Unlock — Already unlocked on this device — $0.00":"Premium HD Unlock × 1 (covers "+tt.premiumCards+" premium card"+(tt.premiumCards>1?"s":"")+" + all 750 designs) — $4.99");
@@ -19337,7 +19415,8 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
     var ul=el("ul","acm-totals");
     lines.forEach(function(l){ul.appendChild(el("li","",l));});
     box.appendChild(ul);
-    box.appendChild(el("p","acm-subtotal","Subtotal: "+money(tt.total)+(tt.saved>0?"  ·  You save "+money(tt.saved)+" — Premium Unlock is paid once, not per card.":"")));
+    box.appendChild(el("p","acm-subtotal","Subtotal: "+money(tt.total)+(tt.saved>0?"  \u00b7  Premium Unlock is paid once, not per card (not "+money(4.99*tt.premiumCards)+" for "+tt.premiumCards+" cards).":"")));
+    box.appendChild(el("p","acm-grand-total","Total to pay: "+money(tt.total)));
     /* checkout summary + order form carry the whole cart */
     var co=document.getElementById("checkout");
     if(co){
@@ -19352,6 +19431,29 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
     if(bd)bd.value=items.map(function(it,i){
       return (i+1)+". "+(it.recipient||"(recipient)")+" — "+(OCC[it.occasion]||it.occasion)+" — "+it.name+" ("+it.id+") — "+TYPES[it.type].label+" × "+it.qty+" — Message: "+(it.message||"(none)")+(it.sender?" — From: "+it.sender:"");
     }).join("\n");
+    syncStaticCheckout(tt);
+  }
+  function syncStaticCheckout(tt){
+    var co=document.getElementById("checkout");if(!co)return;
+    var unlocked=(typeof window.isUnlocked==="function"&&window.isUnlocked());
+    var has=items.length>0;
+    co.querySelectorAll(".checkout-btns a").forEach(function(a){
+      var href=a.getAttribute("href")||"";
+      var isPrem=href.indexOf("/l/bbnegg")>-1||href.indexOf("290547f082")>-1;
+      var isCustom=href.indexOf("/l/lrbjx")>-1;
+      if(!has){a.style.display="";return;}
+      if(isPrem)a.style.display=(tt.premiumCards&&!unlocked)?"":"none";
+      if(isCustom){a.style.display=tt.customCards?"":"none";
+        if(tt.customCards)a.textContent="Make it for me \u2014 Gumroad $9.99 \u00d7 "+tt.customCards+" = "+money(9.99*tt.customCards);}
+    });
+    var note=document.getElementById("acmCheckoutState");
+    if(!note){note=el("p","acm-checkout-state");note.id="acmCheckoutState";
+      var btns=co.querySelector(".checkout-btns");if(btns&&btns.parentNode)btns.parentNode.insertBefore(note,btns.nextSibling);}
+    if(!has){note.textContent="";note.style.display="none";return;}
+    note.style.display="";
+    if(tt.freeCards&&!tt.premiumCards&&!tt.customCards)note.textContent="Your cart is free \u2014 Total to pay: $0.00. No payment button needed; download your free card above.";
+    else if(unlocked&&tt.premiumCards&&!tt.customCards)note.textContent="Already unlocked on this device \u2713 \u2014 Total to pay: $0.00. No second $4.99 payment.";
+    else note.textContent="Cart total to pay: "+money(tt.total)+(tt.premiumCards&&tt.customCards&&!unlocked?" (Premium Unlock $4.99 once + Custom "+money(9.99*tt.customCards)+", two checkouts)":"")+(unlocked&&tt.premiumCards?" (Premium already unlocked \u2014 $0.00)":"")+".";
   }
   function renderPay(){
     var pay=document.getElementById("acmCartPay");if(!pay)return;pay.innerHTML="";
@@ -19366,7 +19468,8 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
     }else if(tt.premiumCards)LINKS.premium.forEach(function(pair){
       var a=el("a","btn btn-buy btn-gold",pair[0]);a.href=pair[1];a.rel="noopener";pay.appendChild(a);});
     if(tt.customCards)LINKS.custom.forEach(function(pair){
-      var a=el("a","btn btn-buy btn-gold",pair[0]+(tt.customCards>1?" × "+tt.customCards+" = "+money(9.99*tt.customCards):""));a.href=pair[1];a.rel="noopener";pay.appendChild(a);});
+      var a=el("a","btn btn-buy btn-gold",pair[0]+" \u00d7 "+tt.customCards+" = "+money(9.99*tt.customCards));a.href=pair[1];a.rel="noopener";pay.appendChild(a);});
+    if(tt.premiumCards&&tt.customCards&&!(typeof window.isUnlocked==="function"&&window.isUnlocked()))pay.appendChild(el("span","acm-pay-note","Two checkouts: Premium Unlock "+money(4.99)+" once + Custom "+money(9.99*tt.customCards)+" = Total "+money(tt.total)+"."));
     pay.appendChild(el("span","acm-pay-note","Pay once per product above. Gumroad key unlocks instantly here; Custom cards come by email within 24 hours. Your cart (designs, people, messages) is saved on this device and goes in your order email."));
   }
   function syncOrderProduct(t){
@@ -19443,7 +19546,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
   });
   mount();render();
   setInterval(watch,700);
-  window.__acmCart={render:render,add:addToCart,items:function(){return items;},totals:totals,current:cur};
+  window.__acmCart={render:render,add:addToCart,items:function(){return items;},totals:totals,current:cur,editing:function(){return editingId;}};
 })();
 </script>
 
@@ -19678,7 +19781,7 @@ function cartTotals(items){
     if(it.type==="custom")custom+=q;else if(it.type==="premium")premium+=q;else free+=q;});
   var unlocked=(typeof window.isUnlocked==="function"&&window.isUnlocked());
   var total=(premium&&!unlocked?4.99:0)+custom*9.99;
-  return{free:free,premium:premium,custom:custom,count:count,total:total};
+  return{free:free,premium:premium,custom:custom,count:count,total:total,unlocked:unlocked};
 }
 function money(n){return "$"+n.toFixed(2);}
 function syncCartHelp(){
@@ -19690,8 +19793,8 @@ function syncCartHelp(){
     if(!note){note=document.createElement("div");note.id="acmCartHelpNote";note.className="acm-cart-note";pay.appendChild(note);}
     var lines=["Cart total: <strong>"+money(tt.total)+"</strong>."];
     if(tt.custom>1)lines.push("Custom cards: on the Gumroad checkout page, set the quantity to <strong>"+tt.custom+"</strong> so it matches "+money(tt.custom*9.99)+" for "+tt.custom+" custom cards. Check the quantity and total on Gumroad before you pay.");
-    if(tt.custom&&tt.premium)lines.push("This cart has two products, so checkout is in two steps: pay the $4.99 Unlock once, then pay for the custom card(s). Keep both order IDs for your order email.");
-    if(tt.premium)lines.push("Premium Unlock is paid once ($4.99) for all premium cards in this cart, not per card.");
+    if(tt.custom&&tt.premium&&!tt.unlocked)lines.push("This cart has two products, so checkout is in two steps: pay the $4.99 Unlock once, then pay for the custom card(s). Keep both order IDs for your order email.");
+    if(tt.premium)lines.push(tt.unlocked?"Premium is already unlocked on this device \u2014 $0.00, no second $4.99 payment.":"Premium Unlock is paid once ($4.99) for all premium cards in this cart, not per card.");
     lines.push("After payment succeeds, send the order email below (it carries this cart total), then clear the cart with the button under it. Do not clear the cart before payment succeeds.");
     note.innerHTML=lines.join("<br>");
     /* Order email amount sync: bundleDetails carries the cart total line */
@@ -19699,7 +19802,7 @@ function syncCartHelp(){
     if(bd&&bd.value&&bd.value.indexOf("Cart total:")<0){
       bd.value=bd.value+"\nCart total: "+money(tt.total)
         +(tt.custom?" (Custom "+tt.custom+" x $9.99 = "+money(tt.custom*9.99)+")":"")
-        +(tt.premium?" (Premium Unlock $4.99 once)":"");
+        +(tt.premium?(tt.unlocked?" (Premium already unlocked - $0.00)":" (Premium Unlock $4.99 once)"):"");
     }
     /* Clear-after-payment button (manual, with confirm; never auto) */
     if(!document.getElementById("acmClearCart")){
@@ -20114,5 +20217,616 @@ footer .wrap,footer.master-footer-visible>p,footer .acm-legal-links{max-width:14
   details.clean-filters,details.clean-more{padding:6px 16px!important}
 }
 </style>
+
+<style id="acm-colour-fix-24-12">
+/* COLOUR FIX 24/12/2026 — Sandeep: page ka colour pata hi nahi
+   chal raha. Ek saaf palette, har text gehra, pale text band.
+   Paper bg / pine gehra / cranberry accent / gold sirf chhota
+   accent (gold text cream par band, gold bg par gehra text). */
+:root{
+  --paper:#FAF7F0!important; --bg:#FAF7F0!important; --surface:#FFFFFF!important;
+  --ink:#14231A!important; --ink-soft:#2E4236!important; --line:#AFC0AA!important;
+  --pine:#0E4A27!important; --pine-deep:#08331B!important;
+  --cranberry:#9E1830!important; --cranberry-deep:#7E1226!important;
+  --gold:#6E4E05!important; --gold-bright:#7A5606!important; --gold-soft:#F7EBC8!important;
+}
+html,body{background:#FAF7F0!important;color:#14231A!important}
+body p,body li,body td,body th,body label,body small,body .small{color:#24382B!important}
+body h1,body h2,body h3,body h4,body h5,body h6{color:#08331B!important}
+body a{color:#0B5C2E!important;text-decoration-thickness:1.5px;text-underline-offset:2px}
+body a:hover{color:#9E1830!important}
+::placeholder{color:#43584A!important;opacity:1!important}
+input,select,textarea{background:#FFFFFF!important;color:#14231A!important;border:2px solid #6B7D6E!important}
+input:focus,select:focus,textarea:focus{outline:3px solid #9E1830!important;outline-offset:1px;border-color:#08331B!important}
+/* hero: halka bg par gehra text, eyebrow cranberry */
+.hero{background:linear-gradient(180deg,#FFFDF7,#F3ECD9)!important;color:#14231A!important}
+.hero h1{color:#08331B!important}
+.hero h1 .gold,.hero .gold{-webkit-text-fill-color:#9E1830!important;color:#9E1830!important;background:none!important}
+.hero p,.hero .hero-trust,.hero-sub{color:#24382B!important}
+.eyebrow,.kicker,[class*="eyebrow"],[class*="kicker"]{color:#9E1830!important;font-weight:800!important;letter-spacing:.08em}
+.hero-stat{background:#FFFFFF!important;border:2px solid #AFC0AA!important;color:#14231A!important}
+.hero-stat b{color:#9E1830!important}
+/* buttons: dabane wale saaf dikhe */
+button,.btn,a.btn{color:#14231A!important}
+.btn,.btn-primary,.btn-hero-main,.btn-gold,.cta,a.btn-primary{background:#0E4A27!important;color:#FFFFFF!important;border:2px solid #08331B!important;font-weight:800!important;box-shadow:0 3px 0 #08331B!important}
+.btn:hover,.btn-primary:hover,.btn-hero-main:hover,.btn-gold:hover{background:#08331B!important;color:#FFFFFF!important}
+.btn-secondary,.btn-outline{background:#FFFFFF!important;color:#08331B!important;border:2px solid #0E4A27!important}
+button[aria-pressed="true"],button.active,button.selected,.chip.active,.filter-chip.active,.occasion-btn.active{background:#0E4A27!important;color:#FFFFFF!important;border-color:#08331B!important}
+button:disabled,.buy:disabled{background:#D8DCD2!important;color:#3A4A3E!important;border:2px solid #8A978A!important;box-shadow:none!important;cursor:not-allowed!important}
+/* badges/chips: gold text cream par band */
+.badge,.chip,.tag,[class*="badge"]{background:#FFF0C2!important;color:#5C4303!important;border:1.5px solid #8A6508!important;font-weight:800!important}
+.hero .badge{background:#FFFFFF!important;color:#08331B!important;border:2px solid #0E4A27!important}
+.free,.free-tag,.free-badge{background:#0E4A27!important;color:#FFFFFF!important}
+.premium,.premium-badge{background:#9E1830!important;color:#FFFFFF!important}
+/* price: cranberry, bada, saaf */
+.price,.amount,.tier-price,[class*="price-amount"]{color:#9E1830!important;font-weight:900!important}
+.price small,.price .small{color:#2E4236!important}
+/* cards/panels/tiles */
+.card,.panel,.price-card,.tier-card,.store-card,.tpl-card,.acm-item{background:#FFFFFF!important;color:#14231A!important;border:1.5px solid #B9C6B4!important}
+.design-btn .dname,.collage-tile span,.pf-tile span,.rail-tile b,.tpl-card b,.tpl-card small{color:#14231A!important;background:#FFFFFF!important}
+.design-btn{border:2px solid #B9C6B4!important;background:#FFFFFF!important}
+.design-btn[aria-pressed="true"]{border-color:#9E1830!important;box-shadow:0 0 0 3px #9E1830!important}
+/* maker/cart */
+label,.field-label,.step-label{color:#08331B!important;font-weight:700}
+.acm-cart,.cart-panel,.checkout-panel,.cart-summary{background:#FFFFFF!important;color:#14231A!important;border:2px solid #0E4A27!important}
+.acm-cart p,.acm-cart li,.acm-cart span,.acm-cart div{color:#14231A!important}
+.cart-total,.acm-total,.subtotal{color:#9E1830!important;font-weight:900!important}
+/* header/topbar: gehra pine, safed text, gold CTA par gehra text */
+.topbar,header.topbar,body.subpage .topbar{background:linear-gradient(130deg,#08331B,#0E4A27 60%,#14532D)!important;color:#FFFFFF!important}
+.topbar a,.topbar span,.topbar div,.topbar nav a{color:#FFFFFF!important}
+.topbar .btn,.topbar a.btn,.topbar .cta{background:#F0CD6B!important;color:#231A02!important;border-color:#231A02!important;box-shadow:none!important}
+.topbar select{background:#FFFFFF!important;color:#14231A!important}
+/* ticker: gehra bg, safed text */
+.wish-ticker{background:#08331B!important;color:#FFFFFF!important}
+.wish-ticker *{color:#FFFFFF!important}
+/* floating Cart/Help alag saaf */
+#acmCartBtn,.cart-fab,[class*="cart-fab"]{background:#9E1830!important;color:#FFFFFF!important;border:2px solid #7E1226!important;font-weight:900!important}
+#acmHelpBtn,.help-fab,[class*="help-fab"]{background:#FFFFFF!important;color:#08331B!important;border:2px solid #0E4A27!important;font-weight:900!important}
+/* footer: gehra pine, safed text, gold link sirf gehre par */
+footer,footer.master-footer-visible,body.subpage footer{background:#08331B!important;color:#FFFFFF!important}
+footer p,footer li,footer span,footer div,footer small,footer .small{color:#FFFFFF!important;background:transparent!important}
+footer h2,footer h3,footer strong,footer .store-name,footer .footer-heading{color:#FFFFFF!important}
+footer a,footer .footer-links a,footer .acm-legal-links a,footer p a{color:#FFD873!important;font-weight:700}
+/* category/legal/subpage: wahi paper palette, navy band */
+body.subpage main,main{background:transparent!important;color:#14231A!important}
+body.subpage header,body>header{background:linear-gradient(130deg,#08331B,#0E4A27)!important;color:#FFFFFF!important}
+body.subpage header a,body>header a{color:#FFFFFF!important;font-weight:700}
+@media (prefers-color-scheme:dark){
+  html,body{background:#FAF7F0!important;color:#14231A!important}
+  body p,body li{color:#24382B!important}
+  body h1,body h2,body h3,body h4{color:#08331B!important}
+  footer p,footer li,footer span,footer div{color:#FFFFFF!important}
+  .topbar a,.topbar span{color:#FFFFFF!important}
+}
+</style>
+
+<style id="acm-container-footer-button-24-12">
+/* CONTAINER + FOOTER + BUTTON + MOBILE/iOS FIX 24/12/2026
+   Sandeep: container fix, footer fix, button design/animation,
+   web/iOS/mobile sahi khule. Ek final layer, purana salamat. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+html,body{overflow-x:clip;max-width:100%}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+body{min-width:0;margin:0}
+img,video,canvas,svg,iframe{max-width:100%}
+img,video{height:auto}
+.wrap,main.wrap,footer .wrap{width:min(1440px,100%)!important;margin-left:auto!important;margin-right:auto!important}
+main,section,article,aside,header,footer{max-width:100%}
+.hero-grid,.maker,.designs,.store-grid,.tier-grid,.footer-grid,.occasion{min-width:0}
+.hero-grid>*,.maker>*,.designs>*,.store-grid>*,.tier-grid>*,.footer-grid>*{min-width:0}
+p,li,h1,h2,h3,h4,a,span,div{overflow-wrap:break-word}
+/* sticky header: mobile par kata nahi, safe-area ke saath */
+.topbar{position:sticky;top:0;z-index:90;padding-top:env(safe-area-inset-top,0px)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar nav{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+@media(max-width:760px){
+  .topbar nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%}
+  .topbar nav::-webkit-scrollbar{display:none}
+  .topbar nav a{white-space:nowrap}
+}
+/* FOOTER: visible, dark, last, mobile stack, floating button
+   footer ka text na dhake isliye neeche jagah */
+footer{width:100%!important;margin-top:44px!important;
+  padding:52px 0 calc(110px + env(safe-area-inset-bottom,0px))!important;
+  background:#08331B!important;color:#FFFFFF!important}
+footer .wrap{padding-left:clamp(16px,3vw,40px)!important;padding-right:clamp(16px,3vw,40px)!important}
+.footer-grid{display:grid!important;gap:28px!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))!important;align-items:start}
+.footer-links{display:flex;flex-direction:column;gap:2px}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:#FFD873!important}
+footer p a,footer li a{display:inline;min-height:0}
+.footer-bottom{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;
+  margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.22)}
+footer .acm-legal-links{display:flex!important;flex-wrap:wrap;gap:4px 24px;
+  width:min(1440px,100%);margin:18px auto 0;
+  padding:14px clamp(16px,3vw,40px) 0;border-top:1px solid rgba(255,255,255,.22)}
+@media(max-width:640px){
+  footer{padding-top:40px!important}
+  .footer-grid{grid-template-columns:1fr!important;gap:22px!important}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+/* BUTTON: ek professional style, barabar size, animation me
+   size nahi hilta (shadow/filter/1px lift only) */
+button,.btn,a.btn,.btn-buy,.btn-generate,.ghost-btn,.fchip,summary{
+  font:inherit;font-weight:800;line-height:1.25;text-align:center;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn,a.btn,.btn-buy,.btn-generate,.cta,.buy{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:52px;padding:13px 26px;border-radius:999px;max-width:100%;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease,background-color .18s ease}
+.ghost-btn,.fchip,.occasion button,.acm-type,.link-chip,summary{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:10px 18px;border-radius:999px;max-width:100%;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease,background-color .18s ease}
+@media(hover:hover) and (pointer:fine){
+  .btn:hover,a.btn:hover,.btn-buy:hover,.btn-generate:hover,.ghost-btn:hover,.fchip:hover{
+    transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 8px 20px rgba(13,58,32,.22)}
+  #acmAddCart:hover{transform:none}
+}
+.btn:active,a.btn:active,.btn-buy:active,.ghost-btn:active,.fchip:active{
+  transform:translateY(0);filter:brightness(.97)}
+#acmAddCart:active{transform:none}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,
+input:focus-visible,textarea:focus-visible{outline:3px solid #9E1830;outline-offset:2px}
+button:disabled,.buy:disabled,a[aria-disabled="true"]{
+  background:#D8DCD2!important;color:#3A4A3E!important;border:2px solid #8A978A!important;
+  box-shadow:none!important;cursor:not-allowed!important;transform:none!important;filter:none!important}
+/* floating Cart/Help: overlap 0, safe-area, chhoti screen fit */
+#acmCartBtn,.acm-cart-badge,.cart-fab{position:fixed!important;z-index:96!important;
+  right:calc(16px + env(safe-area-inset-right,0px))!important;
+  bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;
+  min-height:56px;max-width:calc(100vw - 32px)}
+#acmHelpBtn,.help-fab{position:fixed!important;z-index:95!important;
+  right:calc(16px + env(safe-area-inset-right,0px))!important;
+  bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;
+  min-height:52px;max-width:calc(100vw - 32px)}
+.help-panel{right:calc(16px + env(safe-area-inset-right,0px))!important;
+  bottom:calc(150px + env(safe-area-inset-bottom,0px))!important;
+  max-width:calc(100vw - 32px)!important}
+/* MOBILE/iOS: input font 16px = focus zoom band, tap 44px+ */
+input,select,textarea{font-size:16px!important;max-width:100%}
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select{min-height:48px}
+textarea{min-height:96px}
+.topbar select{min-height:44px;font-size:16px!important}
+@media(max-width:640px){
+  .btn,a.btn,.btn-buy,.btn-generate{min-height:52px;padding:13px 20px}
+  .hero .btn,.hero a.btn{width:100%}
+  .panel,.checkout-panel,.order-panel,#acmCart{padding:18px!important}
+  h1{font-size:clamp(34px,9vw,44px)}
+}
+/* animation halka hi rahe, reduced-motion par sab band */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .acm-reveal{opacity:1!important;transform:none!important}
+}
+</style>
+<script id="acm-container-footer-button-js-24-12">
+(function(){
+"use strict";
+try{
+  /* Duplicate footer band: store-crosslinks footer (128 page par
+     alag patla footer tha) asal footer me mila do, phir asal
+     footer body ke sabse aakhir me — visible, dark, last. */
+  var footers=Array.prototype.slice.call(document.querySelectorAll("footer"));
+  var main=null;
+  footers.forEach(function(f){if(!main&&(f.querySelector(".footer-grid")||f.classList.contains("master-footer-visible")))main=f;});
+  if(!main&&footers.length)main=footers[footers.length-1];
+  if(main){
+    footers.forEach(function(f){
+      if(f===main)return;
+      var box=document.createElement("div");box.className="footer-crosslinks";
+      while(f.firstChild)box.appendChild(f.firstChild);
+      main.appendChild(box);f.remove();
+    });
+    main.removeAttribute("style");
+    document.body.appendChild(main);
+    if(!main.querySelector(".acm-legal-links")){
+      var legal=document.createElement("nav");legal.className="acm-legal-links";
+      legal.setAttribute("aria-label","Legal");
+      legal.innerHTML='<a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refund/">Refund policy</a>';
+      main.appendChild(legal);
+    }
+  }
+  /* Reveal safety: koi section chhupa na reh jaye */
+  setTimeout(function(){
+    document.querySelectorAll(".acm-reveal:not(.acm-in)").forEach(function(el){el.classList.add("acm-in");});
+  },2600);
+}catch(e){}
+})();
+</script>
+<style id="cart-pricing-fix-24-12">
+.acm-grand-total{font-size:1.45rem;font-weight:900;color:#9E1830;margin:8px 0 0;line-height:1.2}
+.acm-totals li{margin:4px 0;overflow-wrap:anywhere}
+.acm-cart-pay a,.acm-cart-pay button{flex:1 1 230px;text-align:center;min-height:52px}
+.acm-item-price{white-space:nowrap;font-weight:900;color:#9E1830}
+.acm-checkout-state{margin:10px 0 0;padding:12px;border:2px solid #1e7d46;border-radius:12px;background:rgba(30,125,70,.08);font-weight:800;font-size:1.05rem}
+.acm-cart-badge{max-width:calc(100vw - 28px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){.acm-cart-pay a,.acm-cart-pay button{flex-basis:100%}.acm-grand-total{font-size:1.3rem}.acm-item-side{justify-items:start}.acm-totals{padding-left:18px}}
+</style>
+<style id="select-price-delivery-24-12">
+.acm-sel-price{margin:0 0 12px;padding:12px 14px;border:2px solid #1e7d46;border-radius:12px;background:#eef7ee;color:#14231A;font-weight:800;font-size:1.02rem;line-height:1.45}
+.acm-sel-price small{display:block;font-weight:600;color:#24382B;margin-top:2px}
+.acm-delivery-steps{margin:14px 0 0;padding:14px 16px;border:2px solid #14532d;border-radius:14px;background:#fff;color:#14231A}
+.acm-delivery-steps h4{margin:0 0 8px;font-size:1.05rem;color:#0D3A20}
+.acm-delivery-steps ol{margin:0;padding-left:22px;line-height:1.65}
+.acm-delivery-steps .btn{margin-top:10px;min-height:48px}
+.acm-cart-delivery{flex-basis:100%;margin:10px 0 0;padding:11px 13px;border:1.5px solid #14532d;border-radius:12px;background:#eef7ee;color:#14231A;font-weight:700;line-height:1.5}
+.acm-delivered{margin:12px 0;padding:14px 16px;border:2px solid #1e7d46;border-radius:14px;background:#eef7ee;color:#14231A;font-weight:800;line-height:1.5}
+.acm-delivered .btn{margin:8px 8px 0 0;min-height:48px}
+@media(max-width:640px){.acm-delivery-steps .btn,.acm-delivered .btn{width:100%;text-align:center}}
+</style>
+<script id="select-price-delivery-js-24-12">
+/* Select-price sync + delivery clarity (24/12/2026).
+   Bug: once a card type was chosen (or a cart existed), selecting a
+   different design kept the old type/price on screen - a free design
+   still showed Premium $4.99 and a premium design could still show
+   Free. Now every design pick (grid, search result, mini tile,
+   template) and every occasion change re-matches the type to the
+   design: Free design = Free $0, Premium design = Premium HD $4.99
+   once. Custom stays Custom ($9.99 per card) because that is a
+   service choice, not a design price. The selected-price line always
+   names the design, badge and price together, and explains that one
+   $4.99 Unlock covers all 750 premium designs - that is why every
+   premium design shows the same $4.99, it is not a stuck price. */
+(function(){
+"use strict";
+var userChoseType=false;
+var PICKS=".design-btn,.pf-tile,.rail-tile,.collage-tile,.tpl-card,.trend-card,.sample-card,.float-card,.wish-live-card";
+function cur(){try{return window.__acmCart&&window.__acmCart.current?window.__acmCart.current():null;}catch(e){return null;}}
+function pressedType(){var b=document.querySelector('.acm-type[aria-pressed="true"]');return b?b.getAttribute("data-acm-type"):null;}
+function priceText(c,t){
+  if(t==="custom")return {main:"✓ Selected: "+c.name+" · Custom — $9.99 per card",
+    sub:"We make this 1 finished card for you and email it within 24 hours after payment."};
+  if(c.locked)return {main:"✓ Selected: "+c.name+" · PREMIUM HD"+(c.value?" · $"+c.value.toFixed(2)+" value":"")+" — $4.99 once for all",
+    sub:"Designs have different values ($2.99, $4.99 and $7.99 special), but you pay only one $4.99 Unlock for all 746 premium designs — never per design. Preview is free; pay only for the clean download."};
+  return {main:"✓ Selected: "+c.name+" · FREE — $0",
+    sub:"This is one of the 4 free designs. Download the picture free, no payment needed."};
+}
+function ensurePriceLine(){
+  var cart=document.getElementById("acmCart");if(!cart)return null;
+  var line=document.getElementById("acmSelPrice");
+  if(!line){
+    line=document.createElement("p");line.id="acmSelPrice";line.className="acm-sel-price";
+    line.setAttribute("role","status");line.setAttribute("aria-live","polite");
+    var row=cart.querySelector(".acm-cart-row");
+    if(row&&row.nextSibling)cart.insertBefore(line,row.nextSibling);
+    else cart.appendChild(line);
+  }
+  return line;
+}
+function updatePriceLine(){
+  var c=cur();if(!c)return;
+  var t=pressedType()||(c.locked?"premium":"free");
+  var p=priceText(c,t);
+  var line=ensurePriceLine();
+  if(line)line.innerHTML="";
+  if(line){
+    line.appendChild(document.createTextNode(p.main));
+    var sm=document.createElement("small");sm.textContent=p.sub;line.appendChild(sm);
+  }
+  var bar=document.getElementById("selConfirm");
+  if(bar)bar.textContent=p.main+". "+p.sub;
+  updatePreviewBuy(t);
+}
+function syncTypeToDesign(){
+  var c=cur();if(!c)return;
+  /* Editing a cart item keeps that item's type; every other design
+     pick re-matches: free design = Free $0 always, premium design =
+     Premium HD. Custom applies only when the user taps the Custom
+     type button themselves - it never sticks across design picks. */
+  var editing=false;
+  try{editing=!!(window.__acmCart&&window.__acmCart.editing&&window.__acmCart.editing());}catch(e){}
+  if(!editing){
+    var want=c.locked?"premium":"free";
+    if(pressedType()!==want){
+      var btn=document.querySelector('.acm-type[data-acm-type="'+want+'"]');
+      if(btn)btn.click();
+    }
+  }
+  updatePriceLine();
+}
+function updatePreviewBuy(t){
+  /* Preview column buy button must match the chosen type: Custom
+     selected = Custom $9.99 button, never a confusing Unlock $4.99. */
+  var a=document.querySelector('#unlockPanel a[href="#checkout"],#unlockPanel a[data-acm-preview-buy="1"]');
+  if(!a)return;
+  if(!a.getAttribute("data-acm-orig-text")){
+    a.setAttribute("data-acm-orig-text",a.textContent);
+    a.setAttribute("data-acm-orig-href",a.getAttribute("href")||"#checkout");
+    a.setAttribute("data-acm-preview-buy","1");
+  }
+  if(t==="custom"){
+    a.textContent="Custom made for you — Gumroad $9.99";
+    a.setAttribute("href","https://usamoneystories.gumroad.com/l/lrbjx");
+  }else{
+    a.textContent=a.getAttribute("data-acm-orig-text");
+    a.setAttribute("href",a.getAttribute("data-acm-orig-href"));
+  }
+}
+document.addEventListener("click",function(e){
+  if(!e.target||!e.target.closest)return;
+  if(e.target.closest(PICKS)||e.target.closest(".occasion button")){
+    setTimeout(syncTypeToDesign,60);
+    setTimeout(syncTypeToDesign,280);
+  }else if(e.target.closest(".acm-type")){
+    if(e.isTrusted)userChoseType=true;
+    setTimeout(updatePriceLine,40);
+  }
+},true);
+/* Price line follows any design/type change, however it happened. */
+var lastKey="",lastDesignId="";
+setInterval(function(){
+  var c=cur();if(!c)return;
+  var key=c.id+"|"+c.occasion+"|"+(pressedType()||"");
+  if(key!==lastKey){
+    var designChanged=lastDesignId&&c.id!==lastDesignId;
+    lastKey=key;lastDesignId=c.id;
+    if(designChanged)syncTypeToDesign();else updatePriceLine();
+  }
+},600);
+/* Delivery steps right beside the payment buttons, so the buyer sees
+   exactly where the card arrives before paying. */
+function openKeyBox(){
+  var panel=document.getElementById("unlockPanel");
+  if(panel){panel.open=true;panel.scrollIntoView({behavior:"smooth",block:"center"});}
+  var input=document.getElementById("licenseKey");
+  if(input)setTimeout(function(){input.focus({preventScroll:true});},450);
+}
+try{
+  var co=document.getElementById("checkout");
+  if(co&&!document.getElementById("acmDeliverySteps")){
+    var box=document.createElement("div");
+    box.id="acmDeliverySteps";box.className="acm-delivery-steps";
+    box.innerHTML="<h4>After payment — where your card is delivered</h4>"
+      +"<ol>"
+      +"<li><strong>Pay</strong> with the Gumroad or Ko-fi button above (secure checkout on their site).</li>"
+      +"<li><strong>Gumroad:</strong> your unique license key is shown instantly on the receipt / in your Gumroad library. <strong>Ko-fi:</strong> your unique code is sent to your email after we check the order. <strong>Custom $9.99:</strong> the finished card itself is emailed to you within 24 hours.</li>"
+      +"<li><strong>Come back to this page</strong> and paste your key in the unlock box — it activates once, on this device.</li>"
+      +"<li><strong>Download here:</strong> your clean card picture and animated video download right on this page, no store line, again and again on this device.</li>"
+      +"</ol>";
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="btn btn-buy btn-gold";
+    btn.textContent="I paid — enter my key here";
+    btn.addEventListener("click",openKeyBox);
+    box.appendChild(btn);
+    var btns=co.querySelector(".checkout-btns");
+    if(btns&&btns.parentNode)btns.parentNode.insertBefore(box,btns.nextSibling);
+    else co.appendChild(box);
+  }
+  var pay=document.getElementById("acmCartPay");
+  if(pay&&!document.getElementById("acmCartDelivery")){
+    var note=document.createElement("p");
+    note.id="acmCartDelivery";note.className="acm-cart-delivery";
+    note.textContent="Delivery: Gumroad key arrives instantly — paste it on this page and download your clean card here. Ko-fi code comes by email. Custom cards are emailed within 24 hours.";
+    pay.parentNode.insertBefore(note,pay.nextSibling);
+  }
+  var summary=document.querySelector("#unlockPanel summary");
+  if(summary)summary.textContent="Paid already? Paste your key here — your card downloads on this page";
+}catch(e){}
+/* After a real key verifies, show the delivery right here. This only
+   reacts to the existing verified-unlock state; it never unlocks
+   anything by itself. */
+var deliveredShown=false;
+setInterval(function(){
+  try{
+    if(deliveredShown)return;
+    var unlocked=(typeof state!=="undefined"&&state.unlocked)||
+      (typeof window.isUnlocked==="function"&&window.isUnlocked());
+    if(!unlocked)return;
+    deliveredShown=true;
+    var panel=document.getElementById("unlockPanel");
+    if(!panel||document.getElementById("acmDelivered"))return;
+    var box=document.createElement("div");
+    box.id="acmDelivered";box.className="acm-delivered";
+    box.appendChild(document.createTextNode("Unlocked ✓ — your card is delivered right here on this page. Download the clean picture or animated video now, as many times as you like on this device."));
+    var b1=document.createElement("button");b1.type="button";b1.className="btn btn-buy btn-gold";
+    b1.textContent="Download clean card picture";
+    b1.addEventListener("click",function(){var b=document.getElementById("downloadBtn");if(b){b.scrollIntoView({behavior:"smooth",block:"center"});b.click();}});
+    var b2=document.createElement("button");b2.type="button";b2.className="btn btn-buy";
+    b2.textContent="Download animated video";
+    b2.addEventListener("click",function(){var b=document.getElementById("videoBtn");if(b){b.scrollIntoView({behavior:"smooth",block:"center"});b.click();}});
+    box.appendChild(document.createElement("br"));box.appendChild(b1);box.appendChild(b2);
+    panel.parentNode.insertBefore(box,panel.nextSibling);
+  }catch(e){}
+},800);
+setTimeout(function(){if(!userChoseType)syncTypeToDesign();},500);
+setTimeout(function(){if(!userChoseType)syncTypeToDesign();},1400);
+window.__acmSelectPrice={sync:syncTypeToDesign,update:updatePriceLine,priceText:priceText};
+})();
+</script>
+
+<style id="acm-floating-button-fix-24-12">
+/* FLOATING + BUTTON FIX 24/12/2026 (live audit galti)
+   1) Floating sirf Cart + Help. Back-to-top circle band,
+      footer me Back to top link hi rahega.
+   2) Footer neeche 190px jagah: floating footer text na dhake.
+   3) Hero ready-wishes strip ke right me jagah + strip dikhne
+      par Help chhup jata hai (JS), strip ka text na dhake.
+   4) Button sirf 2 style: PRIMARY pine bhara, SECONDARY
+      safed outline. Gold/green/white teen variant band. */
+
+footer{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}
+.wish-ticker{padding-right:196px!important;box-sizing:border-box}
+@media(max-width:640px){.wish-ticker{padding-right:150px!important}}
+.help-fab.help-away,#acmHelpBtn.help-away{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.help-fab,#acmHelpBtn{transition:opacity .2s ease,visibility .2s ease,transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.acm-cart-badge,#acmCartBtn,.cart-fab{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+/* PRIMARY: ek hi bhara pine style har main button par */
+.btn,a.btn,.btn-buy,.btn-gold,.btn-generate,.btn-hero-main,.cta,.buy,
+.home-more-btn,.see-more-btn,.how-video-btn,.btn-download,.btn-wa,
+.acm-cart-badge,#acmCartBtn,.cart-fab{
+  background:#0E4A27!important;color:#FFFFFF!important;
+  border:2px solid #0E4A27!important;border-radius:999px!important;
+  box-shadow:0 6px 16px rgba(13,58,32,.25)!important;text-decoration:none!important}
+.btn *,.btn-buy *,.btn-gold *{color:#FFFFFF!important}
+/* SECONDARY: ek hi safed outline style */
+.ghost-btn,.btn-hero-ghost,.live-btn-ghost,.use-msg-btn,.fchip,
+.help-fab,#acmHelpBtn,.help-fab[class]{
+  background:#FFFFFF!important;color:#0E4A27!important;
+  border:2px solid #0E4A27!important;border-radius:999px!important;
+  box-shadow:0 4px 12px rgba(13,58,32,.14)!important;text-decoration:none!important}
+.ghost-btn *,.use-msg-btn *{color:#0E4A27!important}
+/* header (gehra bg) par CTA secondary safed, gold band */
+.topbar .btn,.topbar a.btn,.topbar .cta,.topbar .master-cta{
+  background:#FFFFFF!important;color:#08331B!important;border:2px solid #FFFFFF!important;box-shadow:none!important}
+.topbar .btn *,.topbar .master-cta *{color:#08331B!important}
+/* selected chip/type/occasion = primary bhara, state saaf */
+.fchip[aria-pressed="true"],.fchip.on,.fchip.active,.fchip.selected,
+.occasion button[aria-pressed="true"],.acm-type[aria-pressed="true"]{
+  background:#0E4A27!important;color:#FFFFFF!important;border-color:#0E4A27!important}
+/* hover saaf dikhe */
+@media(hover:hover) and (pointer:fine){
+  .btn:hover,a.btn:hover,.btn-buy:hover,.btn-gold:hover,.btn-generate:hover,
+  .btn-hero-main:hover,.cta:hover,.buy:hover,.home-more-btn:hover,
+  .see-more-btn:hover,.acm-cart-badge:hover,#acmCartBtn:hover{
+    background:#08331B!important;border-color:#08331B!important;
+    transform:translateY(-1px);box-shadow:0 10px 22px rgba(13,58,32,.32)!important}
+  .ghost-btn:hover,.btn-hero-ghost:hover,.use-msg-btn:hover,.fchip:hover,
+  .help-fab:hover,#acmHelpBtn:hover{
+    background:#E6F2E6!important;color:#08331B!important;
+    transform:translateY(-1px);box-shadow:0 8px 18px rgba(13,58,32,.22)!important}
+  .topbar .btn:hover,.topbar .master-cta:hover{background:#E6F2E6!important;border-color:#E6F2E6!important}
+  #acmAddCart:hover{transform:none}
+}
+.btn:active,.btn-buy:active,.ghost-btn:active,.fchip:active{transform:translateY(0)}
+#acmAddCart:active{transform:none}
+button:disabled,.buy:disabled,a[aria-disabled="true"]{
+  background:#D8DCD2!important;color:#3A4A3E!important;
+  border:2px solid #8A978A!important;box-shadow:none!important;cursor:not-allowed!important}
+footer .acm-back-top-link{color:#FFD873!important;font-weight:800;min-height:44px;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion: reduce){
+  .btn,.ghost-btn,.help-fab,.acm-cart-badge{transition:none!important}
+}
+</style>
+<script id="acm-floating-button-fix-js-24-12">
+(function(){
+"use strict";
+try{
+  /* Back-to-top circle hata diya, footer link hi hai */
+  var footer=document.querySelector("footer");
+  if(footer&&!footer.querySelector(".acm-back-top-link")){
+    var host=footer.querySelector(".acm-legal-links")||footer.querySelector(".footer-bottom")||footer;
+    var a=document.createElement("a");
+    a.className="acm-back-top-link";a.href="#top";a.textContent="Back to top ↑";
+    a.addEventListener("click",function(ev){
+      ev.preventDefault();
+      var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+    });
+    host.appendChild(a);
+  }
+  /* Hero ready-wishes strip dikhe to Help chhupao (har width),
+     strip ka right hissa na dhake. Strip jaye to Help wapas. */
+  var ticker=document.querySelector(".wish-ticker");
+  var help=document.querySelector(".help-fab,#acmHelpBtn");
+  if(ticker&&help&&"IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        help.classList.toggle("help-away",en.isIntersecting);
+      });
+    },{threshold:0.15}).observe(ticker);
+  }
+}catch(e){}
+})();
+</script>
+<style id="acm-button-text-fix-24-12">
+/* BUTTON TEXT + BUNDLE HEADING FIX 24/12/2026 (live audit 3 galti)
+   1) Back-to-top circle element/CSS/JS hata diya, footer link hi hai.
+   2) Dark-green primary button par rest par hi safed text.
+   3) Bundle heading/text dark-green background par safed. */
+.btn,a.btn,.btn-buy,.btn-gold,.btn-generate,.btn-hero-main,.cta,.buy,
+.home-more-btn,.see-more-btn,.how-video-btn,.btn-download,.btn-wa,
+.btn-copy,.btn-video,.btn-voice,.sel-use,
+button[aria-pressed="true"],.acm-type[aria-pressed="true"],
+.occasion button[aria-pressed="true"],.fchip.active,.chip.active,
+.filter-chip.active,.occasion-btn.active,button.active,button.selected{
+background:#0E4A27!important;color:#FFFFFF!important;border-color:#08331B!important}
+.btn *,a.btn *,.btn-buy *,.btn-gold *,.btn-generate *,.btn-hero-main *,
+.cta *,.buy *,button[aria-pressed="true"] *{color:#FFFFFF!important}
+.btn:hover,a.btn:hover,.btn-buy:hover,.btn-gold:hover,.btn-generate:hover,
+.btn-hero-main:hover,.cta:hover,.buy:hover,.home-more-btn:hover,
+.see-more-btn:hover,.how-video-btn:hover,.btn-download:hover,
+button[aria-pressed="true"]:hover{
+background:#08331B!important;color:#FFFFFF!important;border-color:#08331B!important}
+.btn:hover *,a.btn:hover *,.btn-buy:hover *{color:#FFFFFF!important}
+/* Secondary safed button gehra text hi rakhe, topbar safed button bhi */
+.ghost-btn,.btn-hero-ghost,.use-msg-btn,.fchip:not(.active),
+.topbar .btn,.topbar a.btn,.topbar .cta,.topbar .master-cta{
+background:#FFFFFF!important;color:#08331B!important}
+.ghost-btn *,.use-msg-btn *,.topbar .btn *,.topbar .master-cta *{color:#08331B!important}
+button:disabled,.btn:disabled,.buy:disabled{
+background:#D8DCD2!important;color:#3A4A3E!important}
+/* Bundle dark section: heading + text safed, card ke andar gehra */
+.bundle-section{background-color:#0D2C1A!important;color:#FFFFFF!important}
+.bundle-section>h3,.bundle-section #bundle-h,.bundle-section>h2{
+color:#FFFFFF!important}
+.bundle-section>.bundle-intro,.bundle-section>.bundle-note,
+.bundle-section .bundle-how h4{color:#F0CD6B!important}
+.bundle-section>.bundle-intro,.bundle-section>.bundle-note,
+.bundle-section .bundle-how li{color:#EAF4EA!important}
+.bundle-section .bundle-card,.bundle-section .bundle-card p,
+.bundle-section .bundle-card li,.bundle-section .bundle-card h3,
+.bundle-section .bundle-card h4,.bundle-section .bundle-card span{
+color:#15231A!important}
+.bundle-section .bundle-card .btn,.bundle-section .bundle-card a.btn,
+.bundle-section .bundle-card .btn *{color:#FFFFFF!important}
+</style>
+
+<style>
+/* tile-value-fix 24/12/2026: value har tile par saaf, badge overlap band, floating Santa band */
+.design-btn{position:relative!important;overflow:visible!important}
+.design-btn .dname{overflow:visible!important;white-space:normal!important}
+.design-btn .prem-tag{display:block!important;width:fit-content;max-width:100%;margin:5px auto 0!important;padding:3px 8px!important;border-radius:999px;background:#9E1830!important;color:#FFFFFF!important;font-size:.68rem!important;line-height:1.3!important;white-space:normal!important;overflow:visible!important}
+.design-btn .prem-tag.free-tag{background:#0E4A27!important;color:#FFFFFF!important}
+.design-btn .tile-value{position:absolute;top:8px;right:8px;z-index:3;background:#FFFFFF;color:#9E1830;border:2px solid #9E1830;border-radius:999px;padding:2px 8px;font:800 .72rem system-ui,sans-serif;line-height:1.3;pointer-events:none}
+.design-btn .tile-value.free{color:#0E4A27;border-color:#0E4A27}
+.design-btn[aria-pressed="true"]::after{content:none!important;display:none!important}
+.design-btn .selected-badge{display:block;width:fit-content;margin:6px auto 0;background:#1e7d46;color:#FFFFFF;border-radius:999px;padding:3px 10px;font:700 .68rem system-ui,sans-serif;letter-spacing:.04em}
+.santa-peek,.santa-buddy{display:none!important;visibility:hidden!important;pointer-events:none!important}
+</style>
+<script>
+(function(){
+  function valueFor(btn){
+    var tag=btn.querySelector(".prem-tag");
+    var txt=tag?tag.textContent:"";
+    if(btn.querySelector(".free-tag"))return 0;
+    var m=txt.match(/\$(2\.99|4\.99|7\.99)/);
+    if(m)return parseFloat(m[1]);
+    var id=btn.getAttribute("data-design-id")||"";
+    var h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))%997;
+    var r=h%10;
+    if(txt.indexOf("3D")>-1||r>=8)return 7.99;
+    return r<5?2.99:4.99;
+  }
+  function decorate(){
+    document.querySelectorAll(".design-btn").forEach(function(btn){
+      var v=valueFor(btn);
+      var badge=btn.querySelector(".tile-value");
+      if(!badge){badge=document.createElement("span");badge.className="tile-value";btn.appendChild(badge);}
+      badge.textContent=v===0?"FREE $0":"$"+v.toFixed(2)+" value";
+      badge.classList.toggle("free",v===0);
+      var tag=btn.querySelector(".prem-tag");
+      if(tag&&v>0&&tag.textContent.indexOf("$")<0)tag.textContent=tag.textContent+" \u00b7 $"+v.toFixed(2)+" value";
+      var sel=btn.querySelector(".selected-badge");
+      if(btn.getAttribute("aria-pressed")==="true"){
+        if(!sel){sel=document.createElement("span");sel.className="selected-badge";sel.textContent="\u2713 SELECTED";
+          var dn=btn.querySelector(".dname");if(dn)btn.insertBefore(sel,dn);else btn.appendChild(sel);}
+      }else if(sel){sel.remove();}
+    });
+    var bar=document.getElementById("selConfirm");
+    var pressed=document.querySelector('.design-btn[aria-pressed="true"]');
+    if(bar&&pressed&&bar.textContent&&bar.textContent.indexOf("value")<0&&bar.textContent.indexOf("FREE")<0){
+      var v=valueFor(pressed);
+      if(v>0)bar.textContent=bar.textContent+" \u00b7 $"+v.toFixed(2)+" value \u00b7 $4.99 once for all premium designs.";
+    }
+  }
+  decorate();
+  var grid=document.getElementById("designs");
+  if(grid&&"MutationObserver" in window)new MutationObserver(function(){decorate();}).observe(grid,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-pressed"]});
+  setInterval(decorate,900);
+})();
+</script>
 </body>
 </html>
