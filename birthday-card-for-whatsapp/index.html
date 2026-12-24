@@ -507,4 +507,100 @@ try{
 }catch(e){}
 })();
 </script>
+
+<style id="acm-floating-button-fix-24-12">
+/* FLOATING + BUTTON FIX 24/12/2026 (live audit galti)
+   1) Floating sirf Cart + Help. Back-to-top circle band,
+      footer me Back to top link hi rahega.
+   2) Footer neeche 190px jagah: floating footer text na dhake.
+   3) Hero ready-wishes strip ke right me jagah + strip dikhne
+      par Help chhup jata hai (JS), strip ka text na dhake.
+   4) Button sirf 2 style: PRIMARY pine bhara, SECONDARY
+      safed outline. Gold/green/white teen variant band. */
+.back-top,#backTop{display:none!important;visibility:hidden!important;pointer-events:none!important}
+footer{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}
+.wish-ticker{padding-right:196px!important;box-sizing:border-box}
+@media(max-width:640px){.wish-ticker{padding-right:150px!important}}
+.help-fab.help-away,#acmHelpBtn.help-away{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.help-fab,#acmHelpBtn{transition:opacity .2s ease,visibility .2s ease,transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.acm-cart-badge,#acmCartBtn,.cart-fab{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+/* PRIMARY: ek hi bhara pine style har main button par */
+.btn,a.btn,.btn-buy,.btn-gold,.btn-generate,.btn-hero-main,.cta,.buy,
+.home-more-btn,.see-more-btn,.how-video-btn,.btn-download,.btn-wa,
+.acm-cart-badge,#acmCartBtn,.cart-fab{
+  background:#0E4A27!important;color:#FFFFFF!important;
+  border:2px solid #0E4A27!important;border-radius:999px!important;
+  box-shadow:0 6px 16px rgba(13,58,32,.25)!important;text-decoration:none!important}
+.btn *,.btn-buy *,.btn-gold *{color:#FFFFFF!important}
+/* SECONDARY: ek hi safed outline style */
+.ghost-btn,.btn-hero-ghost,.live-btn-ghost,.use-msg-btn,.fchip,
+.help-fab,#acmHelpBtn,.help-fab[class]{
+  background:#FFFFFF!important;color:#0E4A27!important;
+  border:2px solid #0E4A27!important;border-radius:999px!important;
+  box-shadow:0 4px 12px rgba(13,58,32,.14)!important;text-decoration:none!important}
+.ghost-btn *,.use-msg-btn *{color:#0E4A27!important}
+/* header (gehra bg) par CTA secondary safed, gold band */
+.topbar .btn,.topbar a.btn,.topbar .cta,.topbar .master-cta{
+  background:#FFFFFF!important;color:#08331B!important;border:2px solid #FFFFFF!important;box-shadow:none!important}
+.topbar .btn *,.topbar .master-cta *{color:#08331B!important}
+/* selected chip/type/occasion = primary bhara, state saaf */
+.fchip[aria-pressed="true"],.fchip.on,.fchip.active,.fchip.selected,
+.occasion button[aria-pressed="true"],.acm-type[aria-pressed="true"]{
+  background:#0E4A27!important;color:#FFFFFF!important;border-color:#0E4A27!important}
+/* hover saaf dikhe */
+@media(hover:hover) and (pointer:fine){
+  .btn:hover,a.btn:hover,.btn-buy:hover,.btn-gold:hover,.btn-generate:hover,
+  .btn-hero-main:hover,.cta:hover,.buy:hover,.home-more-btn:hover,
+  .see-more-btn:hover,.acm-cart-badge:hover,#acmCartBtn:hover{
+    background:#08331B!important;border-color:#08331B!important;
+    transform:translateY(-1px);box-shadow:0 10px 22px rgba(13,58,32,.32)!important}
+  .ghost-btn:hover,.btn-hero-ghost:hover,.use-msg-btn:hover,.fchip:hover,
+  .help-fab:hover,#acmHelpBtn:hover{
+    background:#E6F2E6!important;color:#08331B!important;
+    transform:translateY(-1px);box-shadow:0 8px 18px rgba(13,58,32,.22)!important}
+  .topbar .btn:hover,.topbar .master-cta:hover{background:#E6F2E6!important;border-color:#E6F2E6!important}
+  #acmAddCart:hover{transform:none}
+}
+.btn:active,.btn-buy:active,.ghost-btn:active,.fchip:active{transform:translateY(0)}
+#acmAddCart:active{transform:none}
+button:disabled,.buy:disabled,a[aria-disabled="true"]{
+  background:#D8DCD2!important;color:#3A4A3E!important;
+  border:2px solid #8A978A!important;box-shadow:none!important;cursor:not-allowed!important}
+footer .acm-back-top-link{color:#FFD873!important;font-weight:800;min-height:44px;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion: reduce){
+  .btn,.ghost-btn,.help-fab,.acm-cart-badge{transition:none!important}
+}
+</style>
+<script id="acm-floating-button-fix-js-24-12">
+(function(){
+"use strict";
+try{
+  /* Back-to-top circle hatao, footer link hi rakho */
+  document.querySelectorAll(".back-top,#backTop").forEach(function(el){el.remove();});
+  var footer=document.querySelector("footer");
+  if(footer&&!footer.querySelector(".acm-back-top-link")){
+    var host=footer.querySelector(".acm-legal-links")||footer.querySelector(".footer-bottom")||footer;
+    var a=document.createElement("a");
+    a.className="acm-back-top-link";a.href="#top";a.textContent="Back to top ↑";
+    a.addEventListener("click",function(ev){
+      ev.preventDefault();
+      var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+    });
+    host.appendChild(a);
+  }
+  /* Hero ready-wishes strip dikhe to Help chhupao (har width),
+     strip ka right hissa na dhake. Strip jaye to Help wapas. */
+  var ticker=document.querySelector(".wish-ticker");
+  var help=document.querySelector(".help-fab,#acmHelpBtn");
+  if(ticker&&help&&"IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        help.classList.toggle("help-away",en.isIntersecting);
+      });
+    },{threshold:0.15}).observe(ticker);
+  }
+}catch(e){}
+})();
+</script>
 </body></html>

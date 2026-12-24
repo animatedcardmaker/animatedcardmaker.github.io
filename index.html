@@ -3505,7 +3505,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
       </section></details>
 <details class="clean-more"><summary>Card bundles and extra services</summary><section class="bundle-section" id="cardBundles" aria-labelledby="bundle-h">
           <h3 id="bundle-h" data-bundle-t="h">Your whole card list, done for you</h3>
-          <p class="bundle-intro" data-bundle-t="intro">Have a long list? Pay once and we will make every card for you — each person gets their own design, name and message, not the same card copied 10 or 15 times.</p>
+          <p class="bundle-intro" data-bundle-t="intro">Have a long list? Pay once and we will make every card for you — each person gets their own design, name and message, not the same card copied 10 or 15 times. 10-card bundle = 20 finished files, 15-card bundle = 30 finished files (PNG + video for every card).</p>
           <div class="bundle-grid">
             <article class="bundle-card">
               <div class="bundle-top">
@@ -3523,6 +3523,11 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
                 <li data-bundle-t="f2">Mix Christmas, New Year, birthday, thank-you and love cards in 10 languages</li>
                 <li data-bundle-t="f3">Optional photo, animated sender name and voice greeting</li>
                 <li data-bundle-t="f4">Clean PNG + WhatsApp-ready animated video for every card, with one small correction each</li>
+                <li>Every card in 2 formats: clean PNG picture (1200×1500) + animated video (1080×1920, WhatsApp-ready)</li>
+                <li>Your photo, animated sender name and voice greeting can be added to any card</li>
+                <li>One small correction per card included (name, date or wording fix)</li>
+                <li>Delivery by email as finished files — no app, no sign-up, no subscription</li>
+                <li>Refund: if we cannot deliver your set, ask through Gumroad/Ko-fi and the payment is refunded to the same method</li>
               </ul>
               <p class="bundle-delivery" data-bundle-t="d10">Finished set by email within 48 hours after payment confirmation and your complete list.</p>
               <a class="btn btn-buy bundle-pay" href="https://usamoneystories.gumroad.com" data-bundle-choice="10" data-bundle-t="pay10" rel="noopener">See it in our Gumroad store — $39.99</a>
@@ -3544,6 +3549,11 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
                 <li data-bundle-t="f2">Mix Christmas, New Year, birthday, thank-you and love cards in 10 languages</li>
                 <li data-bundle-t="f3">Optional photo, animated sender name and voice greeting</li>
                 <li data-bundle-t="f4">Clean PNG + WhatsApp-ready animated video for every card, with one small correction each</li>
+                <li>Every card in 2 formats: clean PNG picture (1200×1500) + animated video (1080×1920, WhatsApp-ready)</li>
+                <li>Your photo, animated sender name and voice greeting can be added to any card</li>
+                <li>One small correction per card included (name, date or wording fix)</li>
+                <li>Delivery by email as finished files — no app, no sign-up, no subscription</li>
+                <li>Refund: if we cannot deliver your set, ask through Gumroad/Ko-fi and the payment is refunded to the same method</li>
               </ul>
               <p class="bundle-delivery" data-bundle-t="d15">Finished set by email within 72 hours after payment confirmation and your complete list.</p>
               <a class="btn btn-buy btn-gold" href="https://usamoneystories.gumroad.com" data-bundle-choice="15" data-bundle-t="pay15" rel="noopener">See it in our Gumroad store — $49.99</a>
@@ -8980,19 +8990,25 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
       { id: "ivory", name: "Ivory & Gold", short: "Ivory", bg: ["#fffaf0", "#f7ead2", "#fffdf7"], panel: "rgba(169,123,18,.10)", primary: "#14532d", secondary: "#b02334", accent: "#a97b12", spark: "#a97b12", ink: "#2c2414", soft: "#5c4d2d", dark: true },
       { id: "plum", name: "Plum Aurora", short: "Plum", bg: ["#170a2e", "#2c1452", "#47206e"], panel: "rgba(240,205,107,.10)", primary: "#5b3a8e", secondary: "#2ec4b6", accent: "#f0cd6b", spark: "#ffffff", ink: "#f6efff", soft: "#d2c2f0", dark: false },
       { id: "teal", name: "Teal Winter", short: "Teal", bg: ["#04252a", "#073f46", "#0b5a61"], panel: "rgba(183,228,232,.10)", primary: "#0f766e", secondary: "#e0566b", accent: "#f4c95d", spark: "#dffbff", ink: "#ecfeff", soft: "#b7e4e8", dark: false },
-      { id: "charcoal", name: "Charcoal Rose", short: "Charcoal", bg: ["#151217", "#241c26", "#362633"], panel: "rgba(255,228,234,.09)", primary: "#4b3a4f", secondary: "#e0566b", accent: "#e8bc45", spark: "#ffe4ea", ink: "#fff1f4", soft: "#d8c2cc", dark: false }
+      { id: "charcoal", name: "Charcoal Rose", short: "Charcoal", bg: ["#151217", "#241c26", "#362633"], panel: "rgba(255,228,234,.09)", primary: "#4b3a4f", secondary: "#e0566b", accent: "#e8bc45", spark: "#ffe4ea", ink: "#fff1f4", soft: "#d8c2cc", dark: false },
+      { id: "emerald", name: "Emerald Glow", short: "Emerald", bg: ["#03251c", "#064e3b", "#0b7a5c"], panel: "rgba(209,250,229,.10)", primary: "#059669", secondary: "#f59e0b", accent: "#fde68a", spark: "#ecfdf5", ink: "#ecfdf5", soft: "#a7f3d0", dark: false },
+      { id: "sunset", name: "Sunset Coral", short: "Sunset", bg: ["#fff7ed", "#ffe4c7", "#fff1f2"], panel: "rgba(234,88,12,.10)", primary: "#ea580c", secondary: "#db2777", accent: "#b45309", spark: "#ea580c", ink: "#431407", soft: "#7c2d12", dark: true },
+      { id: "royal", name: "Royal Sapphire", short: "Royal", bg: ["#0b1026", "#172554", "#1e3a8a"], panel: "rgba(191,219,254,.10)", primary: "#2563eb", secondary: "#f43f5e", accent: "#facc15", spark: "#ffffff", ink: "#eff6ff", soft: "#bfdbfe", dark: false },
+      { id: "mint", name: "Mint Cream", short: "Mint", bg: ["#f0fdf9", "#ccfbf1", "#fffbeb"], panel: "rgba(13,148,136,.10)", primary: "#0d9488", secondary: "#e11d48", accent: "#a16207", spark: "#0d9488", ink: "#042f2e", soft: "#115e59", dark: true },
+      { id: "berry", name: "Berry Wine", short: "Berry", bg: ["#2a0a1e", "#500f36", "#831843"], panel: "rgba(251,207,232,.10)", primary: "#be185d", secondary: "#f59e0b", accent: "#fde68a", spark: "#fdf2f8", ink: "#fdf2f8", soft: "#fbcfe8", dark: false },
+      { id: "copper", name: "Copper Noir", short: "Copper", bg: ["#1c1210", "#3b2318", "#5c3a21"], panel: "rgba(254,215,170,.10)", primary: "#c2703d", secondary: "#2f855a", accent: "#f6c177", spark: "#fff7ed", ink: "#fff7ed", soft: "#fed7aa", dark: false }
     ];
     var GEN_LAYOUTS = ["classic", "arch", "medallion", "band", "corners"];
     var GEN_MOTIFS = {
-      christmas: ["tree", "wreath", "star", "gift", "ornament", "snowman", "candle", "bells", "stocking", "house"],
-      birthday: ["cake", "balloons", "gift", "star", "cupcake", "bunting", "partyhat", "candle", "confetti", "crown"],
-      newyear: ["fireworks", "champagne", "clock", "star", "skyline", "sparkler", "balloons", "moon", "numerals", "confetti"],
-      thanks: ["bouquet", "heart", "sun", "envelope", "wreath", "candle", "gift", "star", "coffee", "balloons"],
-      love: ["heart", "rose", "moon", "candle", "bouquet", "star", "envelope", "lantern", "gift", "wreath"]
+      christmas: ["tree", "wreath", "star", "gift", "ornament", "snowman", "candle", "bells", "stocking", "house", "lantern", "moon"],
+      birthday: ["cake", "balloons", "gift", "star", "cupcake", "bunting", "partyhat", "candle", "confetti", "crown", "sun", "envelope"],
+      newyear: ["fireworks", "champagne", "clock", "star", "skyline", "sparkler", "balloons", "moon", "numerals", "confetti", "lantern", "gift"],
+      thanks: ["bouquet", "heart", "sun", "envelope", "wreath", "candle", "gift", "star", "coffee", "balloons", "rose", "lantern"],
+      love: ["heart", "rose", "moon", "candle", "bouquet", "star", "envelope", "lantern", "gift", "wreath", "sun", "sparkler"]
     };
     var GEN_PALS_FOR = {
-      christmas: [0, 1, 2, 3], birthday: [3, 4, 2, 1], newyear: [1, 4, 2, 0],
-      thanks: [0, 3, 4, 2], love: [2, 3, 1]
+      christmas: [0, 1, 2, 3, 9, 11, 13], birthday: [3, 4, 2, 1, 10, 12, 9], newyear: [1, 4, 2, 0, 11, 13, 14],
+      thanks: [0, 3, 4, 2, 12, 10, 9], love: [2, 3, 1, 13, 10, 12]
     };
     /* Hand-excluded awkward combinations (motif@palette). */
     var GEN_SKIP = { "champagne@pine": 1, "clock@pine": 1, "snowman@cranberry": 1, "skyline@pine": 1, "coffee@midnight": 1, "sun@midnight": 1 };
@@ -9455,6 +9471,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
           var pal = pals[palI];
           if (GEN_SKIP[motif + "@" + GEN_PALETTES[pal].id]) continue;
           used[idx] = true; made++;
+          (window.__genCombos = window.__genCombos || {})[occ + "|" + motif + "|" + pal + "|" + layout + "|" + anim] = 1;
           var id = "g" + occ.slice(0, 2) + (made < 10 ? "00" : made < 100 ? "0" : "") + made;
           var d = {
             id: id, occasion: occ, gen: true, motif: motif, pal: pal, layout: layout, anim: anim,
@@ -9464,7 +9481,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
           DESIGNS.push(d);
           LOCKED_DESIGNS[id] = true;
           AUD[id] = audFor[motif] || (occ === "birthday" ? ["kids", "family", "friends"] : occ === "love" ? ["romantic"] : ["family", "friends"]);
-          PAINTERS[id] = genPainter({ occ: occ, motif: motif, pal: pal, layout: layout, anim: anim, seed: 1000 + made * 7 + occ.length * 131 });
+          PAINTERS[id] = genPainter({ occ: occ, motif: motif, pal: pal, layout: layout, anim: anim, seed: 31000 + made * 17 + occ.length * 733 });
         }
       });
     })();
@@ -9477,7 +9494,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
        Tagged "new" so the NEW chip and a search for "new" find them. */
     (function buildNewCollection() {
       var targets = { christmas: 80, birthday: 60, newyear: 50, thanks: 30, love: 30 };
-      var pals = [5, 6, 7, 8];
+      var pals = [9, 10, 11, 12, 13, 14, 5, 6, 7, 8];
       var audFor = {
         candle: ["romantic", "family"], rose: ["romantic"], heart: ["romantic"], lantern: ["romantic"],
         house: ["grandparents", "family"], wreath: ["grandparents", "family"], snowman: ["kids", "family"],
@@ -9492,10 +9509,12 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
         while (made < targets[occ] && step < total * 3) {
           var idx = (step * 53 + 17) % total; step++;
           if (used[idx]) continue;
-          used[idx] = true; made++;
+          used[idx] = true;
           var anim = idx % 2, layout = Math.floor(idx / 2) % 5;
           var pal = pals[Math.floor(idx / 10) % pals.length];
           var motif = motifs[Math.floor(idx / (10 * pals.length)) % motifs.length];
+          if (window.__genCombos && window.__genCombos[occ + "|" + motif + "|" + pal + "|" + layout + "|" + anim]) continue;
+          made++;
           var id = "n" + occ.slice(0, 2) + (made < 10 ? "00" : made < 100 ? "0" : "") + made;
           DESIGNS.push({
             id: id, occasion: occ, gen: true, isNew: true, motif: motif, pal: pal, layout: layout, anim: anim,
@@ -9504,8 +9523,24 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
           });
           LOCKED_DESIGNS[id] = true;
           AUD[id] = (audFor[motif] || (occ === "birthday" ? ["kids", "family", "friends"] : occ === "love" ? ["romantic"] : ["family", "friends"])).concat(["new"]);
-          PAINTERS[id] = genPainter({ occ: occ, motif: motif, pal: pal, layout: layout, anim: anim, seed: 7000 + made * 13 + occ.length * 271 });
+          PAINTERS[id] = genPainter({ occ: occ, motif: motif, pal: pal, layout: layout, anim: anim, seed: 47000 + made * 23 + occ.length * 911 });
         }
+      });
+    })();
+
+    /* Design value tiers (24/12/2026): designs are NOT all the same
+       value. Each premium design carries its own list value
+       ($2.99 / $4.99 / $7.99 special); the buyer still pays ONE
+       $4.99 Unlock for all 746 premium designs. Free = $0. */
+    (function assignValueTiers() {
+      DESIGNS.forEach(function (d) {
+        if (!LOCKED_DESIGNS[d.id]) { d.value = 0; d.tier = "Free"; return; }
+        var h = 0; for (var i = 0; i < d.id.length; i++) h = (h * 31 + d.id.charCodeAt(i)) % 997;
+        var r = h % 10;
+        if (!d.gen && (d.style === "3D" || r >= 8)) { d.value = 7.99; d.tier = "Special"; }
+        else if (r < 5) { d.value = 2.99; d.tier = "Premium"; }
+        else if (r < 8) { d.value = 4.99; d.tier = "Premium"; }
+        else { d.value = 7.99; d.tier = "Special"; }
       });
     })();
 
@@ -9947,12 +9982,12 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
           var audLbl = (audKey && designUi().audFor[audKey]) || "";
           var ptag = document.createElement("span");
           ptag.className = "prem-tag";
-          ptag.textContent = (d.style === "3D" ? "3D PREMIUM HD" : "PREMIUM HD") + (audLbl ? " · " + audLbl : "");
+          ptag.textContent = (d.style === "3D" ? "3D PREMIUM HD" : "PREMIUM HD") + (d.value ? " · $" + d.value.toFixed(2) + " value" : "") + (audLbl ? " · " + audLbl : "");
           label.appendChild(ptag);
         } else {
           var ftag = document.createElement("span");
           ftag.className = "prem-tag free-tag";
-          ftag.textContent = "FREE";
+          ftag.textContent = "FREE · $0";
           label.appendChild(ftag);
         }
         if (d.occasion !== state.occasion) {
@@ -19167,7 +19202,7 @@ document.addEventListener("DOMContentLoaded", function () { window.acmSyncUnlock
     if(!d)return null;
     var locked=typeof LOCKED_DESIGNS!=="undefined"&&!!LOCKED_DESIGNS[d.id];
     var name=(typeof DESIGN_NAMES!=="undefined"&&DESIGN_NAMES.en&&DESIGN_NAMES.en[d.id])||d.name||d.id;
-    return {id:d.id,name:name,occasion:state.occasion,occLabel:OCC[state.occasion]||state.occasion,locked:locked,style:d.style||""};
+    return {id:d.id,name:name,occasion:state.occasion,occLabel:OCC[state.occasion]||state.occasion,locked:locked,style:d.style||"",value:(typeof d.value==="number"?d.value:null),tier:d.tier||""};
   }
   function typeOf(c){return userType||(c.locked?"premium":"free");}
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
@@ -20400,8 +20435,8 @@ function pressedType(){var b=document.querySelector('.acm-type[aria-pressed="tru
 function priceText(c,t){
   if(t==="custom")return {main:"✓ Selected: "+c.name+" · Custom — $9.99 per card",
     sub:"We make this 1 finished card for you and email it within 24 hours after payment."};
-  if(c.locked||t==="premium")return {main:"✓ Selected: "+c.name+" · PREMIUM HD — $4.99 once",
-    sub:"One $4.99 Unlock covers all 750 premium designs, so every premium design shows the same $4.99 — you never pay per design. Preview is free; pay only for the clean download."};
+  if(c.locked||t==="premium")return {main:"✓ Selected: "+c.name+" · PREMIUM HD"+(c.value?" · $"+c.value.toFixed(2)+" value":"")+" — $4.99 once for all",
+    sub:"Designs have different values ($2.99, $4.99 and $7.99 special), but you pay only one $4.99 Unlock for all 746 premium designs — never per design. Preview is free; pay only for the clean download."};
   return {main:"✓ Selected: "+c.name+" · FREE — $0",
     sub:"This is one of the 4 free designs. Download the picture free, no payment needed."};
 }
@@ -20525,6 +20560,102 @@ setInterval(function(){
 },800);
 setTimeout(updatePriceLine,500);
 window.__acmSelectPrice={sync:syncTypeToDesign,update:updatePriceLine,priceText:priceText};
+})();
+</script>
+
+<style id="acm-floating-button-fix-24-12">
+/* FLOATING + BUTTON FIX 24/12/2026 (live audit galti)
+   1) Floating sirf Cart + Help. Back-to-top circle band,
+      footer me Back to top link hi rahega.
+   2) Footer neeche 190px jagah: floating footer text na dhake.
+   3) Hero ready-wishes strip ke right me jagah + strip dikhne
+      par Help chhup jata hai (JS), strip ka text na dhake.
+   4) Button sirf 2 style: PRIMARY pine bhara, SECONDARY
+      safed outline. Gold/green/white teen variant band. */
+.back-top,#backTop{display:none!important;visibility:hidden!important;pointer-events:none!important}
+footer{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}
+.wish-ticker{padding-right:196px!important;box-sizing:border-box}
+@media(max-width:640px){.wish-ticker{padding-right:150px!important}}
+.help-fab.help-away,#acmHelpBtn.help-away{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.help-fab,#acmHelpBtn{transition:opacity .2s ease,visibility .2s ease,transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.acm-cart-badge,#acmCartBtn,.cart-fab{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+/* PRIMARY: ek hi bhara pine style har main button par */
+.btn,a.btn,.btn-buy,.btn-gold,.btn-generate,.btn-hero-main,.cta,.buy,
+.home-more-btn,.see-more-btn,.how-video-btn,.btn-download,.btn-wa,
+.acm-cart-badge,#acmCartBtn,.cart-fab{
+  background:#0E4A27!important;color:#FFFFFF!important;
+  border:2px solid #0E4A27!important;border-radius:999px!important;
+  box-shadow:0 6px 16px rgba(13,58,32,.25)!important;text-decoration:none!important}
+.btn *,.btn-buy *,.btn-gold *{color:#FFFFFF!important}
+/* SECONDARY: ek hi safed outline style */
+.ghost-btn,.btn-hero-ghost,.live-btn-ghost,.use-msg-btn,.fchip,
+.help-fab,#acmHelpBtn,.help-fab[class]{
+  background:#FFFFFF!important;color:#0E4A27!important;
+  border:2px solid #0E4A27!important;border-radius:999px!important;
+  box-shadow:0 4px 12px rgba(13,58,32,.14)!important;text-decoration:none!important}
+.ghost-btn *,.use-msg-btn *{color:#0E4A27!important}
+/* header (gehra bg) par CTA secondary safed, gold band */
+.topbar .btn,.topbar a.btn,.topbar .cta,.topbar .master-cta{
+  background:#FFFFFF!important;color:#08331B!important;border:2px solid #FFFFFF!important;box-shadow:none!important}
+.topbar .btn *,.topbar .master-cta *{color:#08331B!important}
+/* selected chip/type/occasion = primary bhara, state saaf */
+.fchip[aria-pressed="true"],.fchip.on,.fchip.active,.fchip.selected,
+.occasion button[aria-pressed="true"],.acm-type[aria-pressed="true"]{
+  background:#0E4A27!important;color:#FFFFFF!important;border-color:#0E4A27!important}
+/* hover saaf dikhe */
+@media(hover:hover) and (pointer:fine){
+  .btn:hover,a.btn:hover,.btn-buy:hover,.btn-gold:hover,.btn-generate:hover,
+  .btn-hero-main:hover,.cta:hover,.buy:hover,.home-more-btn:hover,
+  .see-more-btn:hover,.acm-cart-badge:hover,#acmCartBtn:hover{
+    background:#08331B!important;border-color:#08331B!important;
+    transform:translateY(-1px);box-shadow:0 10px 22px rgba(13,58,32,.32)!important}
+  .ghost-btn:hover,.btn-hero-ghost:hover,.use-msg-btn:hover,.fchip:hover,
+  .help-fab:hover,#acmHelpBtn:hover{
+    background:#E6F2E6!important;color:#08331B!important;
+    transform:translateY(-1px);box-shadow:0 8px 18px rgba(13,58,32,.22)!important}
+  .topbar .btn:hover,.topbar .master-cta:hover{background:#E6F2E6!important;border-color:#E6F2E6!important}
+  #acmAddCart:hover{transform:none}
+}
+.btn:active,.btn-buy:active,.ghost-btn:active,.fchip:active{transform:translateY(0)}
+#acmAddCart:active{transform:none}
+button:disabled,.buy:disabled,a[aria-disabled="true"]{
+  background:#D8DCD2!important;color:#3A4A3E!important;
+  border:2px solid #8A978A!important;box-shadow:none!important;cursor:not-allowed!important}
+footer .acm-back-top-link{color:#FFD873!important;font-weight:800;min-height:44px;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion: reduce){
+  .btn,.ghost-btn,.help-fab,.acm-cart-badge{transition:none!important}
+}
+</style>
+<script id="acm-floating-button-fix-js-24-12">
+(function(){
+"use strict";
+try{
+  /* Back-to-top circle hatao, footer link hi rakho */
+  document.querySelectorAll(".back-top,#backTop").forEach(function(el){el.remove();});
+  var footer=document.querySelector("footer");
+  if(footer&&!footer.querySelector(".acm-back-top-link")){
+    var host=footer.querySelector(".acm-legal-links")||footer.querySelector(".footer-bottom")||footer;
+    var a=document.createElement("a");
+    a.className="acm-back-top-link";a.href="#top";a.textContent="Back to top ↑";
+    a.addEventListener("click",function(ev){
+      ev.preventDefault();
+      var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+    });
+    host.appendChild(a);
+  }
+  /* Hero ready-wishes strip dikhe to Help chhupao (har width),
+     strip ka right hissa na dhake. Strip jaye to Help wapas. */
+  var ticker=document.querySelector(".wish-ticker");
+  var help=document.querySelector(".help-fab,#acmHelpBtn");
+  if(ticker&&help&&"IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        help.classList.toggle("help-away",en.isIntersecting);
+      });
+    },{threshold:0.15}).observe(ticker);
+  }
+}catch(e){}
 })();
 </script>
 </body>
