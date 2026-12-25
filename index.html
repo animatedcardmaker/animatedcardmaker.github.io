@@ -812,7 +812,26 @@ footer a{color:var(--v40cream)!important}
 @media(prefers-reduced-motion:reduce){.v40-art .emo{animation:none}}
 body.motion-off .v40-art .emo{animation:none!important}
 </style>
-<style id="v41-final">/*V41 final list fix*/html,body{overflow-x:clip!important}*{box-sizing:border-box}img,video,canvas{max-width:100%}button,a,input,select,textarea{min-height:44px}:focus-visible{outline:3px solid #f5c542;outline-offset:2px}@media(max-width:640px){body{font-size:16px}input,select,textarea{font-size:16px!important}h1{font-size:clamp(28px,9vw,44px)!important;line-height:1.08!important}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style></head>
+<style id="v41-final">/*V41 final list fix*/html,body{overflow-x:clip!important}*{box-sizing:border-box}img,video,canvas{max-width:100%}button,a,input,select,textarea{min-height:44px}:focus-visible{outline:3px solid #f5c542;outline-offset:2px}@media(max-width:640px){body{font-size:16px}input,select,textarea{font-size:16px!important}h1{font-size:clamp(28px,9vw,44px)!important;line-height:1.08!important}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+<style id="v45-lm-fix">
+/* V45: one occasion state, clean nav, static chips, clear pricing, contrast, maker steps, payment wording, mobile header */
+header .nav{gap:10px} header nav{gap:12px} header nav a{color:#fff7e6!important;opacity:.92}
+.seg-tabs{top:60px;background:rgba(7,11,24,.96)!important;border-color:rgba(245,196,81,.55)!important}
+.occ-road{animation:none!important;background:#0b1026!important;border-top:1px solid rgba(245,196,81,.4);border-bottom:1px solid rgba(245,196,81,.4);overflow-x:auto}
+.occ-track,.road-track{animation:none!important;transform:none!important;flex-wrap:wrap;justify-content:center}
+.premium-track{animation-duration:60s}
+body{color:#172554} p,li,small{line-height:1.55}
+section h2{color:inherit}
+.v45-steps{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.v45-steps span{background:#0b1026;color:#fff7e6;border:1px solid #f5c451;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px}
+.v45-price-note{background:#fff7e6;color:#172554;border:2px solid #f5c451;border-radius:16px;padding:12px 16px;font-weight:750;margin:12px 0}
+@media(max-width:640px){
+ header .nav{padding:8px 0;gap:8px} header nav{display:none!important}
+ .header-actions .btn.red{padding:9px 11px;font-size:12px}
+ .seg-tabs{top:56px} .logo{font-size:15px}
+}
+</style>
+</head>
 <body><div class="sky" id="sky"></div><canvas id="confetti"></canvas>
 <div class="airmail"></div>
 <header><div class="wrap nav">
@@ -838,7 +857,7 @@ body.motion-off .v40-art .emo{animation:none!important}
 <span class="eyebrow">🎆 NEW YEAR · 🎂 BIRTHDAY · EVERY DAY OF THE YEAR ★</span>
 <h1 id="heroTitle">Drop it in the mailbox.<br><em>Watch a card pop out.</em></h1><div class="pop-card" aria-hidden="true">💌<br>Happy New Year!<br><small>Tap a mood below</small></div>
 <div class="v35-summary" aria-label="Pricing summary">
-<div><b>Free preview</b> with watermark · <b>Unlock Everything $4.99 once</b> — all 750 designs, no subscription · Custom card $9.99</div>
+<div><b>Free preview</b> with watermark · <b>Unlock Everything $4.99 once</b> — all 750 designs, no subscription · Custom card $9.99</div><div class="v45-price-note">One price, clear and simple: Free preview · $4.99 once for all 750 designs · $9.99 only if you want us to make one custom card for you. No subscription.</div>
 <div class="row"><span>💳 Pay once, keep forever</span><span>🔒 Clean download only after payment</span><span>📱 Digital only — nothing ships</span><span>🇺🇸 Made for US sharing: Text, Email, WhatsApp</span></div>
 <a class="v35-cta" href="#maker">Make My Free Card →</a>
 <button type="button" id="motionToggle" aria-pressed="false">⏸ Pause animations</button>
@@ -1934,6 +1953,37 @@ btn.addEventListener('click',async function(){
   input.disabled=true;btn.textContent='Coupon Applied ✓';
  }catch(e){msg.textContent='Coupon check failed. Please try again.';btn.disabled=false}
 });
+})();
+</script>
+
+<script id="v45-lm-fix-js">
+(function(){
+ // One occasion state: every occasion control updates the same selected state
+ var state={occasion:document.querySelector('[data-occ][aria-pressed="true"],.occ-chip.active,.stamp.active')?.dataset?.occ||'newyear'};
+ window.__occasionState=state;
+ document.addEventListener('click',function(e){
+   var b=e.target.closest('[data-occ],[data-occasion],.occ-chip,.stamp');
+   if(!b) return;
+   var v=b.dataset.occ||b.dataset.occasion||b.textContent.trim().toLowerCase();
+   state.occasion=v;
+   document.querySelectorAll('[data-occ],[data-occasion],.occ-chip,.stamp').forEach(function(x){
+     var xv=x.dataset.occ||x.dataset.occasion||x.textContent.trim().toLowerCase();
+     var on=xv===v; x.classList.toggle('active',on); x.setAttribute('aria-pressed',on?'true':'false');
+   });
+ });
+ // Maker steps, clear and static
+ var maker=document.querySelector('#maker,.maker,[id*=maker]');
+ if(maker && !document.querySelector('.v45-steps')){
+   var d=document.createElement('div'); d.className='v45-steps';
+   d.innerHTML='<span>1 · Pick an occasion</span><span>2 · Add your words</span><span>3 · Preview free</span><span>4 · Unlock clean download</span>';
+   maker.prepend(d);
+ }
+ // Payment lock wording, plain
+ document.querySelectorAll('body *').forEach(function(el){
+   if(el.children.length===0 && /no payment\s*=\s*no clean/i.test(el.textContent)){
+     el.textContent='Free preview has a watermark. Pay $4.99 once to remove it and download the clean card.';
+   }
+ });
 })();
 </script>
 </body>
