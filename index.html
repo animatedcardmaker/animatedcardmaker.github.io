@@ -622,7 +622,7 @@ header{z-index:1000}
 .seg-tab.active{background:#14231A;color:#fde68a;border-color:#f59e0b}
 .seg-hidden{display:none!important}
 @media(max-width:760px){.seg-tabs{top:56px}.seg-tab{padding:10px 14px;font-size:15px}}
-</style>
+.logo{display:inline-flex;align-items:center;gap:9px}.logo-img{width:42px;height:42px;max-width:42px;flex:0 0 auto;border-radius:10px}.foot-brand{display:flex;align-items:center;gap:10px}.foot-logo-img{width:40px;height:40px;max-width:40px}@media(max-width:560px){.logo-img{width:34px;height:34px;max-width:34px}}</style>
 
 <style>
 /* ===== V22 FINAL ===== */
@@ -711,7 +711,7 @@ header{z-index:1000}
 .tile-art[class*="occ-"]{color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.4)}
 @media (prefers-reduced-motion:reduce){.card-face{transition:none}}
 </style>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d3a20'/%3E%3Cpath d='M32 7l7 12h-4l8 13H21l8-13h-4z' fill='%232e9e5b'/%3E%3Cpath d='M29 32h6l2 14H27z' fill='%23a9713c'/%3E%3Ccircle cx='32' cy='15' r='3' fill='%23f0cd6b'/%3E%3Ccircle cx='25' cy='27' r='2.4' fill='%23e0566b'/%3E%3Ccircle cx='39' cy='27' r='2.4' fill='%23f0cd6b'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
 <link rel="canonical" href="https://animatedcardmaker.github.io/" />
 <meta name="google-site-verification" content="zgPuZwVOkNK2xDn2pwnvslLiQfXBuvauZFGiMFaIPl0" />
 <meta name="google-site-verification" content="btFJCf3QQIZ00uFTCLYHirQsBhtfsZt5IDKbxuy4Y7M" />
@@ -770,7 +770,7 @@ body.motion-off .hero h1 .w,body.motion-off .pop-card,body.motion-off .v35-summa
 <body><div class="sky" id="sky"></div><canvas id="confetti"></canvas>
 <div class="airmail"></div>
 <header><div class="wrap nav">
-<a class="logo" href="#maker">✉ Animated <span>Card Maker</span></a>
+<a class="logo" href="#maker" aria-label="Animated Card Maker home"><img class="logo-img" src="logo.svg" alt="" width="42" height="42">Animated <span>Card Maker</span></a>
 <nav><a href="#maker">Make a Card</a><a href="#designs">Designs</a><a href="#pricing">Pricing</a><a href="#products">Products</a><a href="#stores">Our Stores</a></nav>
 <div class="header-actions"><a class="btn red" href="https://usamoneystories.gumroad.com/l/bbnegg" target="_blank" rel="noopener">Unlock All — $4.99 Once</a><button type="button" id="stickyCart" aria-label="Open your cart"><span class="cart-icon" aria-hidden="true">🛒</span><span class="cart-label">Cart</span><span id="stickyCartCount">0</span></button></div>
 </div></header>
@@ -1321,7 +1321,7 @@ sync();document.addEventListener('input',sync);
 <div class="foot-wrap">
   <div class="foot-grid">
     <div>
-      <p class="foot-brand">✉ Animated Card Maker</p>
+      <p class="foot-brand"><img class="logo-img foot-logo-img" src="logo.svg" alt="" width="40" height="40">Animated Card Maker</p>
       <p class="foot-tag">Free to start · $4.99 once unlocks all 750 designs · $9.99 per custom card · No subscription, no auto-renew.</p>
     </div>
     <nav aria-label="Explore">
