@@ -1265,7 +1265,7 @@ main.wrap>section,main.wrap>div{max-width:100%;margin-left:auto;margin-right:aut
   <p class="atelier-note">★ Premium atelier designs are included with Unlock Everything · $4.99 once · no subscription</p>
 </section>
 
-<section id="calendar"><div class="sec-head"><h2>📅 Your whole year of cards</h2><p>Tap any month — that occasion opens in the mailbox maker above. One site, every day of the year.</p></div><div class="cal-grid"><button type="button" class="month" data-month="0" data-occ="0"><span class="m-emoji">🎆</span><b>January</b><small>New Year cards</small></button><button type="button" class="month" data-month="1" data-occ="4"><span class="m-emoji">❤️</span><b>February</b><small>Love cards</small></button><button type="button" class="month" data-month="2" data-occ="6"><span class="m-emoji">🌅</span><b>March</b><small>Good Morning cards</small></button><button type="button" class="month" data-month="3" data-occ="3"><span class="m-emoji">🙏</span><b>April</b><small>Thank You cards</small></button><button type="button" class="month" data-month="4" data-occ="5"><span class="m-emoji">💍</span><b>May</b><small>Wedding cards</small></button><button type="button" class="month" data-month="5" data-occ="2"><span class="m-emoji">💑</span><b>June</b><small>Anniversary cards</small></button><button type="button" class="month" data-month="6" data-occ="7"><span class="m-emoji">🎉</span><b>July</b><small>Congrats cards</small></button><button type="button" class="month" data-month="7" data-occ="1"><span class="m-emoji">🎂</span><b>August</b><small>Birthday cards</small></button><button type="button" class="month" data-month="8" data-occ="9"><span class="m-emoji">💭</span><b>September</b><small>Miss You cards</small></button><button type="button" class="month" data-month="9" data-occ="8"><span class="m-emoji">🥺</span><b>October</b><small>Sorry cards</small></button><button type="button" class="month" data-month="10" data-occ="3"><span class="m-emoji">🙏</span><b>November</b><small>Thank You cards</small></button><button type="button" class="month" data-month="11" data-occ="0"><span class="m-emoji">🎆</span><b>December</b><small>New Year ahead cards</small></button></div></section>
+<section id="calendar"><div class="sec-head"><h2>📅 Your whole year of cards</h2><p>Tap any month — that occasion opens in the mailbox maker above. One site, every day of the year.</p></div><div class="cal-grid"><button type="button" class="month" data-month="0" data-occ="0"><span class="m-emoji">🎆</span><b>January</b><small>New Year cards</small></button><button type="button" class="month" data-month="1" data-occ="4"><span class="m-emoji">❤️</span><b>February</b><small>Love cards</small></button><button type="button" class="month" data-month="2" data-occ="6"><span class="m-emoji">🌅</span><b>March</b><small>Good Morning cards</small></button><button type="button" class="month" data-month="3" data-occ="7"><span class="m-emoji">🎉</span><b>April</b><small>Congrats cards</small></button><button type="button" class="month" data-month="4" data-occ="5"><span class="m-emoji">💍</span><b>May</b><small>Wedding cards</small></button><button type="button" class="month" data-month="5" data-occ="2"><span class="m-emoji">💑</span><b>June</b><small>Anniversary cards</small></button><button type="button" class="month" data-month="6" data-occ="7"><span class="m-emoji">🎉</span><b>July</b><small>Congrats cards</small></button><button type="button" class="month" data-month="7" data-occ="1"><span class="m-emoji">🎂</span><b>August</b><small>Birthday cards</small></button><button type="button" class="month" data-month="8" data-occ="9"><span class="m-emoji">💭</span><b>September</b><small>Miss You cards</small></button><button type="button" class="month" data-month="9" data-occ="8"><span class="m-emoji">🥺</span><b>October</b><small>Sorry cards</small></button><button type="button" class="month" data-month="10" data-occ="3"><span class="m-emoji">🙏</span><b>November</b><small>Thank You cards</small></button><button type="button" class="month" data-month="11" data-occ="10"><span class="m-emoji">🎄</span><b>December</b><small>Christmas cards</small></button></div></section>
 <section id="designs">
   <div class="sec-head"><h2 id="designHead">Postcard designs</h2><p>Four fresh looks for every occasion. The badge shows each design's value — one $4.99 unlock opens all 750.</p></div>
   <div class="tiles" id="tiles"></div>
@@ -1445,7 +1445,7 @@ function $(id){return document.getElementById(id)}
 function autoOccasion(){
  var d=new Date(),m=d.getMonth()+1,day=d.getDate();
  /* All-year future first: Christmas is ending, so late December already opens on New Year. Christmas stays available as a stamp, never forced on the front. */
- if(m===12&&day>=20)return 0;
+ if(m===12&&day>=20&&day<=25)return 10; if(m===12&&day>=26)return 0;
  if(m===1&&day<=10)return 0;
  if(m===2&&day>=10&&day<=15)return 4;
  return 1;
@@ -1875,5 +1875,33 @@ window.showSegment=show;
 (function(){var h=document.getElementById('heroTitle');if(!h)return;var d=0;
 function split(el){[...el.childNodes].forEach(function(n){if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(p){if(!p.trim()){f.appendChild(document.createTextNode(p))}else{var s=document.createElement('span');s.className='w';s.textContent=p;s.style.animationDelay=(d+=0.12)+'s';f.appendChild(s)}});el.replaceChild(f,n)}else if(n.nodeType===1&&n.tagName!=='BR'){split(n)}})}
 split(h);})();
-</script></body>
+</script>
+<style id="v42-fix">
+html{scroll-padding-top:150px}section[id],#cartPanel,#maker,#designs,#pricing,#products,#stores,#faq,#calendar{scroll-margin-top:150px}
+header{overflow:visible!important}header .wrap,header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.seg-tabs{top:72px!important;max-width:100%}
+body,main,section{background:#070b1d!important;color:#f7ead0!important}
+.sec-head p,.sub,small{color:#d7def5!important}
+.price,.product,.store,.cart-panel,.cart-item,details{background:#111936!important;color:#fff7e0!important;border-color:rgba(245,196,81,.45)!important}
+details summary{color:#ffe9a8!important;font-weight:900;padding:14px}details p{color:#eef2ff!important;padding:0 14px 14px}
+.stage,.maker-grid{gap:28px!important}.envelope{max-width:min(190px,86vw)!important}
+.watermark,[class*=watermark]{opacity:.9!important;font-weight:950!important;color:#fff!important;background:rgba(0,0,0,.45);padding:4px 8px;border-radius:8px}
+.tiles,.fresh-grid,.gif-grid,.one-of-a-kind-grid,.products,.stores,.pricing{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))!important;gap:18px!important}
+.tile,.fresh-card,.gif-card,.product,.price{min-width:0!important;overflow:hidden}
+.v35-summary{display:none!important}
+footer small,footer a{overflow-wrap:anywhere;word-break:break-word}
+.cart-thumb{display:flex;align-items:center;gap:10px;font-weight:950}.cart-thumb span{font-size:28px;background:#1d2752;border-radius:12px;padding:8px}.cart-price{color:#ffd166}
+@media(max-width:760px){html{scroll-padding-top:132px}section[id]{scroll-margin-top:132px}.seg-tabs{top:60px!important}}
+</style>
+<script id="v42-fix-js">
+(function(){
+ var map={make:'make',maker:'make',designs:'designs',stickers:'stickers',premium:'premium',cd:'cd',atelier:'cd',calendar:'calendar',shop:'shop',pricing:'shop',products:'shop',stores:'shop',faq:'faq'};
+ function fromHash(){var h=(location.hash||'').replace('#','');if(map[h]&&window.showSegment)showSegment(map[h],false);}
+ addEventListener('hashchange',fromHash);setTimeout(fromHash,50);
+ document.querySelectorAll('.seg-tab').forEach(function(b){b.addEventListener('click',function(){history.replaceState(null,'','#'+b.dataset.seg);});});
+ function thumbs(){document.querySelectorAll('.cart-item').forEach(function(it){if(it.querySelector('.cart-thumb'))return;var d=document.createElement('div');d.className='cart-thumb';d.innerHTML='<span>💌</span><b class="cart-price">Included in $4.99 once</b>';it.insertBefore(d,it.firstChild);});}
+ new MutationObserver(thumbs).observe(document.getElementById('cartItems'),{childList:true,subtree:true});thumbs();
+})();
+</script>
+</body>
 </html>
