@@ -750,7 +750,23 @@ body.motion-off *,body.motion-off *::before,body.motion-off *::after{animation:n
 @media(max-width:760px){#mobileCta{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;gap:8px;background:rgba(20,35,26,.96);border:2px solid #fbbf24;border-radius:999px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.4)}#mobileCta a{flex:1;text-align:center;color:#fff;font-weight:950;text-decoration:none;padding:13px 6px;border-radius:999px;background:#16a34a}#mobileCta a.alt{background:#fff;color:#14231A}body{padding-bottom:86px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
-</head>
+<style>
+/* V37 hero pop */
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(26px) scale(.8) rotate(-2deg);animation:wordPop .7s cubic-bezier(.2,1.6,.4,1) forwards}
+.hero h1 em .w{animation-name:wordPopGold}
+@keyframes wordPop{to{opacity:1;transform:none}}
+@keyframes wordPopGold{60%{opacity:1;transform:translateY(-6px) scale(1.12)}to{opacity:1;transform:none}}
+.pop-card{width:150px;margin:14px auto 4px;background:linear-gradient(160deg,#fff7ed,#fde68a);border:3px solid #b45309;border-radius:16px;padding:16px 10px;font-weight:950;color:#7c2d12;box-shadow:0 18px 34px rgba(0,0,0,.22);animation:cardPop 2.8s ease-in-out infinite;text-align:center}
+@keyframes cardPop{0%,100%{transform:translateY(14px) scale(.92) rotate(-2deg)}50%{transform:translateY(-10px) scale(1.05) rotate(2deg)}}
+.v35-summary .row span{animation:badgeFloat 3s ease-in-out infinite;position:relative;overflow:hidden}
+.v35-summary .row span:nth-child(2){animation-delay:.4s}.v35-summary .row span:nth-child(3){animation-delay:.8s}.v35-summary .row span:nth-child(4){animation-delay:1.2s}
+@keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.v35-cta{animation:ctaPulse 1.8s ease-in-out infinite}
+@keyframes ctaPulse{0%,100%{transform:scale(1);box-shadow:0 10px 24px rgba(22,163,74,.35)}50%{transform:scale(1.05);box-shadow:0 16px 36px rgba(22,163,74,.55)}}
+#motionToggle{animation:badgeFloat 2.6s ease-in-out infinite}
+body.motion-off .hero h1 .w,body.motion-off .pop-card,body.motion-off .v35-summary .row span,body.motion-off .v35-cta,body.motion-off #motionToggle{animation:none!important;opacity:1!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){.hero h1 .w,.pop-card,.v35-summary .row span,.v35-cta,#motionToggle{animation:none!important;opacity:1!important;transform:none!important}}
+</style></head>
 <body><div class="sky" id="sky"></div><canvas id="confetti"></canvas>
 <div class="airmail"></div>
 <header><div class="wrap nav">
@@ -774,7 +790,7 @@ body.motion-off *,body.motion-off *::before,body.motion-off *::after{animation:n
 <div class="hero"><div class="masthead">The Greeting Issue · All Year · Animated Card Maker</div><div class="cover-lines"><span>🎆 New Year first</span><span>📮 Mail it, watch it pop</span><span>⭐ Premium cards inside</span><span>$4.99 once — no subscription</span></div>
 <span class="floaty f1">✉️</span><span class="floaty f2">💌</span><span class="floaty f3">📮</span><span class="floaty f4">✉️</span>
 <span class="eyebrow">🎆 NEW YEAR · 🎂 BIRTHDAY · EVERY DAY OF THE YEAR ★</span>
-<h1>Drop it in the mailbox.<br><em>Watch a card pop out.</em></h1>
+<h1 id="heroTitle">Drop it in the mailbox.<br><em>Watch a card pop out.</em></h1><div class="pop-card" aria-hidden="true">💌<br>Happy New Year!<br><small>Tap a mood below</small></div>
 <div class="v35-summary" aria-label="Pricing summary">
 <div><b>Free preview</b> with watermark · <b>Unlock Everything $4.99 once</b> — all 750 designs, no subscription · Custom card $9.99</div>
 <div class="row"><span>💳 Pay once, keep forever</span><span>🔒 Clean download only after payment</span><span>📱 Digital only — nothing ships</span><span>🇺🇸 Made for US sharing: Text, Email, WhatsApp</span></div>
@@ -1776,5 +1792,9 @@ show(map[start]?start:(anchorSeg['#'+start]||'make'),false);
 window.showSegment=show;
 })();
 </script>
-</body>
+<script>
+(function(){var h=document.getElementById('heroTitle');if(!h)return;var d=0;
+function split(el){[...el.childNodes].forEach(function(n){if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(p){if(!p.trim()){f.appendChild(document.createTextNode(p))}else{var s=document.createElement('span');s.className='w';s.textContent=p;s.style.animationDelay=(d+=0.12)+'s';f.appendChild(s)}});el.replaceChild(f,n)}else if(n.nodeType===1&&n.tagName!=='BR'){split(n)}})}
+split(h);})();
+</script></body>
 </html>
