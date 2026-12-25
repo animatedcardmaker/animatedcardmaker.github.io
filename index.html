@@ -766,7 +766,53 @@ body.motion-off *,body.motion-off *::before,body.motion-off *::after{animation:n
 #motionToggle{animation:badgeFloat 2.6s ease-in-out infinite}
 body.motion-off .hero h1 .w,body.motion-off .pop-card,body.motion-off .v35-summary .row span,body.motion-off .v35-cta,body.motion-off #motionToggle{animation:none!important;opacity:1!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){.hero h1 .w,.pop-card,.v35-summary .row span,.v35-cta,#motionToggle{animation:none!important;opacity:1!important;transform:none!important}}
-</style></head>
+</style>
+<style id="v40-dark">
+:root{--v40bg:#070b18;--v40panel:#0e1530;--v40gold:#f5c451;--v40cream:#fff7e6;--v40mut:#b9c4de}
+html,body{background:var(--v40bg)!important;color:var(--v40cream)}
+body{background:radial-gradient(900px 500px at 85% -5%,rgba(124,58,237,.35),transparent 60%),radial-gradient(800px 450px at 5% 10%,rgba(13,148,136,.25),transparent 60%),var(--v40bg)!important}
+.sky,.airmail{display:none!important}
+header{background:rgba(7,11,24,.92)!important;border-bottom:1px solid rgba(245,196,81,.35);backdrop-filter:blur(10px)}
+.logo,nav a{color:var(--v40cream)!important}.logo span{color:var(--v40gold)!important}
+.btn.red,.v35-cta{background:linear-gradient(135deg,#fde68a,var(--v40gold) 55%,#d97706)!important;color:#231400!important;border-radius:999px!important;box-shadow:0 10px 28px rgba(245,196,81,.35)}
+.btn.navy{background:transparent!important;color:var(--v40cream)!important;border:1px solid rgba(245,196,81,.6)!important;border-radius:999px!important}
+.seg-tabs{background:rgba(14,21,48,.95)!important;border:1px solid rgba(245,196,81,.35)}
+.seg-tab{background:#131c3f!important;color:var(--v40cream)!important;border:1px solid rgba(255,255,255,.14)!important}
+.seg-tab.active{background:linear-gradient(135deg,#fde68a,var(--v40gold))!important;color:#231400!important}
+.hero h1,.sec-head h2{color:var(--v40cream)!important;font-family:Georgia,serif}
+.hero h1 em{background:linear-gradient(90deg,#2dd4bf,#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.sec-head p,.masthead,.cover-lines span{color:var(--v40mut)!important}
+.v35-summary{background:rgba(14,21,48,.92)!important;color:var(--v40cream)!important;border:1px solid rgba(245,196,81,.45)!important}
+.v35-summary .row span{background:#131c3f!important;color:var(--v40cream)!important;border:1px solid rgba(255,255,255,.16)}
+section{background:transparent}
+.price,.receipt{background:var(--v40panel)!important;color:var(--v40cream)!important;border:1px solid rgba(245,196,81,.35)!important;border-radius:22px}
+.price.hot{border:2px solid var(--v40gold)!important;box-shadow:0 18px 44px rgba(245,196,81,.22)}
+.price .amount{color:var(--v40gold)!important}
+footer{background:#050812!important;color:var(--v40mut)!important;border-top:1px solid rgba(245,196,81,.3)}
+footer a{color:var(--v40cream)!important}
+/* V40 collection: big saturated cards, mixed real sizes, metadata below art */
+.v40-coll{padding:10px 0 6px}
+.v40-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:26px;align-items:start}
+.v40-item{min-width:0}
+.v40-art{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:22px;border:5px solid var(--c);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 22px 44px rgba(0,0,0,.5),0 0 34px var(--c);overflow:hidden;padding:18px;color:#fff;text-decoration:none;transition:transform .3s ease}
+.v40-art:hover{transform:translateY(-7px) rotate(-.6deg) scale(1.015)}
+.v40-art .emo{font-size:74px;line-height:1.15;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));animation:badgeFloat 3.6s ease-in-out infinite}
+.v40-art b{font-family:Georgia,serif;font-size:26px;text-shadow:0 3px 14px rgba(0,0,0,.55);background:rgba(5,8,18,.45);padding:6px 14px;border-radius:999px;margin-top:8px}
+.v40-art small{background:rgba(255,255,255,.92);color:#172554;font-weight:900;border-radius:999px;padding:4px 11px;margin-top:9px}
+.v40-art .heart{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(5,8,18,.65);display:grid;place-items:center;font-size:19px}
+.tall{aspect-ratio:3/4.4}.classic{aspect-ratio:4/5}.square{aspect-ratio:1/1}.wide{aspect-ratio:16/10}.slim{aspect-ratio:3/5}
+.v40-meta{padding:13px 4px 0;color:var(--v40cream)}
+.v40-meta .tier{color:var(--v40gold);font-size:12px;font-weight:950;letter-spacing:.14em;text-transform:uppercase}
+.v40-meta h3{margin:4px 0 3px;font-family:Georgia,serif;font-size:21px}
+.v40-meta p{margin:0;color:var(--v40mut);font-weight:650}
+.v40-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;color:var(--v40mut);font-size:13px;font-weight:850;text-transform:uppercase;letter-spacing:.06em}
+.v40-add{border:1px solid var(--v40gold);color:var(--v40gold);border-radius:999px;padding:8px 15px;text-decoration:none;font-weight:950;text-transform:none;letter-spacing:0}
+.v40-add:hover{background:var(--v40gold);color:#231400}
+@media(max-width:640px){.v40-grid{grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:18px}.v40-art .emo{font-size:52px}.v40-art b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.v40-art .emo{animation:none}}
+body.motion-off .v40-art .emo{animation:none!important}
+</style>
+<style id="v41-final">/*V41 final list fix*/html,body{overflow-x:clip!important}*{box-sizing:border-box}img,video,canvas{max-width:100%}button,a,input,select,textarea{min-height:44px}:focus-visible{outline:3px solid #f5c542;outline-offset:2px}@media(max-width:640px){body{font-size:16px}input,select,textarea{font-size:16px!important}h1{font-size:clamp(28px,9vw,44px)!important;line-height:1.08!important}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style></head>
 <body><div class="sky" id="sky"></div><canvas id="confetti"></canvas>
 <div class="airmail"></div>
 <header><div class="wrap nav">
@@ -1181,6 +1227,7 @@ main.wrap>section,main.wrap>div{max-width:100%;margin-left:auto;margin-right:aut
   </div>
 </section>
 
+<section class="v40-coll" id="v40Collection"><div class="sec-head"><h2>01 · The collection — real card sizes</h2><p>Tall, square, slim and wide. Every design is a real card in its own size, with your words on its paper panel. Free preview first — one $4.99 unlock opens all 750.</p></div><div class="v40-grid"><article class="v40-item"><a class="v40-art tall" href="#maker" style="--c:#f59e0b;background:linear-gradient(160deg,#1e3a8a,#7c3aed 55%,#db2777)" aria-label="Make the Happy New Year card"><span class="heart">🤍</span><span class="emo">🎆</span><b>Happy New Year</b><small>Fireworks Sky</small></a><div class="v40-meta"><span class="tier">◆ Animated card</span><h3>Happy New Year</h3><p>Fireworks Sky — your words written live on the card.</p><div class="v40-row"><span>Tall portrait</span><span>Premium · in $4.99 unlock</span><a class="v40-add" href="#maker">Add +</a></div></div></article><article class="v40-item"><a class="v40-art square" href="#maker" style="--c:#ec4899;background:linear-gradient(150deg,#fdf2f8,#f9a8d4 45%,#be123c)" aria-label="Make the Birthday Pop card"><span class="heart">🤍</span><span class="emo">🎂</span><b>Birthday Pop</b><small>Cake & Confetti</small></a><div class="v40-meta"><span class="tier">◆ Animated card</span><h3>Birthday Pop</h3><p>Cake & Confetti — your words written live on the card.</p><div class="v40-row"><span>Square</span><span>Free preview</span><a class="v40-add" href="#maker">Add +</a></div></div></article><article class="v40-item"><a class="v40-art wide" href="#maker" style="--c:#14b8a6;background:linear-gradient(140deg,#134e4a,#0ea5e9 60%,#1e40af)" aria-label="Make the Ocean Wish card"><span class="heart">🤍</span><span class="emo">🌊</span><b>Ocean Wish</b><small>Boat at Dusk</small></a><div class="v40-meta"><span class="tier">◆ Animated card</span><h3>Ocean Wish</h3><p>Boat at Dusk — your words written live on the card.</p><div class="v40-row"><span>Wide</span><span>Premium · in $4.99 unlock</span><a class="v40-add" href="#maker">Add +</a></div></div></article><article class="v40-item"><a class="v40-art classic" href="#maker" style="--c:#e11d48;background:linear-gradient(155deg,#fff1f2,#fda4af 50%,#881337)" aria-label="Make the Love Garden card"><span class="heart">🤍</span><span class="emo">❤️</span><b>Love Garden</b><small>Roses & Hearts</small></a><div class="v40-meta"><span class="tier">◆ Animated card</span><h3>Love Garden</h3><p>Roses & Hearts — your words written live on the card.</p><div class="v40-row"><span>Classic portrait</span><span>Premium · in $4.99 unlock</span><a class="v40-add" href="#maker">Add +</a></div></div></article><article class="v40-item"><a class="v40-art slim" href="#maker" style="--c:#facc15;background:linear-gradient(170deg,#fef9c3,#fdba74 55%,#c2410c)" aria-label="Make the Morning Light card"><span class="heart">🤍</span><span class="emo">🌅</span><b>Morning Light</b><small>Sunrise Hills</small></a><div class="v40-meta"><span class="tier">◆ Animated card</span><h3>Morning Light</h3><p>Sunrise Hills — your words written live on the card.</p><div class="v40-row"><span>Slim</span><span>Free preview</span><a class="v40-add" href="#maker">Add +</a></div></div></article><article class="v40-item"><a class="v40-art square" href="#maker" style="--c:#a78bfa;background:linear-gradient(150deg,#2e1065,#7c3aed 55%,#ec4899)" aria-label="Make the Congrats Stage card"><span class="heart">🤍</span><span class="emo">🎉</span><b>Congrats Stage</b><small>Trophy Night</small></a><div class="v40-meta"><span class="tier">◆ Animated card</span><h3>Congrats Stage</h3><p>Trophy Night — your words written live on the card.</p><div class="v40-row"><span>Square</span><span>Premium · in $4.99 unlock</span><a class="v40-add" href="#maker">Add +</a></div></div></article><article class="v40-item"><a class="v40-art tall" href="#maker" style="--c:#38bdf8;background:linear-gradient(165deg,#082f49,#0369a1 55%,#67e8f9)" aria-label="Make the Miss You Moon card"><span class="heart">🤍</span><span class="emo">💭</span><b>Miss You Moon</b><small>Stars & Rocket</small></a><div class="v40-meta"><span class="tier">◆ Animated card</span><h3>Miss You Moon</h3><p>Stars & Rocket — your words written live on the card.</p><div class="v40-row"><span>Tall portrait</span><span>Premium · in $4.99 unlock</span><a class="v40-add" href="#maker">Add +</a></div></div></article><article class="v40-item"><a class="v40-art wide" href="#maker" style="--c:#84cc16;background:linear-gradient(140deg,#365314,#65a30d 55%,#fde68a)" aria-label="Make the Thank You Field card"><span class="heart">🤍</span><span class="emo">🌻</span><b>Thank You Field</b><small>Sunflower Row</small></a><div class="v40-meta"><span class="tier">◆ Animated card</span><h3>Thank You Field</h3><p>Sunflower Row — your words written live on the card.</p><div class="v40-row"><span>Wide</span><span>Free preview</span><a class="v40-add" href="#maker">Add +</a></div></div></article></div></section>
 <section id="freshDesigns"><div class="sec-head"><h2>🔥 Fresh trending designs — no old design repeated</h2><p>New Pinterest-style trending looks: retro, collage, cottagecore, neon and Y2K. Every design has its own different background.</p></div>
 <div class="fresh-grid" id="freshGrid"></div></section>
 <section id="gifCards"><div class="sec-head"><h2>🎞️ GIF-style animated cards</h2><p>Moving cards that bounce, spin, pulse and swing — made to stop the scroll on WhatsApp and Instagram.</p></div>
@@ -1796,7 +1843,7 @@ setInterval(function(){sec.classList.toggle("alt-anim")},6000);
 (function(){
 var map={
  make:['.hero','#maker','.size-bar','#cartPanel'],
- designs:['#freshDesigns','#gifCards','#designs','#handmade'],
+ designs:['#v40Collection','#freshDesigns','#gifCards','#designs','#handmade'],
  stickers:['.sticker-hero'],
  premium:['#premium'],
  cd:['#atelier'],
@@ -1813,7 +1860,7 @@ function show(name,scroll){
  if(scroll){var t=document.getElementById('segTabs');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}
 }
 document.querySelectorAll('.seg-tab').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-seg'),true);});});
-var anchorSeg={'#maker':'make','#cartPanel':'make','#designs':'designs','#freshDesigns':'designs','#gifCards':'designs','#handmade':'designs','#premium':'premium','#atelier':'cd','#calendar':'calendar','#pricing':'shop','#products':'shop','#stores':'shop'};
+var anchorSeg={'#maker':'make','#cartPanel':'make','#designs':'designs','#v40Collection':'designs','#freshDesigns':'designs','#gifCards':'designs','#handmade':'designs','#premium':'premium','#atelier':'cd','#calendar':'calendar','#pricing':'shop','#products':'shop','#stores':'shop'};
 document.addEventListener('click',function(e){
  var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
  if(a){var seg=anchorSeg[a.getAttribute('href')];if(seg){show(seg,false);}}
