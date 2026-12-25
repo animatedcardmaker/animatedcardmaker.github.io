@@ -744,5 +744,71 @@ var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
 function init(){dedupeFooter();syncTotals();if(io)document.querySelectorAll('section').forEach(function(s){io.observe(s);});var t=document.getElementById('acmCartTotals');if(t)new MutationObserver(function(){syncTotals();}).observe(t,{childList:true,subtree:true,characterData:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
-</script></body>
+</script>
+<style id="mobile-ios-fix-25-12">
+/* Mobile/iOS final layer 25/12/2026 — sabse aakhir, jeetega */
+html,body{overflow-x:clip!important;max-width:100%}
+body{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+a,button,summary,input,select,textarea,label{touch-action:manipulation}
+img,canvas,video,svg{max-width:100%}
+.hero{min-height:auto!important}
+@supports (height:100dvh){.hero{min-height:auto!important}}
+@media (max-width:760px){
+ html body{font-size:16px}
+ .wrap,main,section.block,.panel{max-width:100%!important;box-sizing:border-box}
+ /* header fit */
+ html body .topbar{position:sticky!important;top:0;z-index:60;padding:8px 12px!important;gap:8px!important;flex-wrap:wrap!important;min-height:0!important}
+ html body .topbar .site-brand{font-size:17px!important;white-space:nowrap}
+ html body .topbar nav,html body .site-nav{display:flex!important;order:3;width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px!important;padding:2px 0}
+ html body .topbar nav::-webkit-scrollbar,html body .site-nav::-webkit-scrollbar{display:none}
+ html body .topbar nav a,html body .site-nav a{white-space:nowrap!important;padding:10px 12px!important;min-height:44px;display:inline-flex;align-items:center}
+ html body .topbar .btn,html body .topbar select{min-height:44px!important;font-size:16px!important}
+ /* hero stack */
+ html body .hero{padding:28px 16px 24px!important}
+ html body .hero-grid{display:grid!important;grid-template-columns:1fr!important;gap:22px!important}
+ html body .hero h1{font-size:clamp(32px,9.5vw,42px)!important;line-height:1.08!important;overflow-wrap:break-word}
+ html body .hero .lede,html body .hero-sub{font-size:17px!important;line-height:1.5!important}
+ html body .hero-cta{display:flex!important;flex-direction:column!important;gap:10px!important;width:100%}
+ html body .hero-cta .btn,html body .hero-cta a{width:100%!important;min-height:52px!important;display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;font-size:17px!important}
+ html body .hero-visual{width:min(340px,92vw)!important;max-width:92vw!important;margin:0 auto!important}
+ html body .hero-visual canvas,html body .wa-card-art{max-width:100%!important}
+ /* occasion pill scroll */
+ html body .occasion{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:8px!important;padding:4px 2px 8px!important;max-width:100%}
+ html body .occasion::-webkit-scrollbar{display:none}
+ html body .occasion button,html body .occasion-btn{flex:0 0 auto!important;min-height:48px!important;padding:10px 16px!important;white-space:nowrap!important;font-size:16px!important}
+ /* design tile 2 column */
+ html body .designs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ html body .design-btn{min-width:0!important;padding:6px!important}
+ html body .design-btn canvas{width:100%!important;height:auto!important}
+ html body .design-btn .dname{font-size:14px!important;line-height:1.25!important;overflow-wrap:break-word;white-space:normal!important}
+ html body .design-tools-row{flex-wrap:wrap!important;gap:8px!important}
+ /* maker/cart/pricing/store/footer fit */
+ html body .studio-grid,html body .two-col,html body .tier-grid,html body .price-grid,html body .pair-grid,html body .how-grid,html body .order-grid{display:grid!important;grid-template-columns:1fr!important;gap:16px!important}
+ html body .store-grid,html body .explore-grid,html body .sample-grid,html body .trend-grid,html body .everyone-grid,html body .wish-grid,html body .tpl-grid,html body .related-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ html body .footer-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 14px!important}
+ html body table{display:block!important;max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+ /* tap + iOS zoom band */
+ html body .btn,html body .ghost-btn,html body button,html body .fchip,html body .wish-tab{min-height:48px}
+ html body input,html body select,html body textarea{font-size:16px!important;min-height:48px;max-width:100%;box-sizing:border-box}
+ html body .field input,html body .field select,html body .field textarea{width:100%!important}
+ /* floating safe-area */
+ html body .help-fab,html body #acmHelpBtn{bottom:calc(84px + env(safe-area-inset-bottom))!important;right:calc(14px + env(safe-area-inset-right))!important}
+ html body #acmCartBtn,html body .cart-fab{bottom:calc(16px + env(safe-area-inset-bottom))!important;right:calc(14px + env(safe-area-inset-right))!important}
+ html body footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
+ h2{font-size:clamp(24px,7vw,32px)!important;line-height:1.15!important;overflow-wrap:break-word}
+}
+@media (max-width:400px){
+ html body .hero{padding:22px 14px 20px!important}
+ html body .store-grid,html body .explore-grid,html body .sample-grid,html body .trend-grid,html body .everyone-grid,html body .wish-grid,html body .tpl-grid,html body .related-grid{grid-template-columns:1fr!important}
+ html body .designs{gap:10px!important}
+ html body .topbar .site-brand{font-size:16px!important}
+}
+</style>
+<script id="mobile-ios-fix-js-25-12">
+(function(){"use strict";try{
+ /* iOS: canvas bojh halka — chhoti screen par preview fps aur kam */
+ if(window.matchMedia&&matchMedia("(max-width:760px)").matches){document.documentElement.classList.add("acm-mobile");}
+}catch(e){}})();
+</script>
+</body>
 </html>
