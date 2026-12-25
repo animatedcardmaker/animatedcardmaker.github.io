@@ -1144,6 +1144,12 @@ main.wrap>section,main.wrap>div{max-width:100%;margin-left:auto;margin-right:aut
 </div>
 <p id="sizeNote" style="font-weight:950">Selected: WhatsApp · 1080 × 1350 — card auto-fitted.</p>
 <div class="lock-note">🔒 No payment, no clean download. Preview is free with a watermark. After payment success, your unlock key opens the clean card download here. Gumroad key comes instantly. Ko-fi code comes by email after order check. A screenshot or a tip does not unlock.</div>
+<div id="couponBox" style="margin:14px 0;padding:14px;border:2px dashed #f5c451;border-radius:16px;background:#1d2752;color:#fff7e0">
+<label for="couponInput" style="font-weight:950;display:block;margin-bottom:8px">🎟️ Have a coupon? Enter your code</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="couponInput" type="text" autocomplete="off" placeholder="Coupon code" style="flex:1;min-width:160px;padding:12px;border-radius:12px;border:2px solid #f5c451;font-size:16px;text-transform:uppercase">
+<button type="button" id="couponApply" class="btn red" style="min-height:48px">Apply Coupon</button></div>
+<p id="couponMsg" role="status" aria-live="polite" style="font-weight:900;margin:10px 0 0"></p>
+<p id="couponLines" style="font-weight:950;margin:6px 0 0"></p></div>
 <div class="pay-btns">
 <a class="btn red" href="https://usamoneystories.gumroad.com/l/bbnegg" target="_blank" rel="noopener">Unlock on Gumroad — $4.99 Once</a>
 <a class="btn navy" href="https://ko-fi.com/s/290547f082" target="_blank" rel="noopener">Unlock on Ko-fi — $4.99 Once</a>
@@ -1321,7 +1327,8 @@ var inp=document.getElementById('designSearch'),box=document.getElementById('sea
 function render(q){box.innerHTML=pages.filter(function(p){return p[0].toLowerCase().indexOf(q.toLowerCase())>-1}).map(function(p){return '<p><a href="'+p[1]+'">'+p[0]+' →</a></p>'}).join('')||'<p>No match — try birthday or wedding.</p>'}
 if(inp){inp.addEventListener('input',function(){render(inp.value)});render('')}
 function counter(name){return fetch('https://abacus.jasoncameron.dev/get/animatedcardmaker/'+name).then(function(r){return r.json()}).then(function(d){return d.value}).catch(function(){return null})}
-Promise.all([counter('visits'),counter('cards')]).then(function(v){if(v[0]!=null){document.getElementById('liveCounters').textContent='❤️ '+Number(v[0]).toLocaleString()+' card lovers · '+(v[1]!=null?Number(v[1]).toLocaleString()+' cards made':'')}});
+function visitCount(){try{var today=new Date().toISOString().slice(0,10);if(localStorage.getItem('acm-visit-day')===today)return counter('visits');localStorage.setItem('acm-visit-day',today);return fetch('https://abacus.jasoncameron.dev/hit/animatedcardmaker/visits').then(function(r){return r.json()}).then(function(d){return d.value}).catch(function(){return counter('visits')})}catch(e){return counter('visits')}}
+Promise.all([visitCount(),counter('cards')]).then(function(v){var el=document.getElementById('liveCounters');if(el&&v[0]!=null){el.textContent='👀 '+Number(v[0]).toLocaleString()+' visitors · ❤️ card lovers · '+(v[1]!=null?Number(v[1]).toLocaleString()+' cards made':'');var e2=document.getElementById('liveCounters2');if(e2)e2.textContent=el.textContent}});
 var btn=document.getElementById('unlockVerifyBtn');
 if(btn)btn.addEventListener('click',function(){
  var key=document.getElementById('unlockKeyInput').value.trim(),st=document.getElementById('unlockStatus');
@@ -1363,6 +1370,7 @@ sync();document.addEventListener('input',sync);
 })();</script>
 </main>
 
+<section id="reviews" aria-label="Customer reviews" style="max-width:1180px;margin:28px auto;padding:24px;border:1px solid rgba(245,196,81,.35);border-radius:22px;background:#0e1530;color:#fff7e6;text-align:center"><h2 style="margin:0 0 8px">⭐ Customer Reviews</h2><p style="margin:0 auto;max-width:640px;line-height:1.6">No customer reviews yet. We do not post fake reviews — when a real buyer shares their words, their review will appear here.</p><p id="liveCounters2" style="font-weight:900;margin:14px 0 0"></p></section>
 <footer>
 <div class="airmail"></div>
 <div class="foot-wrap">
@@ -1901,6 +1909,31 @@ footer small,footer a{overflow-wrap:anywhere;word-break:break-word}
  document.querySelectorAll('.seg-tab').forEach(function(b){b.addEventListener('click',function(){history.replaceState(null,'','#'+b.dataset.seg);});});
  function thumbs(){document.querySelectorAll('.cart-item').forEach(function(it){if(it.querySelector('.cart-thumb'))return;var d=document.createElement('div');d.className='cart-thumb';d.innerHTML='<span>💌</span><b class="cart-price">Included in $4.99 once</b>';it.insertBefore(d,it.firstChild);});}
  new MutationObserver(thumbs).observe(document.getElementById('cartItems'),{childList:true,subtree:true});thumbs();
+})();
+</script>
+<script>
+(function(){
+var HASHES=["dcdd2899e3bc683d490c87996c72b19073caeff2a4dc1423a06057696c4c8cf0", "6fe5087dbf534eea10ee2af75693526cac03eceecbd57be8a6850d8b1873bb8b", "084a54219c5270154f64a13585a7851fe21897dd579801bf76b56a8734df75b5", "1450c6f0aef546362720cada2fab3a50fdec5594c3681d044254ab811fcf91d0"], BASE=4.99, VALUE=50;
+var input=document.getElementById('couponInput'),btn=document.getElementById('couponApply'),msg=document.getElementById('couponMsg'),lines=document.getElementById('couponLines');
+if(!input||!btn)return;
+function money(n){return '$'+n.toFixed(2)}
+async function sha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+btn.addEventListener('click',async function(){
+ var code=input.value.trim().toUpperCase();
+ if(!code){msg.textContent='Please enter a coupon code.';return}
+ btn.disabled=true;
+ try{
+  var h=await sha('acm-coupon-v1:'+code);
+  if(HASHES.indexOf(h)<0){msg.textContent='❌ This coupon code is not valid.';lines.textContent='';return}
+  var key='acmCouponUsed_'+h.slice(0,16);
+  if(localStorage.getItem(key)){msg.textContent='❌ This coupon has already been used. Each coupon works only once.';lines.textContent='';return}
+  localStorage.setItem(key,new Date().toISOString());
+  var off=Math.min(VALUE,BASE),due=Math.max(0,BASE-off);
+  msg.textContent='✅ Coupon applied! You save '+money(off)+' (coupon value up to $50.00, one-time use).';
+  lines.textContent='Unlock Everything: '+money(BASE)+' · Coupon discount: -'+money(off)+' · Total due: '+money(due);
+  input.disabled=true;btn.textContent='Coupon Applied ✓';
+ }catch(e){msg.textContent='Coupon check failed. Please try again.';btn.disabled=false}
+});
 })();
 </script>
 </body>

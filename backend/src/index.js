@@ -308,6 +308,30 @@ async function orderStatus(req, env, orderId) {
   });
 }
 
+
+// ---------- POST /api/redeem-coupon (one-time $50 coupon, hash only) ----------
+async function sha256Hex(text) {
+  const d = await crypto.subtle.digest("SHA-256", enc.encode(text));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function redeemCoupon(req, env) {
+  const body = await req.json().catch(() => ({}));
+  const code = String(body.code || "").trim().toUpperCase();
+  if (!code) return err("missing code");
+  const amount = Math.max(0, parseInt(body.amount_cents, 10) || 0);
+  const hash = await sha256Hex("acm-coupon-v1:" + code);
+  const r = await env.DB.prepare(
+    "UPDATE coupons SET status='used', used_at=datetime('now') WHERE code_hash=? AND status='active'"
+  ).bind(hash).run();
+  if (r.meta.changes !== 1) {
+    const row = await env.DB.prepare("SELECT status FROM coupons WHERE code_hash=?").bind(hash).first();
+    return err(row ? "coupon already used" : "invalid coupon", 400);
+  }
+  const row = await env.DB.prepare("SELECT amount_cents FROM coupons WHERE code_hash=?").bind(hash).first();
+  const discount = Math.min(row.amount_cents, amount || row.amount_cents);
+  return json({ ok: true, discount_cents: discount, coupon_value_cents: row.amount_cents });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -325,6 +349,7 @@ export default {
       if (req.method === "GET" && path.startsWith("/api/orders/")) {
         return await orderStatus(req, env, decodeURIComponent(path.slice("/api/orders/".length)));
       }
+      if (req.method === "POST" && path === "/api/redeem-coupon") return await redeemCoupon(req, env);
       if (path === "/api/health") return json({ ok: true, service: "animated-card-maker-api" });
       return err("not found", 404);
     } catch (e) {
