@@ -1181,8 +1181,8 @@ main.wrap>section,main.wrap>div{max-width:100%;margin-left:auto;margin-right:aut
 <section class="cart-panel" id="cartPanel" aria-label="Your cart">
 <h2>🛒 Your Cart <span id="cartCount">(0)</span></h2>
 <p>Add cards below. Choose one same message for every card, or a different message for each card.</p>
-<label style="font-weight:950"><input id="msgModeSame" type="radio" name="msgMode" value="same" checked><label for="msgModeSame" style="display:inline">Same message</label> Same message for all cards</label>
-<label style="font-weight:950;margin-left:16px"><input id="msgModeDiff" type="radio" name="msgMode" value="different"><label for="msgModeDiff" style="display:inline">Different message per card</label> Different message per card</label>
+<label class="cart-radio" for="msgModeSame"><input id="msgModeSame" type="radio" name="msgMode" value="same" checked><span>Same message for all cards</span></label>
+<label class="cart-radio" for="msgModeDiff"><input id="msgModeDiff" type="radio" name="msgMode" value="different"><span>Different message per card</span></label>
 <label for="sameMsg">Same message for every card</label><textarea id="sameMsg" rows="2" placeholder="Same message for every card in the cart">With love, for you!</textarea>
 <div id="cartItems"><p id="cartEmpty">Cart is empty — tap Add to Cart on any fresh or GIF card.</p></div>
 <p style="font-weight:900;background:#dcfce7;border:2px solid #22c55e;border-radius:14px;padding:10px">How the cart works: adding cards is free and only collects messages. You pay once — Unlock Everything $4.99 for all designs shown on this site, never per card, no subscription.</p><p id="cartTotal" style="font-weight:950">Total: $0.00 · Unlock Everything is still one $4.99 once.</p>
@@ -1524,14 +1524,12 @@ render(true);
         <li><a href="https://animatedcardmaker.github.io/privacy/" target="_blank" rel="noopener">Privacy Policy</a></li>
         <li><a href="https://animatedcardmaker.github.io/terms/" target="_blank" rel="noopener">Terms</a></li>
         <li><a href="https://animatedcardmaker.github.io/refund/" target="_blank" rel="noopener">Refund Policy</a></li>
-        <li><a href="https://usamoneystories.gumroad.com/l/bbnegg" target="_blank" rel="noopener">Unlock on Gumroad</a></li>
       </ul>
     </nav>
   </div>
 </div>
 <div class="foot-bottom">
   <span>© 2026 Everyday Digital Store · Animated Card Maker. All rights reserved.</span>
-  <span><a href="https://animatedcardmaker.github.io/privacy/" target="_blank" rel="noopener">Privacy</a> · <a href="https://animatedcardmaker.github.io/terms/" target="_blank" rel="noopener">Terms</a> · <a href="https://animatedcardmaker.github.io/refund/" target="_blank" rel="noopener">Refund</a></span>
 </div>
 </footer>
 
@@ -2469,6 +2467,61 @@ section[id],.hero,.sticker-hero,.v35-faq,#maker,#cartPanel{scroll-margin-top:150
    setTimeout(function(){land(name);},420);
   });
  });
+})();
+</script>
+
+<style id="v54-audit-fix">
+/* V54: contrast, scroll margin, FAQ tab, sticker title, marquee pause, cart radio */
+/* contrast sab heading + body: light par navy, dark band par safed */
+body{color:#263550!important}
+h1,h2,h3,h4,.sec-head h2,.hero h1{color:#12244a!important}
+p,li,small,label,.sub,.sec-head p{color:#2c3a58}
+a{color:#a81f16;text-underline-offset:3px}
+.premium-band h1,.premium-band h2,.premium-band h3,.premium-band h4,
+.sticker-hero h2,.sticker-hero h3,.sticker-hero .one-of-a-kind-sub,
+footer h2,footer h3,footer h4,#reviews h2{color:#fff!important}
+.premium-band p,.premium-band li,.sticker-hero .use,.sticker-hero>p,
+#reviews p,footer p,footer li,footer small{color:#f3e9d2!important}
+.premium-band .sec-head p,.premium-note,.bundle{color:#fde68a!important}
+.sticker-hero h2 em{color:#fde68a!important}
+.cart-panel h2,.cart-panel p,.cart-panel label,.cart-panel span,.cart-item,#cartEmpty,#cartTotal{color:#fff!important}
+.cart-panel p[style*="background:#dcfce7"],.cart-panel p[style*="background: #dcfce7"]{color:#14532d!important}
+.v35-faq{background:#fffdf8;border:1px solid #e8dcc4;border-radius:24px;padding:24px}
+.v35-faq h2{color:#12244a!important}
+.v35-faq details{background:#fff!important;color:#263550!important;border:1px solid #e8dcc4;border-radius:14px;margin:10px 0;padding:4px 8px}
+.v35-faq summary{color:#12244a!important}
+.v35-faq details p{color:#2c3a58!important}
+/* sticker title saaf, kata nahi */
+.sticker-hero h2,.sticker-hero .one-of-a-kind-sub{line-height:1.2!important;overflow:visible!important;overflow-wrap:break-word;word-break:normal}
+.sticker-card h3{color:#12244a!important;line-height:1.3!important;overflow-wrap:break-word;word-break:normal}
+.sticker-card p{color:#33415e!important}
+/* FAQ tab dikhe: desktop sab 9 tab ek kataar fit, mobile side-scroll */
+#segTabs{display:flex!important;visibility:visible!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none}
+#segTabs::-webkit-scrollbar{display:none}
+.seg-tab{flex:1 1 auto!important;min-width:0!important;padding:10px 8px!important;font-size:14px!important;white-space:nowrap!important;color:#12244a!important}
+.seg-tab.active{color:#fff!important}
+@media(max-width:760px){.seg-tab{flex:0 0 auto!important;padding:10px 14px!important;font-size:15px!important}}
+/* scroll margin: sticky header+tabs ke neeche section */
+html{scroll-padding-top:168px!important}
+section[id],.hero,.sticker-hero,.v35-faq,#maker,#cartPanel,#designs,#newDesigns,#pricing,#products,#stores,#calendar,#premium,#atelier,#reviews{scroll-margin-top:168px!important}
+@media(max-width:1100px){html{scroll-padding-top:96px!important}section[id],.hero,.sticker-hero,.v35-faq,#maker,#cartPanel,#designs,#newDesigns,#pricing,#products,#stores,#calendar,#premium,#atelier,#reviews{scroll-margin-top:96px!important}}
+/* marquee chalti rahe, hover/focus par pause */
+.occ-road{overflow:hidden!important}
+.occ-track{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;width:max-content!important;animation:occMove 36s linear infinite!important}
+.occ-road:hover .occ-track,.occ-road:focus-within .occ-track{animation-play-state:paused!important}
+.occ-chip{color:#12244a!important}
+body.motion-off .occ-track{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.occ-track{animation:none!important;flex-wrap:wrap!important;justify-content:center!important;width:auto!important}}
+/* cart radio sahi size, label saath */
+.cart-radio{display:inline-flex!important;align-items:center;gap:9px;margin:6px 18px 6px 0;font-weight:900;cursor:pointer;min-height:44px;color:#fff!important}
+.cart-radio input[type="radio"]{width:20px!important;height:20px!important;min-height:0!important;flex:0 0 auto;accent-color:#f5c451;cursor:pointer;margin:0}
+.cart-radio span{color:#fff!important}
+</style>
+<script id="v54-faq-tab">
+(function(){
+ function showTab(b){if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'});}
+ document.querySelectorAll('.seg-tab').forEach(function(b){b.addEventListener('click',function(){showTab(b);});});
+ var active=document.querySelector('.seg-tab.active');showTab(active);
 })();
 </script>
 </body>
