@@ -67,5 +67,5 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "Extract v51 site zip into repository root"
+          git commit -m "Extract v52 site zip into repository root"
           git push
