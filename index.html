@@ -294,7 +294,7 @@ body{background:linear-gradient(180deg,#dff3ff 0,#fff6e5 420px,var(--cream) 100%
 .atelier .cd-cover h3{font-size:clamp(30px,5vw,46px)!important;font-weight:900;background:linear-gradient(90deg,#FFE29A,#FF6B9D,#8EC5FF,#B8F1CC,#FFE29A);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:atelierHeadline 3s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(255,209,102,.6));display:inline-block}
 @media(prefers-reduced-motion:reduce){.atelier .sec-head h2,.atelier .cd-cover h3{animation:none!important}}
 
-/* V5: footer sahi kataar */
+/* V5: footer rows */
 footer{background:linear-gradient(180deg,#101736,#070812);color:#fff;text-align:left;padding:0 0 30px;margin-top:28px;overflow:hidden}
 footer .airmail{margin:0 0 34px!important}
 .foot-wrap{max-width:1180px;margin:0 auto;padding:0 22px}
@@ -2164,5 +2164,27 @@ footer a{word-break:break-word}
  });
 })();
 </script>
+<style id="v48-footer-fix">
+/* V48: footer store names must not break mid-word - stores get a full-width row */
+.foot-grid{grid-template-columns:1.5fr 1fr 1fr!important;gap:30px 44px!important}
+.foot-grid>nav[aria-label="Legal"]{grid-column:3;grid-row:1}
+.foot-grid>nav[aria-label="Our stores"]{grid-column:1/-1;grid-row:2}
+.foot-stores{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+.foot-store{min-width:0!important;overflow:hidden}
+.foot-store>span:last-child{min-width:0;overflow-wrap:normal!important;word-break:normal!important;line-height:1.3}
+.foot-store small{word-break:normal!important;overflow-wrap:anywhere;white-space:normal}
+.foot-brand{flex-wrap:nowrap;white-space:nowrap}
+@media(max-width:900px){
+ .foot-grid{grid-template-columns:1fr 1fr!important}
+ .foot-grid>nav[aria-label="Legal"]{grid-column:auto;grid-row:auto}
+ .foot-grid>nav[aria-label="Our stores"]{grid-column:1/-1;grid-row:auto}
+ .foot-stores{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+ .foot-grid{grid-template-columns:1fr!important;gap:26px!important}
+ .foot-stores{grid-template-columns:1fr!important}
+ .foot-brand{white-space:normal}
+}
+</style>
 </body>
 </html>
