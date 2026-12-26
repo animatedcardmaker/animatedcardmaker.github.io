@@ -1302,15 +1302,15 @@ main.wrap>section,main.wrap>div{max-width:100%;margin-left:auto;margin-right:aut
   <div class="compare">
     <div class="receipt old"><div>OTHER CARD SITES</div><div class="big">$36</div><p>every year, auto-renewing<br>Cancel and your cards stop.</p></div>
     <div class="vs">VS</div>
-    <div class="receipt ours"><div>ANIMATED CARD MAKER</div><div class="big">$4.99</div><p><b>once — yours forever</b><br>All all designs shown on this site. No subscription.</p><br><a class="btn red" href="https://usamoneystories.gumroad.com/l/bbnegg" target="_blank" rel="noopener">Unlock All designs shown here</a></div>
+    <div class="receipt ours"><div>ANIMATED CARD MAKER</div><div class="big">$4.99</div><p><b>once — yours forever</b><br>All designs shown on this site. No subscription.</p><br><a class="btn red" href="https://usamoneystories.gumroad.com/l/bbnegg" target="_blank" rel="noopener">Unlock All designs shown here</a></div>
   </div>
 </section>
 
 <section id="pricing">
-  <div class="sec-head"><h2>Simple pricing, no surprises</h2><p>Start free. Unlock everything once. Or let us hand-make one special card for you.</p></div>
+  <div class="sec-head"><h2>Simple pricing, no surprises</h2><p>Free = preview with watermark. $4.99 once = clean download of every design shown here. $9.99 = we hand-make one custom card for you.</p></div>
   <div class="pricing">
-    <div class="price"><h3>Free</h3><div class="amount">$0</div><ul><li>Basic designs, every occasion</li><li>Live name &amp; message</li><li>WhatsApp sharing</li></ul><a class="btn navy" href="#maker">Make a Free Card</a></div>
-    <div class="price hot"><span class="tag">BEST VALUE ★</span><h3>Unlock Everything</h3><div class="amount">$4.99 <small>once</small></div><ul><li>All all designs shown on this site unlocked</li><li>Every occasion, all year</li><li>No subscription, no auto-renew</li></ul><a class="btn red" href="https://usamoneystories.gumroad.com/l/bbnegg" target="_blank" rel="noopener">Unlock on Gumroad</a> <a class="btn navy" href="https://ko-fi.com/s/290547f082" target="_blank" rel="noopener">Unlock on Ko-fi</a></div>
+    <div class="price"><h3>Free Preview</h3><div class="amount">$0</div><ul><li>Preview basic designs with a watermark</li><li>Live name &amp; message</li><li>WhatsApp sharing</li><li>No clean download or save</li></ul><a class="btn navy" href="#maker">Make a Free Card</a></div>
+    <div class="price hot"><span class="tag">BEST VALUE ★</span><h3>Unlock Everything</h3><div class="amount">$4.99 <small>once</small></div><ul><li>All designs shown on this site unlocked</li><li>Clean download &amp; save, no watermark</li><li>Every occasion, all year</li><li>Pay once — no subscription, no auto-renew</li></ul><a class="btn red" href="https://usamoneystories.gumroad.com/l/bbnegg" target="_blank" rel="noopener">Unlock on Gumroad</a> <a class="btn navy" href="https://ko-fi.com/s/290547f082" target="_blank" rel="noopener">Unlock on Ko-fi</a></div>
     <div class="price"><h3>We Make It For You</h3><div class="amount">$9.99 <small>per card</small></div><ul><li>Custom card made by us</li><li>Your photo, words &amp; style</li><li>Delivered by email in 24 hours</li></ul><a class="btn navy" href="https://usamoneystories.gumroad.com/l/lrbjx" target="_blank" rel="noopener">Order a Custom Card — $9.99</a></div>
   </div>
 </section>
@@ -1348,7 +1348,7 @@ function render(q){box.innerHTML=pages.filter(function(p){return p[0].toLowerCas
 if(inp){inp.addEventListener('input',function(){render(inp.value)});render('')}
 function counter(name){return fetch('https://abacus.jasoncameron.dev/get/animatedcardmaker/'+name).then(function(r){return r.json()}).then(function(d){return d.value}).catch(function(){return null})}
 function visitCount(){try{var today=new Date().toISOString().slice(0,10);if(localStorage.getItem('acm-visit-day')===today)return counter('visits');localStorage.setItem('acm-visit-day',today);return fetch('https://abacus.jasoncameron.dev/hit/animatedcardmaker/visits').then(function(r){return r.json()}).then(function(d){return d.value}).catch(function(){return counter('visits')})}catch(e){return counter('visits')}}
-Promise.all([visitCount(),counter('cards')]).then(function(v){var el=document.getElementById('liveCounters');if(el&&v[0]!=null){el.textContent='👀 '+Number(v[0]).toLocaleString()+' visits counted (once per device per day)';var e2=document.getElementById('liveCounters2');if(e2)e2.textContent=el.textContent}});
+Promise.all([visitCount(),counter('cards')]).then(function(v){var el=document.getElementById('liveCounters');if(el&&v[0]!=null){el.textContent='👀 '+Number(v[0]).toLocaleString()+' visits counted (once per device per day)';}});
 var btn=document.getElementById('unlockVerifyBtn');
 if(btn)btn.addEventListener('click',function(){
  var key=document.getElementById('unlockKeyInput').value.trim(),st=document.getElementById('unlockStatus');
@@ -1488,7 +1488,7 @@ more.addEventListener('click',function(){render(false);});
 render(true);
 })();
 </script>
-<section id="reviews" aria-label="Customer reviews" style="max-width:1180px;margin:28px auto;padding:24px;border:1px solid rgba(245,196,81,.35);border-radius:22px;background:#0e1530;color:#fff7e6;text-align:center"><h2 style="margin:0 0 8px">⭐ Customer Reviews</h2><p style="margin:0 auto;max-width:640px;line-height:1.6">No customer reviews yet. We do not post fake reviews — when a real buyer shares their words, their review will appear here.</p><p id="liveCounters2" style="font-weight:900;margin:14px 0 0"></p></section>
+<section id="reviews" aria-label="Customer reviews" style="max-width:1180px;margin:28px auto;padding:24px;border:1px solid rgba(245,196,81,.35);border-radius:22px;background:#0e1530;color:#fff7e6;text-align:center"><h2 style="margin:0 0 8px">⭐ Customer Reviews</h2><p style="margin:0 auto;max-width:640px;line-height:1.6">No customer reviews yet. We do not post fake reviews — when a real buyer shares their words, their review will appear here.</p></section>
 <footer>
 <div class="airmail"></div>
 <div class="foot-wrap">
@@ -1692,7 +1692,7 @@ setTimeout(popCard,500);
   return '<button type="button" class="premium-card" data-i="'+p.i+'" style="background:'+p.bg+'" aria-label="Use premium card '+p.name+'"><span class="premium-badge">★ PREMIUM</span><div class="premium-art">'+p.art+'</div><h3>'+p.name+'</h3><p>'+p.line+'</p><div class="premium-price"><b>'+p.value+'</b><span>INCLUDED · $4.99 ONCE</span></div></button>';
  }
  var html=premium.map(card).join("");
- $("premiumTrack").innerHTML=html+html;
+ $("premiumTrack").innerHTML=html;
  var cards=$("premiumTrack").querySelectorAll(".premium-card");
  for(var j=0;j<cards.length;j++){
   cards[j].addEventListener("click",function(){
@@ -1984,7 +1984,7 @@ function show(name,scroll){
  all.forEach(function(el){el.classList.toggle('seg-hidden',el.getAttribute('data-segment')!==name);});
  document.querySelectorAll('.seg-tab').forEach(function(b){var on=b.getAttribute('data-seg')===name;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
  try{history.replaceState(null,'','#'+name);}catch(e){}
- if(scroll){var t=document.getElementById('segTabs');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}
+ if(scroll){var first=document.querySelector('[data-segment="'+name+'"]:not(.seg-hidden)');if(first){first.scrollIntoView({behavior:'smooth',block:'start'});}else{var t=document.getElementById('segTabs');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}}
 }
 document.querySelectorAll('.seg-tab').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-seg'),true);});});
 var anchorSeg={'#maker':'make','#cartPanel':'make','#designs':'designs','#v40Collection':'designs','#freshDesigns':'designs','#gifCards':'designs','#handmade':'designs','#newDesigns':'newdesigns','#premium':'premium','#atelier':'cd','#calendar':'calendar','#pricing':'shop','#products':'shop','#stores':'shop'};
@@ -1994,7 +1994,7 @@ document.addEventListener('click',function(e){
  if(e.target.closest&&e.target.closest('#stickyCart')){show('make',false);setTimeout(function(){var c=document.getElementById('cartPanel');if(c)c.scrollIntoView({behavior:'smooth'});},60);}
 },true);
 var start=(location.hash||'').replace('#','');
-show(map[start]?start:(anchorSeg['#'+start]||'make'),false);
+show(map[start]?start:(anchorSeg['#'+start]||'make'),false);if(start&&anchorSeg['#'+start]){setTimeout(function(){var el=document.getElementById(start);if(el)el.scrollIntoView({block:'start'});},60);}
 window.showSegment=show;
 })();
 </script>
@@ -2362,6 +2362,55 @@ footer p,footer li,footer small{color:#c7d2ea!important}
 .sec-head p,.sub{font-size:17px!important}
 :focus-visible{outline:3px solid var(--v50coral)!important;outline-offset:2px}
 @media(max-width:640px){body{font-size:16.5px}.tile-art{font-size:38px!important}}
+</style>
+<style id="v52-audit-fix">
+/* V52 audit fix: nav dark, heading contrast, sticky cover, spacing, premium single, cart white text */
+/* nav text gehra */
+header .logo,header nav a{color:#16264a!important;opacity:1!important;font-weight:850}
+header nav a:hover,header nav a:focus-visible{color:#c93a2e!important;text-decoration:underline;text-underline-offset:4px}
+.seg-tab{color:#16264a!important;font-weight:850}
+.seg-tab.active{color:#fff!important}
+/* heading: light section navy, dark section white */
+.hero h1,.sec-head h2,h2,h3{color:#16264a!important}
+.hero h1 em{color:#c93a2e!important}
+.sticker-hero h2,.sticker-hero h3,.premium-band .sec-head h2,.premium-band h2,#reviews h2,footer h2,footer h3{color:#fff!important}
+.sticker-hero h2 em{color:#fde68a!important}
+.premium-band .sec-head p{color:#fde68a!important}
+#reviews p{color:#fff7e6!important}
+.atelier .sec-head h2{color:#16264a!important}
+.premium-card h3,.premium-card p{color:#fff!important}
+/* sticky cover band: header+tabs ke neeche section */
+html{scroll-padding-top:176px!important}
+section[id],#maker,#cartPanel,#designs,#newDesigns,#pricing,#products,#stores,#calendar,#premium,#atelier,.hero,.sticker-hero,.v35-faq{scroll-margin-top:176px!important}
+header{position:sticky;top:0;z-index:70}
+.seg-tabs{position:sticky;top:66px!important;z-index:65!important}
+@media(max-width:1100px){
+ header{position:static!important}
+ .seg-tabs{top:0!important}
+ html{scroll-padding-top:78px!important}
+ section[id],#maker,#cartPanel,#designs,#newDesigns,#pricing,#products,#stores,#calendar,#premium,#atelier,.hero,.sticker-hero,.v35-faq{scroll-margin-top:78px!important}
+}
+/* spacing ek jaisa */
+main.wrap>section,main.wrap>.hero{margin-top:30px!important;margin-bottom:30px!important}
+.sec-head{margin:0 auto 20px!important}
+.sec-head h2{margin:0 0 8px!important;line-height:1.15!important}
+.sec-head p{margin:0 auto!important;line-height:1.6!important}
+.pricing{gap:20px!important;align-items:stretch!important}
+.price{padding:24px 20px!important}
+.price ul{line-height:1.65!important;text-align:left}
+.price .btn{margin-top:12px}
+/* premium duplicate hata: 8 unique, side scroll, loop animation band */
+.premium-track{animation:none!important;width:max-content;max-width:none}
+.premium-track-wrap{overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.premium-card{flex:0 0 auto}
+/* cart text safed dark panel par */
+.cart-panel{background:#111936!important;color:#fff!important;border:1px solid rgba(245,196,81,.5)!important}
+.cart-panel h2,.cart-panel p,.cart-panel label,.cart-panel b,.cart-panel span,.cart-item,.cart-item b,#cartEmpty,#cartTotal,#couponMsg,#couponLines{color:#fff!important}
+.cart-panel textarea,.cart-panel input[type="text"]{background:#0b1226!important;color:#fff!important;border-color:#f5c451!important}
+.cart-panel textarea::placeholder,.cart-panel input::placeholder{color:#c7d2ea!important}
+.cart-item{background:#172554!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:14px;padding:12px}
+.cart-panel p[style*="background:#dcfce7"],.cart-panel p[style*="background: #dcfce7"]{color:#14532d!important}
+#couponSuccess,#couponSuccess *{color:#fff!important}
 </style>
 </body>
 </html>
