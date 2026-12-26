@@ -843,7 +843,7 @@ section h2{color:inherit}
 <main class="wrap">
 <nav class="seg-tabs" aria-label="Page sections" id="segTabs">
 <button type="button" class="seg-tab active" data-seg="make">✉️ Make Card</button>
-<button type="button" class="seg-tab" data-seg="designs">🎨 Designs</button>
+<button type="button" class="seg-tab" data-seg="designs">🎨 Designs</button><button type="button" class="seg-tab" data-seg="newdesigns">✨ New Designs</button>
 <button type="button" class="seg-tab" data-seg="stickers">🏷️ Stickers</button>
 <button type="button" class="seg-tab" data-seg="premium">⭐ Premium</button>
 <button type="button" class="seg-tab" data-seg="cd">💿 CD Music</button>
@@ -1167,7 +1167,7 @@ main.wrap>section,main.wrap>div{max-width:100%;margin-left:auto;margin-right:aut
 <label for="couponInput" style="font-weight:950;display:block;margin-bottom:8px">🎟️ Have a coupon? Enter your code</label>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="couponInput" type="text" autocomplete="off" placeholder="Coupon code" style="flex:1;min-width:160px;padding:12px;border-radius:12px;border:2px solid #f5c451;font-size:16px;text-transform:uppercase">
 <button type="button" id="couponApply" class="btn red" style="min-height:48px">Apply Coupon</button></div>
-<p id="couponMsg" role="status" aria-live="polite" style="font-weight:900;margin:10px 0 0"></p>
+<div id="couponSuccess" role="status" aria-live="polite" hidden style="margin:14px 0 0;padding:16px;border-radius:16px;background:#14532d;border:3px solid #4ade80;color:#fff;font-size:20px;font-weight:950;line-height:1.35"></div><p id="couponMsg" role="status" aria-live="polite" style="font-weight:900;margin:10px 0 0;font-size:17px"></p>
 <p id="couponLines" style="font-weight:950;margin:6px 0 0"></p></div>
 <div class="pay-btns">
 <a class="btn red" href="https://usamoneystories.gumroad.com/l/bbnegg" target="_blank" rel="noopener">Unlock on Gumroad — $4.99 Once</a>
@@ -1389,6 +1389,104 @@ sync();document.addEventListener('input',sync);
 })();</script>
 </main>
 
+
+<section id="newDesigns" aria-label="New designs by category">
+<div class="sec-head"><h2>✨ New Designs</h2><p>Every new card and sticker design is added here first, sorted by category. The front page stays clean and fast.</p></div>
+<div class="nd-cats" role="group" aria-label="Design categories">
+<button type="button" class="nd-cat active" data-cat="all">All</button>
+<button type="button" class="nd-cat" data-cat="Birthday">🎂 Birthday</button>
+<button type="button" class="nd-cat" data-cat="Love">❤️ Love</button>
+<button type="button" class="nd-cat" data-cat="New Year">🎆 New Year</button>
+<button type="button" class="nd-cat" data-cat="Thank You">🙏 Thank You</button>
+<button type="button" class="nd-cat" data-cat="Wedding">💍 Wedding</button>
+<button type="button" class="nd-cat" data-cat="Sticker">🏷️ Stickers</button>
+</div>
+<div id="ndGrid" class="nd-grid"></div>
+<p id="ndCount" aria-live="polite" style="font-weight:900;text-align:center"></p>
+<div style="text-align:center"><button type="button" id="ndMore" class="btn red" style="min-height:52px;font-size:18px;padding:14px 28px">Load More Designs</button></div>
+</section>
+<style id="v46-fix">
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.nd-cats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.nd-cat{min-height:48px;padding:12px 18px;border-radius:999px;border:2px solid #f5c451;background:#111936;color:#fff7e0;font-weight:950;font-size:16px;cursor:pointer}
+.nd-cat.active{background:#f5c451;color:#111936}
+.nd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:18px}
+.nd-card{background:#111936;border:2px solid rgba(245,196,81,.45);border-radius:20px;padding:16px;color:#fff7e0;min-width:0}
+.nd-art{font-size:64px;text-align:center;padding:28px 6px;border-radius:16px;margin-bottom:12px}
+.nd-card h3{margin:6px 0;font-size:20px}.nd-card p{color:#d7def5}
+.nd-badge{display:inline-block;background:#f5c451;color:#111936;font-weight:950;border-radius:999px;padding:5px 12px}
+@media(max-width:760px){
+ .wrap{padding-left:14px!important;padding-right:14px!important;max-width:100%!important}
+ header .wrap{gap:8px} nav{display:none!important}
+ .seg-tabs{display:flex;overflow-x:auto;flex-wrap:nowrap!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px}
+ .seg-tab{flex:0 0 auto;min-height:48px;font-size:15px}
+ h1{font-size:clamp(34px,11vw,52px)!important;line-height:1.05!important}
+ h2{font-size:clamp(26px,8vw,38px)!important}
+ body,p,li{font-size:16px;line-height:1.55}
+ button,.btn,a.btn{min-height:48px}
+ input,textarea,select{font-size:16px!important;max-width:100%}
+ .nd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .nd-art{font-size:44px;padding:20px 4px}.nd-card{padding:12px}.nd-card h3{font-size:17px}
+ .tiles,.fresh-grid,.gif-grid,.one-of-a-kind-grid,.products,.stores,.pricing,.v40-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ img,video,canvas{max-width:100%!important;height:auto}
+}
+@media(max-width:380px){.nd-grid,.tiles,.fresh-grid,.gif-grid,.one-of-a-kind-grid,.v40-grid{grid-template-columns:1fr!important}}
+@supports(padding:max(0px)){body{padding-bottom:max(0px,env(safe-area-inset-bottom))}}
+</style>
+<script id="v46-new-designs">
+(function(){
+var DATA=[
+["Birthday","🎂","Confetti Cake Pop","linear-gradient(150deg,#fdf2f8,#f9a8d4,#be123c)"],
+["Love","❤️","Rose Garden Letter","linear-gradient(150deg,#fff1f2,#fda4af,#881337)"],
+["New Year","🎆","Fireworks Sky 2027","linear-gradient(160deg,#1e3a8a,#7c3aed,#db2777)"],
+["Thank You","🙏","Sunflower Thanks","linear-gradient(140deg,#365314,#65a30d,#fde68a)"],
+["Wedding","💍","Golden Rings Day","linear-gradient(155deg,#fffbeb,#fcd34d,#92400e)"],
+["Sticker","📼","Retro Cassette","linear-gradient(150deg,#312e81,#db2777,#f59e0b)"],
+["Birthday","🎈","Balloon Sky Party","linear-gradient(150deg,#e0f2fe,#38bdf8,#1d4ed8)"],
+["Love","💌","Love Letter Post","linear-gradient(150deg,#fce7f3,#f472b6,#9d174d)"],
+["New Year","🥂","Golden Countdown","linear-gradient(160deg,#111827,#b45309,#facc15)"],
+["Thank You","🌸","Grateful Bloom","linear-gradient(150deg,#ecfdf5,#6ee7b7,#047857)"],
+["Wedding","🌸","Blossom Vows","linear-gradient(155deg,#fdf2f8,#fbcfe8,#be185d)"],
+["Sticker","🐱","Astronaut Cat","linear-gradient(150deg,#0f172a,#2563eb,#67e8f9)"],
+["Birthday","🧁","Cupcake Wish","linear-gradient(150deg,#fff7ed,#fdba74,#ea580c)"],
+["Love","🌙","Moonlight Love","linear-gradient(150deg,#1e1b4b,#6d28d9,#ec4899)"],
+["New Year","⭐","Fresh Start Stars","linear-gradient(160deg,#082f49,#0369a1,#67e8f9)"],
+["Thank You","☀️","Sunshine Thanks","linear-gradient(150deg,#fef9c3,#facc15,#f97316)"],
+["Wedding","🕊️","Elegant Pearl Day","linear-gradient(155deg,#f8fafc,#e2e8f0,#64748b)"],
+["Sticker","🍄","Mushroom Cottage","linear-gradient(150deg,#fef3c7,#f59e0b,#92400e)"],
+["Birthday","🎉","Golden Birthday Wish","linear-gradient(150deg,#451a03,#d97706,#fde68a)"],
+["Love","🌹","You And Me Roses","linear-gradient(150deg,#4c0519,#e11d48,#fda4af)"],
+["New Year","🎇","Sparkle New Year","linear-gradient(160deg,#020617,#7c3aed,#f472b6)"],
+["Thank You","💛","Heartfelt Note","linear-gradient(150deg,#fffbeb,#fde68a,#d97706)"],
+["Wedding","✨","New Beginning Glow","linear-gradient(155deg,#ecfeff,#67e8f9,#0e7490)"],
+["Sticker","🪩","Disco Ball Party","linear-gradient(150deg,#111827,#a21caf,#facc15)"]
+];
+var cat='all',shown=0,grid=document.getElementById('ndGrid'),more=document.getElementById('ndMore'),count=document.getElementById('ndCount');
+if(!grid||!more)return;
+function list(){return DATA.filter(function(d){return cat==='all'||d[0]===cat;});}
+function render(reset){
+ var items=list();
+ if(reset){shown=0;grid.innerHTML='';}
+ var next=items.slice(shown,shown+8);
+ next.forEach(function(d){
+  var el=document.createElement('article');el.className='nd-card';el.dataset.category=d[0];
+  el.innerHTML='<div class="nd-art" style="background:'+d[3]+'">'+d[1]+'</div><span class="nd-badge">'+d[0]+'</span><h3>'+d[2]+'</h3><p>New '+d[0]+' design · Digital design only</p><a class="btn red" href="#maker">Make This Card</a>';
+  grid.appendChild(el);
+ });
+ shown+=next.length;
+ count.textContent='Showing '+shown+' of '+items.length+' new designs'+(cat==='all'?'':' in '+cat);
+ more.hidden=shown>=items.length;
+ more.textContent=shown>=items.length?'All Designs Shown':'Load More Designs';
+}
+document.querySelectorAll('.nd-cat').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.nd-cat').forEach(function(x){x.classList.remove('active');});
+ b.classList.add('active');cat=b.dataset.cat;render(true);
+});});
+more.addEventListener('click',function(){render(false);});
+render(true);
+})();
+</script>
 <section id="reviews" aria-label="Customer reviews" style="max-width:1180px;margin:28px auto;padding:24px;border:1px solid rgba(245,196,81,.35);border-radius:22px;background:#0e1530;color:#fff7e6;text-align:center"><h2 style="margin:0 0 8px">⭐ Customer Reviews</h2><p style="margin:0 auto;max-width:640px;line-height:1.6">No customer reviews yet. We do not post fake reviews — when a real buyer shares their words, their review will appear here.</p><p id="liveCounters2" style="font-weight:900;margin:14px 0 0"></p></section>
 <footer>
 <div class="airmail"></div>
@@ -1871,6 +1969,7 @@ setInterval(function(){sec.classList.toggle("alt-anim")},6000);
 var map={
  make:['.hero','#maker','.size-bar','#cartPanel'],
  designs:['#v40Collection','#freshDesigns','#gifCards','#designs','#handmade'],
+ newdesigns:['#newDesigns'],
  stickers:['.sticker-hero'],
  premium:['#premium'],
  cd:['#atelier'],
@@ -1887,7 +1986,7 @@ function show(name,scroll){
  if(scroll){var t=document.getElementById('segTabs');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}
 }
 document.querySelectorAll('.seg-tab').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-seg'),true);});});
-var anchorSeg={'#maker':'make','#cartPanel':'make','#designs':'designs','#v40Collection':'designs','#freshDesigns':'designs','#gifCards':'designs','#handmade':'designs','#premium':'premium','#atelier':'cd','#calendar':'calendar','#pricing':'shop','#products':'shop','#stores':'shop'};
+var anchorSeg={'#maker':'make','#cartPanel':'make','#designs':'designs','#v40Collection':'designs','#freshDesigns':'designs','#gifCards':'designs','#handmade':'designs','#newDesigns':'newdesigns','#premium':'premium','#atelier':'cd','#calendar':'calendar','#pricing':'shop','#products':'shop','#stores':'shop'};
 document.addEventListener('click',function(e){
  var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
  if(a){var seg=anchorSeg[a.getAttribute('href')];if(seg){show(seg,false);}}
@@ -1922,7 +2021,7 @@ footer small,footer a{overflow-wrap:anywhere;word-break:break-word}
 </style>
 <script id="v42-fix-js">
 (function(){
- var map={make:'make',maker:'make',designs:'designs',stickers:'stickers',premium:'premium',cd:'cd',atelier:'cd',calendar:'calendar',shop:'shop',pricing:'shop',products:'shop',stores:'shop',faq:'faq'};
+ var map={make:'make',maker:'make',designs:'designs',newdesigns:'newdesigns',stickers:'stickers',premium:'premium',cd:'cd',atelier:'cd',calendar:'calendar',shop:'shop',pricing:'shop',products:'shop',stores:'shop',faq:'faq'};
  function fromHash(){var h=(location.hash||'').replace('#','');if(map[h]&&window.showSegment)showSegment(map[h],false);}
  addEventListener('hashchange',fromHash);setTimeout(fromHash,50);
  document.querySelectorAll('.seg-tab').forEach(function(b){b.addEventListener('click',function(){history.replaceState(null,'','#'+b.dataset.seg);});});
@@ -1933,7 +2032,7 @@ footer small,footer a{overflow-wrap:anywhere;word-break:break-word}
 <script>
 (function(){
 var HASHES=["dcdd2899e3bc683d490c87996c72b19073caeff2a4dc1423a06057696c4c8cf0", "6fe5087dbf534eea10ee2af75693526cac03eceecbd57be8a6850d8b1873bb8b", "084a54219c5270154f64a13585a7851fe21897dd579801bf76b56a8734df75b5", "1450c6f0aef546362720cada2fab3a50fdec5594c3681d044254ab811fcf91d0"], BASE=4.99, VALUE=50;
-var input=document.getElementById('couponInput'),btn=document.getElementById('couponApply'),msg=document.getElementById('couponMsg'),lines=document.getElementById('couponLines');
+var input=document.getElementById('couponInput'),btn=document.getElementById('couponApply'),msg=document.getElementById('couponMsg'),lines=document.getElementById('couponLines'),ok=document.getElementById('couponSuccess');
 if(!input||!btn)return;
 function money(n){return '$'+n.toFixed(2)}
 async function sha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
@@ -1943,13 +2042,13 @@ btn.addEventListener('click',async function(){
  btn.disabled=true;
  try{
   var h=await sha('acm-coupon-v1:'+code);
-  if(HASHES.indexOf(h)<0){msg.textContent='❌ This coupon code is not valid.';lines.textContent='';return}
+  if(HASHES.indexOf(h)<0){msg.style.color='#fca5a5';msg.textContent='❌ This coupon code is not valid. Please check the code and try again.';lines.textContent='';if(ok)ok.hidden=true;btn.disabled=false;return}
   var key='acmCouponUsed_'+h.slice(0,16);
-  if(localStorage.getItem(key)){msg.textContent='❌ This coupon has already been used. Each coupon works only once.';lines.textContent='';return}
+  if(localStorage.getItem(key)){msg.style.color='#fca5a5';msg.textContent='❌ This coupon has already been used. Each coupon works only once.';lines.textContent='';if(ok)ok.hidden=true;btn.disabled=false;return}
   localStorage.setItem(key,new Date().toISOString());
   var off=Math.min(VALUE,BASE),due=Math.max(0,BASE-off);
-  msg.textContent='✅ Coupon applied! You save '+money(off)+' (coupon value up to $50.00, one-time use).';
-  lines.textContent='Unlock Everything: '+money(BASE)+' · Coupon discount: -'+money(off)+' · Total due: '+money(due);
+  msg.style.color='#4ade80';msg.textContent='✅ Coupon applied successfully!';if(ok){ok.hidden=false;ok.innerHTML='🎉 Coupon Applied Successfully!<br>You save '+money(off)+' today.<br><span style="font-size:17px">Coupon value: up to $50.00 · One-time use</span>';ok.scrollIntoView({behavior:'smooth',block:'center'});}
+  lines.style.fontSize='19px';lines.style.color='#fff';lines.textContent='Unlock Everything: '+money(BASE)+'  ·  Coupon discount: -'+money(off)+'  ·  Total due: '+money(due);
   input.disabled=true;btn.textContent='Coupon Applied ✓';
  }catch(e){msg.textContent='Coupon check failed. Please try again.';btn.disabled=false}
 });
