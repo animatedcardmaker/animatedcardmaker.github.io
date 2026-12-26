@@ -1187,8 +1187,8 @@ main.wrap>section,main.wrap>div{max-width:100%;margin-left:auto;margin-right:aut
 <div id="cartItems"><p id="cartEmpty">Cart is empty — tap Add to Cart on any fresh or GIF card.</p></div>
 <p style="font-weight:900;background:#dcfce7;border:2px solid #22c55e;border-radius:14px;padding:10px">How the cart works: adding cards is free and only collects messages. You pay once — Unlock Everything $4.99 for all designs shown on this site, never per card, no subscription.</p><p id="cartTotal" style="font-weight:950">Total: $0.00 · Unlock Everything is still one $4.99 once.</p>
 <div class="pay-btns">
-<a class="btn red" href="https://usamoneystories.gumroad.com/l/bbnegg" target="_blank" rel="noopener">Pay on Gumroad</a>
-<a class="btn navy" href="https://ko-fi.com/s/290547f082" target="_blank" rel="noopener">Pay on Ko-fi</a>
+<a class="btn red pay-off" href="https://usamoneystories.gumroad.com/l/bbnegg" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">Pay on Gumroad</a>
+<a class="btn navy pay-off" href="https://ko-fi.com/s/290547f082" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">Pay on Ko-fi</a>
 </div>
 </section>
 <section class="sticker-hero" aria-label="New sticker and card designs">
@@ -2542,5 +2542,65 @@ main.wrap .hero .pop-card small{color:#7c2d12!important}
 .stamps .stamp.active{background:#8b1a1a!important;color:#ffffff!important;border-color:#ffffff!important;outline:2px dashed #8b1a1a!important}
 .collage-stamp{color:#8b1a1a!important;border-color:#b4533f!important}
 </style>
+
+<style id="v57-final">
+/* V57 final layer: heading contrast, premium/CD dark text, hero dashed bar, empty cart pay off */
+/* light sections: navy headings */
+body main.wrap section h1,body main.wrap section h2,body main.wrap section h3{color:#12244a!important;-webkit-text-fill-color:#12244a!important;background:none!important}
+body main.wrap section .sec-head p{color:#2c3a58!important}
+body main.wrap section.size-bar h2{color:#12244a!important;-webkit-text-fill-color:#12244a!important;background:none!important}
+/* dark bands: white headings */
+body main.wrap section.premium-band>.sec-head h2,body main.wrap section.sticker-hero>h2,body main.wrap section.sticker-hero>h3.one-of-a-kind-sub,body main.wrap section#reviews h2,body main.wrap section.cart-panel>h2{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+body main.wrap section.premium-band>.sec-head p{color:#fde9c8!important}
+body main.wrap section.premium-band .premium-note{color:#fde68a!important}
+body main.wrap section.sticker-hero>.use{color:#e6ebff!important}
+body main.wrap section.sticker-hero h2 em{color:#fde68a!important;-webkit-text-fill-color:#fde68a!important}
+body main.wrap section#reviews p{color:#fff7e6!important}
+body main.wrap section.cart-panel p,body main.wrap section.cart-panel label,body main.wrap section.cart-panel .cart-item,body main.wrap section.cart-panel #cartEmpty,body main.wrap section.cart-panel #cartTotal{color:#ffffff!important}
+body main.wrap section.cart-panel p[style*="background:#dcfce7"]{color:#14532d!important}
+body footer h2,body footer h3,body footer h4{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+body footer p,body footer li,body footer small{color:#dbe4f5!important}
+/* hero dark panel + dashed bar text visible */
+body main.wrap .hero h1,body main.wrap .hero h1 .w{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+body main.wrap .hero h1 em,body main.wrap .hero h1 em .w{color:#ffd166!important;-webkit-text-fill-color:#ffd166!important}
+body main.wrap .hero .masthead{color:#ffffff!important;border-top-color:#f5c451!important;border-bottom-color:rgba(245,196,81,.65)!important}
+body main.wrap .hero .cover-lines span{color:#ffffff!important}
+body main.wrap .hero .eyebrow{background:#fffaf0!important;color:#8b1a1a!important;-webkit-text-fill-color:#8b1a1a!important;border:2px dashed #b42318!important;opacity:1!important;visibility:visible!important}
+/* premium card navy text on pastel */
+body main.wrap section.premium-band .premium-card{color:#12244a!important}
+body main.wrap section.premium-band .premium-card h3{color:#12244a!important;-webkit-text-fill-color:#12244a!important}
+body main.wrap section.premium-band .premium-card p{color:#33415e!important;opacity:1!important}
+body main.wrap section.premium-band .premium-badge{color:#451a03!important}
+body main.wrap section.premium-band .premium-price b{color:#7c4a03!important}
+body main.wrap section.premium-band .premium-price span{background:#16264a!important;color:#ffffff!important}
+/* sticker card navy text on light card */
+body main.wrap section.sticker-hero .sticker-card h3{color:#12244a!important;-webkit-text-fill-color:#12244a!important}
+body main.wrap section.sticker-hero .sticker-card p{color:#33415e!important}
+/* CD / atelier dark text */
+body main.wrap section.atelier .sec-head h2,body main.wrap section.atelier .sec-head h2 .w{color:#12244a!important;-webkit-text-fill-color:#12244a!important;animation:none!important}
+body main.wrap section.atelier .sec-head p,body main.wrap section.atelier>p,body main.wrap section.atelier .atelier-note{color:#2c3a58!important}
+body main.wrap section.atelier .feeling,body main.wrap section.atelier .feeling .fw{color:#12244a!important;animation:none!important}
+body main.wrap section.atelier .cd-cover .kicker{color:#8b1a1a!important}
+body main.wrap section.atelier .cd-cover h3,body main.wrap section.atelier #cdTitle{color:#12244a!important;-webkit-text-fill-color:#12244a!important;background:none!important;animation:none!important}
+body main.wrap section.atelier .cd-cover p,body main.wrap section.atelier #cdLine{color:#2c3a58!important}
+body main.wrap section.atelier .cd-tracks button{background:#fff8e6!important;color:#12244a!important;border:2px solid #12244a!important}
+body main.wrap section.atelier .cd-tracks button.active{background:#12244a!important;color:#ffd166!important}
+body main.wrap section.atelier .cd-play{background:#12244a!important;color:#ffffff!important}
+body main.wrap section.atelier .wave-wrap #moodNote{color:#ffffff!important}
+/* empty cart: pay buttons off */
+body main.wrap section.cart-panel .pay-btns a.pay-off{opacity:.45!important;filter:grayscale(.6)!important;pointer-events:none!important;cursor:not-allowed!important}
+</style>
+<script>
+(function(){try{
+var panel=document.getElementById('cartPanel');if(!panel)return;
+var links=panel.querySelectorAll('.pay-btns a');if(!links.length)return;
+function count(){var c=document.getElementById('cartCount');var n=c?parseInt((c.textContent||'').replace(/[^0-9]/g,''),10):0;return isNaN(n)?0:n}
+function sync(){var empty=count()===0;links.forEach(function(a){a.classList.toggle('pay-off',empty);if(empty){a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1')}else{a.removeAttribute('aria-disabled');a.removeAttribute('tabindex')}})}
+links.forEach(function(a){a.addEventListener('click',function(e){if(count()===0){e.preventDefault();e.stopPropagation()}})});
+sync();
+var cc=document.getElementById('cartCount'),items=document.getElementById('cartItems');
+if(window.MutationObserver){var mo=new MutationObserver(sync);if(cc)mo.observe(cc,{childList:true,characterData:true,subtree:true});if(items)mo.observe(items,{childList:true,subtree:true})}
+}catch(e){}})();
+</script>
 </body>
 </html>
