@@ -3,7 +3,7 @@ name: Extract site zip
 on:
   push:
     paths:
-      - "card-site-new-look-v53-26-12-2026.zip"
+      - "card-site-new-look-v54-26-12-2026.zip"
       - ".github/workflows/extract-site.yml"
   workflow_dispatch:
 
@@ -19,7 +19,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ZIP="card-site-new-look-v53-26-12-2026.zip"
+          ZIP="card-site-new-look-v54-26-12-2026.zip"
           if [ ! -f "$ZIP" ]; then
             echo "Zip not present (already extracted); nothing to do."
             exit 0
@@ -27,7 +27,7 @@ jobs:
           python3 - <<'PY'
           import os, shutil, zipfile
           from pathlib import Path
-          zip_name = "card-site-new-look-v53-26-12-2026.zip"
+          zip_name = "card-site-new-look-v54-26-12-2026.zip"
           root = Path.cwd()
           with zipfile.ZipFile(zip_name) as z:
               names = [n for n in z.namelist() if n and not n.endswith('/') and '__MACOSX/' not in n and not n.endswith('.DS_Store')]
@@ -67,5 +67,5 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "Extract v53 site zip into repository root"
+          git commit -m "Extract v54 site zip into repository root"
           git push
