@@ -949,7 +949,7 @@ section{margin-top:34px!important}
 .card-face.var1 .card-title{font-size:clamp(38px,7vw,64px)!important;background:#14231A;color:#FFD166!important;transform:rotate(-2deg)}
 .card-face.var1 .card-to{background:#FF1744;color:#fff!important}
 .card-face.var1 .card-kicker{background:#14231A;color:#fff!important;align-self:flex-start}
-/* var2 dark neon, art peeche vishal, title upar */
+/* var2 dark neon, art behind, title above */
 .card-face.var2{align-items:center!important;justify-content:flex-start!important;text-align:center!important}
 .card-face.var2 .card-emoji{font-size:230px!important;opacity:.92;transform:scale(1.15);margin:-18px 0 -34px}
 .card-face.var2 .card-title{font-size:clamp(32px,6vw,52px)!important;background:rgba(255,255,255,.94);color:#111827!important;order:-1}
@@ -1862,7 +1862,7 @@ var cv=document.getElementById("waveCanvas"),ctx=cv.getContext("2d");function fi
 function drawWave(t){
  var playing=sec.classList.contains("playing"),amp=playing?54:20,speed=playing?0.0016:0.00065,W=cv.width,H=cv.height,mid=H/2;
  ctx.clearRect(0,0,W,H);
- // soft equalizer bars peeche
+ // soft equalizer bars behind
  var bars=Math.max(24,Math.floor(W/34));
  for(var b=0;b<bars;b++){var bx=(b+.5)*W/bars,bh=(Math.sin(t*speed*2.2+b*1.35*mood)*.5+.5)*(playing?H*.62:H*.30)+8;var bg=ctx.createLinearGradient(0,mid-bh/2,0,mid+bh/2);bg.addColorStop(0,"rgba(255,209,102,.20)");bg.addColorStop(.5,"rgba(255,107,157,.14)");bg.addColorStop(1,"rgba(78,205,196,.20)");ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect(bx-5,mid-bh/2,10,bh,6);ctx.fill()}
  var cols=[["#FFD166","#FF6B9D"],["#4ECDC4","#2979FF"],["#B8F1CC","#D500F9"]];
@@ -2365,7 +2365,7 @@ footer p,footer li,footer small{color:#c7d2ea!important}
 </style>
 <style id="v52-audit-fix">
 /* V52 audit fix: nav dark, heading contrast, sticky cover, spacing, premium single, cart white text */
-/* nav text gehra */
+/* nav text dark */
 header .logo,header nav a{color:#16264a!important;opacity:1!important;font-weight:850}
 header nav a:hover,header nav a:focus-visible{color:#c93a2e!important;text-decoration:underline;text-underline-offset:4px}
 .seg-tab{color:#16264a!important;font-weight:850}
@@ -2412,5 +2412,64 @@ main.wrap>section,main.wrap>.hero{margin-top:30px!important;margin-bottom:30px!i
 .cart-panel p[style*="background:#dcfce7"],.cart-panel p[style*="background: #dcfce7"]{color:#14532d!important}
 #couponSuccess,#couponSuccess *{color:#fff!important}
 </style>
+<style id="v53-audit-fix">
+/* V53 audit fix */
+/* confetti behind text */
+#confetti{z-index:1!important;pointer-events:none!important}
+header{z-index:70!important}.seg-tabs{z-index:65!important}
+main.wrap,footer{position:relative;z-index:2}
+/* tabs one row, side scroll, no wrap */
+.seg-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;white-space:nowrap}
+.seg-tabs::-webkit-scrollbar{display:none}
+.seg-tab{flex:0 0 auto!important;white-space:nowrap!important}
+/* heading contrast: dark on light, white on dark bands */
+h1,h2,h3,h4,.sec-head h2,.hero h1{color:#16264a!important}
+.hero h1 em{color:#b02a1e!important}
+.premium-band h2,.premium-band .sec-head h2,.sticker-hero h2,.sticker-hero h3,footer h2,footer h3,footer h4,#reviews h2{color:#fff!important}
+.premium-band .sec-head p,.premium-note{color:#fde68a!important}
+.atelier h2,.atelier h3,.handmade h2,.handmade h3,.size-bar h2,.v35-faq h2{color:#16264a!important}
+.sec-head p,.sub{color:#33415e!important}
+/* premium card: dark text on pastel */
+.premium-card{color:#16264a!important}
+.premium-card h3{color:#16264a!important}
+.premium-card p{color:#33415e!important;opacity:1!important}
+.premium-price b{color:#8a5a00!important}
+.premium-price span{background:#16264a!important;color:#fff!important}
+.premium-badge{color:#16264a!important}
+/* word spacing: price words not jammed */
+body,h1,h2,h3,p,li,.btn,.amount,.cover-lines span,.v35-summary{word-spacing:.06em!important;letter-spacing:normal!important}
+.amount small{margin-left:.35em!important;white-space:nowrap}
+.cover-lines span,.v35-summary b{white-space:normal}
+/* pricing card glitch: tag not clipped, equal height */
+.pricing{align-items:stretch!important}
+.price{overflow:visible!important;display:flex!important;flex-direction:column!important;height:100%;transform:none!important}
+.price:hover{transform:translateY(-4px)!important}
+.price .tag{top:-14px!important;z-index:3}
+.price ul{flex:1!important}
+.price .btn{display:inline-block;margin:6px 4px 0!important;white-space:normal}
+.price .amount{line-height:1.15!important}
+/* tab section landing below sticky bars */
+html{scroll-padding-top:150px!important}
+section[id],.hero,.sticker-hero,.v35-faq,#maker,#cartPanel{scroll-margin-top:150px!important}
+@media(max-width:1100px){html{scroll-padding-top:84px!important}section[id],.hero,.sticker-hero,.v35-faq,#maker,#cartPanel{scroll-margin-top:84px!important}}
+</style>
+<script id="v53-tab-land">
+(function(){
+ function land(name){
+  var first=document.querySelector('[data-segment="'+name+'"]:not(.seg-hidden)');
+  if(!first)return;
+  var tabs=document.getElementById('segTabs');
+  var off=(tabs?tabs.offsetHeight:0)+(window.innerWidth>1100?76:12);
+  var y=first.getBoundingClientRect().top+window.scrollY-off;
+  window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+ }
+ document.querySelectorAll('.seg-tab').forEach(function(b){
+  b.addEventListener('click',function(){
+   var name=b.getAttribute('data-seg');
+   setTimeout(function(){land(name);},420);
+  });
+ });
+})();
+</script>
 </body>
 </html>
