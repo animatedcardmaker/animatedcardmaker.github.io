@@ -1087,9 +1087,9 @@ main.wrap>section,main.wrap>div{max-width:100%;margin-left:auto;margin-right:aut
   <form class="label-form" id="makerForm">
     <h2>Write your label ✍️</h2>
     <label for="toName">TO — their name</label>
-    <input id="toName" type="text" value="Amisha" maxlength="28" autocomplete="off">
+    <input id="toName" type="text" value="" placeholder="Their name" maxlength="28" autocomplete="off">
     <label for="fromName">FROM — your name</label>
-    <input id="fromName" type="text" value="Sandeep" maxlength="28" autocomplete="off">
+    <input id="fromName" type="text" value="" placeholder="Your name" maxlength="28" autocomplete="off">
     <label for="msg">MESSAGE</label>
     <textarea id="msg" maxlength="180">New year, new dreams — may all of yours come true!</textarea>
     <label for="photo">ADD A PHOTO (optional)</label>
@@ -1114,7 +1114,7 @@ main.wrap>section,main.wrap>div{max-width:100%;margin-left:auto;margin-right:aut
   <div class="mailbox-zone pbzone-newyear" id="mailboxZone">
     <div class="envelope" id="envelope" aria-hidden="true">
       <div class="env-lines"></div><div class="env-stamp" id="envStamp">🎆</div>
-      <div class="env-to" id="envTo">To: Amisha</div>
+      <div class="env-to" id="envTo">To: Your friend</div>
     </div>
     <div class="mailbox" id="mailbox" aria-hidden="true">
       <div class="pb-top"><div class="pb-slot"></div></div>
@@ -1138,13 +1138,13 @@ main.wrap>section,main.wrap>div{max-width:100%;margin-left:auto;margin-right:aut
           <img id="photoPreview" alt="Your photo on the card">
           <div class="card-emoji" id="cardEmoji">🎆</div>
           <div class="card-title" id="cardTitle">Happy New Year!</div>
-          <div class="card-to" id="cardTo">For Amisha ❤️</div>
+          <div class="card-to" id="cardTo">For you ❤️</div>
           <div style="font-size:13px;opacity:.9">Tap Flip to read the message →</div>
         </div>
         <div class="card-face card-back occ-newyear var0" id="cardBack">
           <div class="card-emoji" style="font-size:48px" id="cardEmojiBack">🎆</div>
           <div class="card-msg" id="cardMsg"></div>
-          <div class="card-from" id="cardFrom">— With love, Sandeep</div>
+          <div class="card-from" id="cardFrom">— With love</div>
           <div style="font-size:13px;opacity:.9">Made with Animated Card Maker ✉</div>
         </div>
       </div>
@@ -1826,8 +1826,8 @@ function cardHtml(c,gif){return '<article class="'+(gif?"gif-card":"fresh-card")
 document.getElementById("freshGrid").innerHTML=fresh.map(function(c){return cardHtml(c,false)}).join("");
 document.getElementById("gifGrid").innerHTML=gifs.map(function(c){return cardHtml(c,true)}).join("");
 
-var cart=[];try{cart=JSON.parse(localStorage.getItem("acmCartV47")||"[]");if(!Array.isArray(cart))cart=[]}catch(e){cart=[]}
-function renderCart(){try{localStorage.setItem("acmCartV47",JSON.stringify(cart))}catch(e){}
+var cart=[];try{cart=JSON.parse(localStorage.getItem("acmCartV55")||"[]");if(!Array.isArray(cart))cart=[]}catch(e){cart=[]}
+function renderCart(){try{localStorage.setItem("acmCartV55",JSON.stringify(cart))}catch(e){}
  var _old=document.querySelectorAll(".cart-item textarea");window._cartMsgs=window._cartMsgs||[];_old.forEach(function(t,i){window._cartMsgs[i]=t.value});
  document.getElementById("cartCount").textContent="("+cart.length+")";var _sc=document.getElementById("stickyCartCount");if(_sc)_sc.textContent=cart.length;
  var mode=document.querySelector('input[name="msgMode"]:checked').value;
@@ -2524,5 +2524,16 @@ body.motion-off .occ-track{animation-play-state:paused!important}
  var active=document.querySelector('.seg-tab.active');showTab(active);
 })();
 </script>
+<style id="v55-root-contrast">
+/* V55 root contrast: hero dark panel, safed text, sab purani layer ke baad final override */
+main.wrap .hero{background:linear-gradient(150deg,#0b1530,#16264a 60%,#1e2a52)!important;color:#ffffff!important;border-radius:28px!important;padding:34px 22px 26px!important}
+main.wrap .hero .masthead,main.wrap .hero .cover-lines span,main.wrap .hero .eyebrow,main.wrap .hero p,main.wrap .hero li,main.wrap .hero small,main.wrap .hero label{color:#ffffff!important}
+main.wrap .hero h1,main.wrap .hero h1 .w{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;background:none!important}
+main.wrap .hero h1 em,main.wrap .hero h1 em .w{color:#ffd166!important;-webkit-text-fill-color:#ffd166!important;background:none!important}
+main.wrap .hero .v35-summary,main.wrap .hero .v35-summary div,main.wrap .hero .v35-summary b,main.wrap .hero .v35-summary span{color:#ffffff!important;background:transparent!important}
+main.wrap .hero .pop-card{color:#7c2d12!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;width:min(420px,100%)!important;font-size:clamp(18px,5vw,26px)!important}
+main.wrap .hero .pop-card small{color:#7c2d12!important}
+.card-title{white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important}
+</style>
 </body>
 </html>
