@@ -2602,5 +2602,25 @@ var cc=document.getElementById('cartCount'),items=document.getElementById('cartI
 if(window.MutationObserver){var mo=new MutationObserver(sync);if(cc)mo.observe(cc,{childList:true,characterData:true,subtree:true});if(items)mo.observe(items,{childList:true,subtree:true})}
 }catch(e){}})();
 </script>
+<style id="v58-final">
+/* V58: hero clean badge, FAQ white heading, empty-cart pay off, bundle spacing */
+body main.wrap .hero .eyebrow{background:#ffd166!important;color:#12244a!important;-webkit-text-fill-color:#12244a!important;border:2px solid #ffd166!important;border-radius:999px!important;transform:none!important;box-shadow:0 6px 18px rgba(0,0,0,.25)!important;padding:8px 18px!important;letter-spacing:.08em!important}
+body main.wrap section.v35-faq{background:#12244a!important;border:2px solid #f5c451!important}
+body main.wrap section.v35-faq>h2{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;background:none!important;text-align:center!important;margin:4px 0 18px!important}
+body main.wrap section.v35-faq details{background:#ffffff!important}
+body main.wrap section.cart-panel .pay-btns a.pay-off{opacity:.4!important;filter:grayscale(.8)!important;pointer-events:none!important;cursor:not-allowed!important}
+body main.wrap .bundle{margin:22px auto 6px!important;padding:12px 18px!important;line-height:1.65!important;word-spacing:.12em!important;letter-spacing:.01em!important;text-align:center!important}
+body main.wrap .bundle b{white-space:nowrap}
+</style>
+<script id="v58-cart-guard">
+(function(){try{
+var panel=document.getElementById('cartPanel');if(!panel)return;
+var links=panel.querySelectorAll('.pay-btns a');
+function empty(){var c=document.getElementById('cartCount');var n=c?parseInt((c.textContent||'').replace(/[^0-9]/g,''),10):0;return !n}
+function sync(){var e=empty();links.forEach(function(a){a.classList.toggle('pay-off',e);if(e){a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1')}else{a.removeAttribute('aria-disabled');a.removeAttribute('tabindex')}})}
+links.forEach(function(a){a.addEventListener('click',function(ev){if(empty()){ev.preventDefault();ev.stopImmediatePropagation();return false}},true)});
+sync();setInterval(sync,800);
+}catch(e){}})();
+</script>
 </body>
 </html>
