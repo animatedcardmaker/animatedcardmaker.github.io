@@ -1,4 +1,4 @@
-# Animated Card Maker — Backend (Cloudflare Worker + D1)
+# Moment & Mail — Backend (Cloudflare Worker + D1)
 
 Master prompt §5 implementation. **Status: code ready, NOT deployed.**
 **BLOCKED — deploy needs owner credentials** (Cloudflare account, Gumroad/Ko-fi

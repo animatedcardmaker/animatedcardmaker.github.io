@@ -1,4 +1,4 @@
-# ROLLBACK — Animated Card Maker
+# ROLLBACK — Moment & Mail
 
 Current production: **master-look-fix3** (24/12/2026),
 https://animatedcardmaker.github.io/ ·
