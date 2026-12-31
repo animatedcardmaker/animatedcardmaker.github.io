@@ -1,0 +1,36 @@
+# ============================================================
+# Cloudflare Pages project configuration — Moment & Mail
+# Copy this file to `wrangler.toml` in the package root and fill in
+# your D1 database_id (created in step 2 of the README).
+# ============================================================
+
+name = "momentandmail"
+compatibility_date = "2024-11-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "momentandmail-db"
+database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
+preview_database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
+
+[vars]
+# Public site URL used in email links (confirm/unsubscribe/keys).
+PUBLIC_BASE_URL = "https://momentandmail.pages.dev"
+# 0 = send the reminder email on the day itself. 1-7 = also match the
+# next N days (early warning). Max 7.
+REMINDER_LEAD_DAYS = "0"
+# Saved-card server sync. DEFAULT OFF: the current /privacy/ page says
+# card text stays in the visitor's browser. Set to "true" ONLY after
+# updating /privacy/ (see README "Before you flip this flag").
+ENABLE_SAVED_CARDS_SYNC = "false"
+
+# ------------------------------------------------------------
+# SECRETS — never in this file. Set each with:
+#   wrangler pages secret put <NAME> --project-name <YOUR_PROJECT>
+#
+#   ADMIN_TOKEN    strong random string (admin API + cron worker)
+#   WEBHOOK_TOKEN  strong random string (in the Gumroad/Ko-fi webhook URLs)
+#   RESEND_API_KEY from your Resend account (email delivery)
+#   RESEND_FROM    e.g. "Moment & Mail <no-reply@yourdomain.com>"
+# ------------------------------------------------------------

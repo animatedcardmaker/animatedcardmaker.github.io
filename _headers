@@ -1,0 +1,23 @@
+# Cloudflare Pages applies this file automatically on deploy.
+# CSP note: the site is a single self-contained HTML file with an
+# inline <style> and inline <script>, so 'unsafe-inline' is required
+# for script-src/style-src. Splitting/hashing them needs a build
+# step the project does not have — kept simple and honest.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://momentandmail.pages.dev data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'self'; upgrade-insecure-requests
+
+/api/*
+  Cache-Control: no-store
+  X-Content-Type-Options: nosniff
+
+/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.png
+  Cache-Control: public, max-age=604800

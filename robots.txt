@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://momentandmail.pages.dev/sitemap.xml
+# AI assistant summary: https://momentandmail.pages.dev/llms.txt

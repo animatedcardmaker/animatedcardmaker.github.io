@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Invoice Maker — Create &amp; Print a Computer-Generated Bill | Moment &amp; Mail</title>
+<meta name="description" content="Make a free computer-generated invoice online. Add seller, buyer, items, quantity, price and tax — totals calculate automatically. Print or save as PDF from your browser, no sign-up.">
+<link rel="canonical" href="https://momentandmail.pages.dev/invoice/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Invoice Maker — Computer-Generated Bill | Moment &amp; Mail">
+<meta property="og:description" content="Create a clean invoice with automatic tax and totals, then print or save it as a PDF. Free, no sign-up.">
+<meta property="og:url" content="https://momentandmail.pages.dev/invoice/">
+<meta property="og:image" content="https://momentandmail.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Moment & Mail Free Invoice Maker","url":"https://momentandmail.pages.dev/invoice/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free computer-generated invoice maker with automatic item, tax and total calculation. Print or save as PDF from the browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://momentandmail.pages.dev/"},{"@type":"ListItem","position":2,"name":"Free Invoice Maker","item":"https://momentandmail.pages.dev/invoice/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this invoice maker free?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can create, print and save an invoice as a PDF from your browser for free, with no sign-up."}},{"@type":"Question","name":"Where is my invoice data stored?","acceptedAnswer":{"@type":"Answer","text":"The invoice is created in your browser and auto-saved only in this browser (localStorage) so a refresh does not lose it. Moment & Mail does not receive or store the seller, buyer or item details you type on this page."}},{"@type":"Question","name":"What is the bill for an order placed on this site?","acceptedAnswer":{"@type":"Answer","text":"Orders paid through Gumroad or Ko-fi receive an official payment receipt from Gumroad or Ko-fi. That receipt is your bill for that order; keep it with your order confirmation."}}]}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff7e8;color:#16264a;line-height:1.55}
+a{color:#c2410c}.wrap{max-width:1180px;margin:auto;padding:0 18px}
+header{background:#fff;border-bottom:3px solid #ffd166;padding:14px 0}header .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:900;color:#16264a;text-decoration:none}.logo span{color:#e4572e}
+nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}nav a{color:#16264a;font-weight:bold;text-decoration:none}
+.trust{background:#16264a;color:#fff;text-align:center;padding:9px 12px;font-size:14px}.trust a{color:#ffd166}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:30px 0 8px}.lead{font-size:18px;max-width:820px}
+.notice{background:#fff;border:2px solid #ffd166;border-radius:16px;padding:16px 18px;margin:18px 0}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;margin:22px 0 34px}
+.panel{background:#fff;border-radius:18px;padding:20px;box-shadow:0 8px 28px rgba(22,38,74,.10)}
+.panel h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
+label{font-size:13px;font-weight:bold;display:block}input,textarea,select{width:100%;margin-top:4px;padding:10px;border:1.5px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff;color:#16264a}
+textarea{min-height:64px;resize:vertical}.item{border:1.5px dashed #cbd5e1;border-radius:14px;padding:12px;margin:12px 0}
+.itemgrid{display:grid;grid-template-columns:2fr .7fr .9fr .8fr auto;gap:8px;align-items:end}
+button{border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:bold;cursor:pointer;background:#e4572e;color:#fff}
+button.secondary{background:#16264a}button.light{background:#ffe8c7;color:#16264a}.remove{background:#fff;color:#b91c1c;border:1.5px solid #fecaca;padding:10px 12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.sheet{background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:34px;box-shadow:0 12px 36px rgba(22,38,74,.14);min-height:640px}
+.sheet .top{display:flex;justify-content:space-between;gap:20px;border-bottom:4px solid #ffd166;padding-bottom:18px}
+.sheet h2{font-size:34px;letter-spacing:2px;margin:0}.muted{color:#64748b}.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}
+.cols h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:#e4572e}.pre{white-space:pre-line;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin:16px 0}th{background:#16264a;color:#fff;text-align:left;padding:10px}td{padding:10px;border-bottom:1px solid #e2e8f0;vertical-align:top}
+.num{text-align:right!important;white-space:nowrap}.totals{margin-left:auto;width:min(340px,100%)}.totals div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e2e8f0}
+.totals .grand{font-size:21px;font-weight:900;border-bottom:3px double #16264a}.stamp{margin-top:28px;border-top:1px dashed #94a3b8;padding-top:12px;color:#475569;font-size:13px}
+footer{background:#16264a;color:#fff;padding:32px 0;margin-top:30px}footer a{color:#ffd166}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.itemgrid{grid-template-columns:1fr 1fr}.sheet{padding:22px}}
+@media(max-width:560px){.grid,.cols{grid-template-columns:1fr}nav{margin-left:0}.sheet .top{display:block}}
+@media print{body{background:#fff}header,.trust,.intro,.editor,footer,.no-print{display:none!important}.layout{display:block;margin:0}.wrap{max-width:none;padding:0}.sheet{box-shadow:none;border:0;border-radius:0;padding:10mm;min-height:auto}@page{margin:10mm}}
+</style>
+<style id="v78-mobile-fix">
+html{-webkit-text-size-adjust:100%;overflow-x:clip}body{overflow-x:clip}
+header .wrap{flex-wrap:nowrap!important}header .logo{white-space:nowrap;flex:0 0 auto}
+header nav{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 0}
+header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap}
+.trust{line-height:1.6}
+@media(max-width:760px){
+ .wrap{padding:0 14px}header{padding:10px 0}.logo{font-size:20px}nav{gap:14px;font-size:14px}
+ .layout{grid-template-columns:minmax(0,1fr)!important;gap:16px}
+ .grid{grid-template-columns:minmax(0,1fr)!important}
+ .itemgrid{grid-template-columns:minmax(0,1fr)!important}
+ .itemgrid .remove{width:100%;min-height:46px}
+ .panel{padding:16px}.sheet{padding:20px 16px;min-height:0}
+ .cols{grid-template-columns:minmax(0,1fr)!important;gap:14px}
+ .sheet .top{display:block}.sheet h2{font-size:28px}
+ input,textarea,select{font-size:16px;min-height:48px}
+ .actions button{flex:1 1 100%;min-height:50px}
+ table{font-size:13px}th,td{padding:7px 6px;overflow-wrap:anywhere}
+ .totals{width:100%}h1{font-size:32px}.lead{font-size:16.5px}
+}
+</style><style id="v81">.ladder81{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.ladder81 span{background:#fff;border:1px solid #ead9bd;border-radius:999px;padding:9px 14px;font-weight:700}.country81{background:#fff8ec;border:1px dashed #d9b978;border-radius:14px;padding:12px 14px;margin:14px 0;line-height:1.6}.capture81{background:#17264a;color:#fff;border-radius:22px;padding:26px;margin:28px 0}.capture81 h3{color:#fff}.capture81 p{line-height:1.6}.capture81 form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.capture81 input{flex:1 1 220px;padding:13px 14px;border-radius:12px;border:0;font-size:16px}.capture81 button{padding:13px 20px;border:0;border-radius:12px;background:#f2a03d;font-weight:800;cursor:pointer}.sticky81{display:none}@media(max-width:640px){body{padding-bottom:72px}.sticky81{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#17264a;color:#fff;text-decoration:none;border-radius:16px;padding:15px 18px;justify-content:space-between;align-items:center;font-weight:800;box-shadow:0 14px 34px rgba(0,0,0,.28)}.sticky81 b{background:#f2a03d;color:#17264a;border-radius:999px;padding:7px 12px}}</style><style id="v82">html,body{overflow-x:clip;max-width:100%}*,*::before,*::after{box-sizing:border-box}img,svg,video,canvas{max-width:100%}a,p,li,h1,h2,h3,h4{overflow-wrap:break-word}table{display:block;max-width:100%;overflow-x:auto}@media(max-width:640px){body{font-size:17px;line-height:1.65}p,li{font-size:17px;line-height:1.65}small,.note,.billNote{font-size:15px!important;line-height:1.55}input,textarea,select,button{font-size:16px;min-height:48px}h1{font-size:clamp(32px,9vw,42px);line-height:1.15}.wrap{max-width:100%;padding-left:16px;padding-right:16px}}</style><style id="v83-button-fix">
+.floater,.fly,.spark,#autoCursor,#mouseBuddy,#v22Cursor,#v23Cursor,.cursorTrail,.cursorBurst,.clickRipple,.v22Ripple,.patternLayer,.scene,.frontSticker{pointer-events:none!important}
+.reveal{opacity:1!important;transform:none!important}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;position:relative;z-index:2}
+.marquee:hover .track,.marquee:focus-within .track{animation-play-state:paused!important}
+.segbar{position:sticky;top:64px;z-index:50;background:#fff8ec}
+@media(max-width:640px){.segbar{top:56px}.sticky81{z-index:55}footer{padding-bottom:96px}}
+</style><meta property="og:image:alt" content="Moment &amp; Mail — animated greeting cards for every occasion, free preview">
+<meta name="twitter:image:alt" content="Moment &amp; Mail — animated greeting cards for every occasion, free preview">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">Moment <span>&amp;</span> Mail</a><nav><a href="/">Make a Card</a><a href="/birthday/">Birthday Cards</a><a href="/invoice/" aria-current="page">Invoice Maker</a><a href="/#pricing">Pricing</a></nav></div></header>
+<div class="trust">✓ Free preview — no sign-up &nbsp;·&nbsp; ✓ Secure checkout on Gumroad / Ko-fi &nbsp;·&nbsp; ✓ Digital delivery — nothing shipped &nbsp;·&nbsp; <a href="/refund/">14-day refund policy</a></div>
+<main class="wrap">
+<section class="intro">
+<h1>Free Invoice Maker</h1>
+<p class="lead">Create a clean, computer-generated bill for anything you sell. Type the seller, buyer, items, quantity, price and tax — every total is calculated automatically. Then print it or save it as a PDF from your browser. Free, with no sign-up.</p>
+<div class="notice"><b>Buying from Moment &amp; Mail?</b> Your official bill is the payment receipt issued by <b>Gumroad</b> or <b>Ko-fi</b> when you pay — that receipt, with your order confirmation, is the bill for your order. This free maker is for creating your own invoices; it does not replace your Gumroad/Ko-fi receipt.</div>
+</section>
+<div class="layout">
+<section class="panel editor" aria-label="Invoice details">
+<h2>Invoice details</h2>
+<div class="grid">
+<label>Invoice number<input id="invNo" value="INV-1001"></label>
+<label>Currency<select id="currency"><option value="$" selected>USD ($)</option><option value="₹">INR (₹)</option><option value="£">GBP (£)</option><option value="€">EUR (€)</option><option value="A$">AUD (A$)</option><option value="C$">CAD (C$)</option></select></label>
+<label>Issue date<input id="issueDate" type="date"></label>
+<label>Due date<input id="dueDate" type="date"></label>
+<label class="full">Seller / from (name)<input id="sellerName" value="Moment &amp; Mail"></label>
+<label class="full">Seller address &amp; contact<textarea id="sellerInfo">Digital greeting cards
+momentandmail.pages.dev</textarea></label>
+<label class="full">Seller tax / GST / VAT ID (optional)<input id="sellerTax" placeholder="e.g. GSTIN / VAT number"></label>
+<label class="full">Buyer / bill to (name)<input id="buyerName" value="Sample Customer"></label>
+<label class="full">Buyer address &amp; contact<textarea id="buyerInfo">123 Sample Street
+customer@example.com</textarea></label>
+<label class="full">Buyer tax / GST / VAT ID (optional)<input id="buyerTax" placeholder="Optional"></label>
+</div>
+<h2 style="margin-top:24px">Items</h2>
+<div id="items"></div>
+<button type="button" class="light" id="addItem">+ Add item</button>
+<div class="grid" style="margin-top:18px">
+<label>Discount<input id="discount" type="number" min="0" step="0.01" value="0"></label>
+<label>Shipping / delivery<input id="shipping" type="number" min="0" step="0.01" value="0"></label>
+<label>Amount paid<input id="paid" type="number" min="0" step="0.01" value="0"></label>
+<label>Payment method<input id="payMethod" value="Gumroad / Ko-fi checkout"></label>
+<label class="full">Notes<textarea id="notes">Thank you for your purchase. Digital delivery — nothing is shipped.</textarea></label>
+</div>
+<div class="actions">
+<button type="button" id="printBtn">Print / Save as PDF</button>
+<button type="button" class="secondary" id="sampleBtn">Reset sample</button>
+</div>
+<p class="muted">Your details stay in your browser — nothing typed here is sent to or stored by Moment &amp; Mail. In the print window, choose “Save as PDF” to download the bill.</p>
+</section>
+<section class="sheet" id="sheet" aria-label="Invoice preview">
+<div class="top"><div><h2>INVOICE</h2><div class="muted" id="pInvNo"></div></div><div class="pre" id="pDates"></div></div>
+<div class="cols">
+<div><h3>From</h3><b id="pSeller"></b><div class="pre" id="pSellerInfo"></div><div class="pre" id="pSellerTax"></div></div>
+<div><h3>Bill to</h3><b id="pBuyer"></b><div class="pre" id="pBuyerInfo"></div><div class="pre" id="pBuyerTax"></div></div>
+</div>
+<table><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Tax</th><th class="num">Amount</th></tr></thead><tbody id="pItems"></tbody></table>
+<div class="totals">
+<div><span>Subtotal</span><b id="pSubtotal"></b></div>
+<div><span>Discount</span><b id="pDiscount"></b></div>
+<div><span>Tax total</span><b id="pTax"></b></div>
+<div><span>Shipping</span><b id="pShipping"></b></div>
+<div class="grand"><span>Total</span><span id="pTotal"></span></div>
+<div><span>Amount paid</span><b id="pPaid"></b></div>
+<div><span>Balance due</span><b id="pBalance"></b></div>
+</div>
+<p><b>Payment method:</b> <span id="pPayMethod"></span></p>
+<p class="pre" id="pNotes"></p>
+<p class="stamp">This is a computer-generated invoice and does not require a signature. For an order paid on Moment &amp; Mail, the official bill is the Gumroad or Ko-fi payment receipt issued at checkout.</p>
+</section>
+</div>
+<section class="intro">
+<h2>How it works</h2>
+<p><b>1.</b> Fill in the seller and buyer. <b>2.</b> Add each item with quantity, price and tax rate — line amounts, tax and the grand total update as you type. <b>3.</b> Tap “Print / Save as PDF” and keep or send the bill. The sample above is pre-filled so you can see the finished bill before changing anything.</p>
+<p>Looking for a card instead? Make a <a href="/birthday/">birthday card</a>, a <a href="/love/">love card</a> or a <a href="/thank-you/">thank-you card</a> — free preview, clean download $4.99 once.</p>
+</section>
+</main>
+<footer><div class="wrap"><b>Moment &amp; Mail</b> — Make it. Send it. Keep the moment.<br><a href="/">Home</a> · <a href="/invoice/">Invoice Maker</a> · <a href="https://usamoneystories.gumroad.com" target="_blank" rel="noopener">Gumroad</a> · <a href="https://ko-fi.com/stellaanim3d" target="_blank" rel="noopener">Ko-fi</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refund</a></div></footer>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var sample=[
+ {name:"Moment & Mail Unlock — clean greeting card PNG download",qty:1,price:4.99,tax:0},
+ {name:"Custom greeting card — made for you, delivered by email",qty:1,price:9.99,tax:0}
+];
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function num(v){var n=parseFloat(v);return isFinite(n)&&n>0?n:0}
+function money(n){return $("currency").value+n.toFixed(2)}
+function itemRow(it){
+ var d=document.createElement("div");d.className="item";
+ d.innerHTML='<div class="itemgrid">'+
+ '<label>Item / description<input class="i-name" value="'+esc(it.name)+'"></label>'+
+ '<label>Qty<input class="i-qty" type="number" min="0" step="1" value="'+it.qty+'"></label>'+
+ '<label>Price<input class="i-price" type="number" min="0" step="0.01" value="'+it.price+'"></label>'+
+ '<label>Tax %<input class="i-tax" type="number" min="0" step="0.01" value="'+it.tax+'"></label>'+
+ '<button type="button" class="remove" aria-label="Remove item">✕</button></div>';
+ d.querySelector(".remove").addEventListener("click",function(){d.remove();render()});
+ d.addEventListener("input",render);
+ return d;
+}
+function loadSample(){
+ $("items").innerHTML="";
+ sample.forEach(function(it){$("items").appendChild(itemRow(it))});
+ render();
+}
+function fmtDate(v){
+ if(!v)return"";
+ var p=v.split("-");if(p.length!==3)return v;
+ var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+ return parseInt(p[2],10)+" "+months[parseInt(p[1],10)-1]+" "+p[0];
+}
+
+var FIELDS=["invNo","currency","issueDate","dueDate","sellerName","sellerInfo","sellerTax","buyerName","buyerInfo","buyerTax","discount","shipping","paid","payMethod","notes"];
+var restoring=false;
+function saveDraft(){if(restoring)return;try{var d={fields:{},items:[]};FIELDS.forEach(function(id){d.fields[id]=$(id).value});
+ document.querySelectorAll("#items .item").forEach(function(el){d.items.push({name:el.querySelector(".i-name").value,qty:el.querySelector(".i-qty").value,price:el.querySelector(".i-price").value,tax:el.querySelector(".i-tax").value})});
+ localStorage.setItem("mmInvoice82",JSON.stringify(d))}catch(e){}}
+function loadDraft(){try{var d=JSON.parse(localStorage.getItem("mmInvoice82")||"null");if(!d||!d.fields)return false;
+ restoring=true;FIELDS.forEach(function(id){if(d.fields[id]!=null)$(id).value=d.fields[id]});
+ $("items").innerHTML="";(d.items&&d.items.length?d.items:sample).forEach(function(it){$("items").appendChild(itemRow(it))});
+ restoring=false;render();return true}catch(e){restoring=false;return false}}
+function render(){
+ $("pInvNo").textContent="Invoice "+($("invNo").value||"—");
+ $("pDates").textContent="Issued: "+(fmtDate($("issueDate").value)||"—")+"\nDue: "+(fmtDate($("dueDate").value)||"—");
+ $("pSeller").textContent=$("sellerName").value;
+ $("pSellerInfo").textContent=$("sellerInfo").value;
+ $("pSellerTax").textContent=$("sellerTax").value?("Tax ID: "+$("sellerTax").value):"";
+ $("pBuyer").textContent=$("buyerName").value;
+ $("pBuyerInfo").textContent=$("buyerInfo").value;
+ $("pBuyerTax").textContent=$("buyerTax").value?("Tax ID: "+$("buyerTax").value):"";
+ var subtotal=0,taxTotal=0,rows="";
+ document.querySelectorAll("#items .item").forEach(function(d){
+  var name=d.querySelector(".i-name").value,qty=num(d.querySelector(".i-qty").value),
+      price=num(d.querySelector(".i-price").value),rate=num(d.querySelector(".i-tax").value);
+  var line=qty*price,tax=line*rate/100;
+  subtotal+=line;taxTotal+=tax;
+  rows+="<tr><td>"+esc(name)+"</td><td class='num'>"+qty+"</td><td class='num'>"+money(price)+
+        "</td><td class='num'>"+rate+"%</td><td class='num'>"+money(line+tax)+"</td></tr>";
+ });
+ $("pItems").innerHTML=rows||"<tr><td colspan='5' class='muted'>Add an item to see it here.</td></tr>";
+ var discount=Math.min(num($("discount").value),subtotal),shipping=num($("shipping").value),
+     total=subtotal-discount+taxTotal+shipping,paid=num($("paid").value);
+ $("pSubtotal").textContent=money(subtotal);
+ $("pDiscount").textContent="− "+money(discount);
+ $("pTax").textContent=money(taxTotal);
+ $("pShipping").textContent=money(shipping);
+ $("pTotal").textContent=money(total);
+ $("pPaid").textContent=money(paid);
+ $("pBalance").textContent=money(Math.max(total-paid,0));
+ $("pPayMethod").textContent=$("payMethod").value;
+ $("pNotes").textContent=$("notes").value;
+ saveDraft();
+}
+["invNo","currency","issueDate","dueDate","sellerName","sellerInfo","sellerTax","buyerName","buyerInfo","buyerTax","discount","shipping","paid","payMethod","notes"].forEach(function(id){
+ $(id).addEventListener("input",render);$(id).addEventListener("change",render);
+});
+$("addItem").addEventListener("click",function(){
+ $("items").appendChild(itemRow({name:"",qty:1,price:0,tax:0}));render();
+});
+$("sampleBtn").addEventListener("click",function(){try{localStorage.removeItem("mmInvoice82")}catch(e){}loadSample()});
+$("printBtn").addEventListener("click",function(){window.print()});
+if(!loadDraft()){var today=new Date(),iso=function(d){return d.toISOString().slice(0,10)};
+$("issueDate").value=iso(today);
+$("dueDate").value=iso(new Date(today.getTime()+14*86400000));
+loadSample();}
+})();
+</script>
+<style id="v80-mobile-fix">
+@media(max-width:640px){
+ html,body{overflow-x:hidden!important;max-width:100%!important}
+ body{padding:18px 14px 36px!important;font-size:15px;line-height:1.6}
+ img,svg,video,canvas{max-width:100%!important;height:auto}
+ h1{font-size:1.55rem!important;line-height:1.2!important}
+ h2{font-size:1.25rem!important}
+ .cta{display:block!important;text-align:center;margin:10px 0!important}
+ .trust75{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .trust75 span{font-size:12px!important;padding:8px 6px!important;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}
+ nav ul{columns:1!important}
+ .layout,.grid,.itemgrid,.cols{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ .wrap{width:100%!important;padding-left:12px!important;padding-right:12px!important}
+ .sheet{padding:16px!important}
+ input,textarea,select{font-size:16px!important;max-width:100%}
+ button{max-width:100%}
+ table{display:block;overflow-x:auto;max-width:100%}
+ .floater,.fly,.frontSticker,.spark{display:none!important}
+}
+</style>
+<a class="sticky81" href="/#make" aria-label="Make a free card"><span>Make a card free</span><b>Start →</b></a><nav aria-label="More from Moment and Mail" style="max-width:960px;margin:28px auto;padding:16px;font-size:14px;line-height:2;text-align:center"><strong>More from Moment &amp; Mail:</strong> <a href="/birthday/">Birthday cards</a> · <a href="/love/">Love cards</a> · <a href="/new-year/">New Year cards</a> · <a href="/thank-you/">Thank You cards</a> · <a href="/wedding/">Wedding cards</a> · <a href="/good-morning/">Good Morning cards</a> · <a href="/sorry/">Sorry cards</a> · <a href="/congrats/">Congrats cards</a> · <a href="/#premium">Premium Designs</a> · <a href="/#shop">Shop card designs</a> · <a href="/invoice/">Free invoice maker</a></nav></body>
+</html>

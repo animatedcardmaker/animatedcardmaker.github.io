@@ -1,0 +1,15 @@
+# Cloudflare Worker config for the reminder cron.
+# Copy to wrangler.toml, then:
+#   wrangler secret put ADMIN_TOKEN    (same value as the Pages project secret)
+#   wrangler secret put ADMIN_API_URL  (e.g. https://momentandmail.pages.dev)
+#   wrangler deploy
+#
+# The cron below runs daily at 09:00 UTC. Change it to the morning
+# hour that suits your audience (e.g. 14 = 9am US Eastern).
+
+name = "momentandmail-reminder-cron"
+main = "index.js"
+compatibility_date = "2024-11-01"
+
+[triggers]
+crons = ["0 9 * * *"]

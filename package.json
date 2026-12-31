@@ -1,0 +1,10 @@
+{
+  "name": "momentandmail-cloudflare",
+  "private": true,
+  "type": "module",
+  "description": "Moment & Mail — static site + Cloudflare Pages Functions backend (D1, unlock keys, webhooks, reminders).",
+  "scripts": {
+    "local": "node local-preview/server.mjs",
+    "test:api": "bash local-preview/test-api.sh http://127.0.0.1:3000"
+  }
+}
