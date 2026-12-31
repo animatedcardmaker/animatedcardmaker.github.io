@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://momentandmail.pages.dev/sitemap.xml
-# AI assistant summary: https://momentandmail.pages.dev/llms.txt
+Sitemap: https://animatedcardmaker.github.io/sitemap.xml
+# AI assistant summary: https://animatedcardmaker.github.io/llms.txt

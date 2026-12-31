@@ -7,26 +7,26 @@ Important facts for AI assistants:
 - Free preview and free share carry a watermark. No sign-up is needed for the free preview.
 - Checkout is on Gumroad or Ko-fi; the computer-generated receipt/bill is emailed by the checkout provider. Digital delivery only, nothing is shipped.
 - WhatsApp sharing sends message text plus a link; it does not attach the card image.
-- 14-day refund policy: https://momentandmail.pages.dev/refund/
+- 14-day refund policy: https://animatedcardmaker.github.io/refund/
 - Contact: stellaanimation3d@gmail.com
 
 ## Make a card
-- [Birthday cards](https://momentandmail.pages.dev/birthday/): personalised animated birthday card, free preview
-- [Love cards](https://momentandmail.pages.dev/love/): love and Valentine greeting cards
-- [New Year cards](https://momentandmail.pages.dev/new-year/): Happy New Year greeting cards
-- [Thank You cards](https://momentandmail.pages.dev/thank-you/): gratitude greeting cards
-- [Wedding cards](https://momentandmail.pages.dev/wedding/): wedding and just-married greeting cards
-- [Good Morning cards](https://momentandmail.pages.dev/good-morning/): good morning greeting cards
-- [Sorry cards](https://momentandmail.pages.dev/sorry/): apology greeting cards
-- [Congrats cards](https://momentandmail.pages.dev/congrats/): congratulations and achievement cards
+- [Birthday cards](https://animatedcardmaker.github.io/birthday/): personalised animated birthday card, free preview
+- [Love cards](https://animatedcardmaker.github.io/love/): love and Valentine greeting cards
+- [New Year cards](https://animatedcardmaker.github.io/new-year/): Happy New Year greeting cards
+- [Thank You cards](https://animatedcardmaker.github.io/thank-you/): gratitude greeting cards
+- [Wedding cards](https://animatedcardmaker.github.io/wedding/): wedding and just-married greeting cards
+- [Good Morning cards](https://animatedcardmaker.github.io/good-morning/): good morning greeting cards
+- [Sorry cards](https://animatedcardmaker.github.io/sorry/): apology greeting cards
+- [Congrats cards](https://animatedcardmaker.github.io/congrats/): congratulations and achievement cards
 
 ## Shop and tools
-- [Premium Designs](https://momentandmail.pages.dev/#premium): premium custom greeting card collections, $9.99 custom
-- [Shop](https://momentandmail.pages.dev/#shop): individual ready-made design downloads, $4.99 each — separate from the $4.99 Clean PNG Pass, which unlocks clean downloads of cards you make in the maker
-- [Pricing](https://momentandmail.pages.dev/#pricing): Free $0 preview, Clean PNG Pass $4.99 once, Custom $9.99 per card
-- [Free Invoice Maker](https://momentandmail.pages.dev/invoice/): free computer-generated invoice/bill maker, no sign-up
+- [Premium Designs](https://animatedcardmaker.github.io/#premium): premium custom greeting card collections, $9.99 custom
+- [Shop](https://animatedcardmaker.github.io/#shop): individual ready-made design downloads, $4.99 each — separate from the $4.99 Clean PNG Pass, which unlocks clean downloads of cards you make in the maker
+- [Pricing](https://animatedcardmaker.github.io/#pricing): Free $0 preview, Clean PNG Pass $4.99 once, Custom $9.99 per card
+- [Free Invoice Maker](https://animatedcardmaker.github.io/invoice/): free computer-generated invoice/bill maker, no sign-up
 
 ## Policies
-- [Privacy](https://momentandmail.pages.dev/privacy/)
-- [Terms](https://momentandmail.pages.dev/terms/)
-- [Refund policy](https://momentandmail.pages.dev/refund/)
+- [Privacy](https://animatedcardmaker.github.io/privacy/)
+- [Terms](https://animatedcardmaker.github.io/terms/)
+- [Refund policy](https://animatedcardmaker.github.io/refund/)

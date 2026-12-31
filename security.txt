@@ -1,5 +1,5 @@
 Contact: mailto:stellaanimation3d@gmail.com
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en
-Canonical: https://momentandmail.pages.dev/.well-known/security.txt
-Policy: https://momentandmail.pages.dev/privacy/
+Canonical: https://animatedcardmaker.github.io/.well-known/security.txt
+Policy: https://animatedcardmaker.github.io/privacy/
